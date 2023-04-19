@@ -7,19 +7,19 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import cookbook.model.CookbookFacade;
+import cookbook.model.Recipe;
 
 
 public class Database {
 
     private Connection connection;
-    private CookbookFacade cookbookFacade;
 
-    public Database(CookbookFacade cookbookFacade) {
-        this.cookbookFacade = cookbookFacade;
+    public Database() {
         try {
             connection = DriverManager.getConnection("jdbc:mysql://localhost/cookbook?user=root&password=12345678&useSSL=false");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
+        loadAllRecipes();
         }
     }
     
@@ -27,29 +27,34 @@ public class Database {
         return connection;
     }
 
-    public void loadAllRecipes() {
+    public ArrayList<Recipe> loadAllRecipes() {
+        ArrayList<Recipe> recipes = new ArrayList<>();
+        
         try (
             PreparedStatement stmt = connection.prepareStatement("SELECT r.id, r.name, r.description, r.instructions " +
                     "FROM recipes r")) {
             ResultSet rs = stmt.executeQuery();
-    
+
             while (rs.next()) {
                 Integer recipeId = rs.getInt(1);
                 String name = rs.getString(2);
                 String description = rs.getString(3);
                 String instructions = rs.getString(4);
-    
+
                 ArrayList<String[]> ingredients = loadIngredientsForRecipe(recipeId);
                 ArrayList<String> tags = loadTagsForRecipe(name);
-    
-                cookbookFacade.addRecipe(new String[]{name, description, instructions}, ingredients, tags);
+
+                Recipe recipe = new Recipe(name, description, instructions, ingredients, tags);
+                recipes.add(recipe);
             }
-    
+
             rs.close();
-    
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+
+        return recipes;
     }
     
     private ArrayList<String[]> loadIngredientsForRecipe(int recipeId) {
