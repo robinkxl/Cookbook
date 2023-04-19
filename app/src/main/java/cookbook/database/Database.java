@@ -25,6 +25,87 @@ public class Database {
     public Connection getConnection() {
         return connection;
     }
+    
+    /**
+     * Check if the database schema cookbook exists.
+     * If it does not exist, create the schema and necessary tables.
+     */
+    private void createSchemaIfNotExists() {
+        try (
+            PreparedStatement stmt = connection.prepareStatement(
+                "CREATE SCHEMA IF NOT EXISTS cookbook;"
+            )
+        ) {
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        
+        try (
+            PreparedStatement stmt = connection.prepareStatement(
+                "CREATE TABLE IF NOT EXISTS recipes (" +
+                    "id INT NOT NULL AUTO_INCREMENT, " +
+                    "name VARCHAR(255) NOT NULL, " +
+                    "description TEXT NOT NULL, " +
+                    "instructions TEXT NOT NULL, " +
+                    "PRIMARY KEY (id)" +
+                ")"
+            )
+        ) {
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        
+        try (
+            PreparedStatement stmt = connection.prepareStatement(
+                "CREATE TABLE IF NOT EXISTS ingredients (" +
+                    "id INT NOT NULL AUTO_INCREMENT, " +
+                    "name VARCHAR(255) NOT NULL, " +
+                    "quantity VARCHAR(255) NOT NULL, " +
+                    "measurementUnit VARCHAR(255) NOT NULL, " +
+                    "recipe_id INT NOT NULL, " +
+                    "PRIMARY KEY (id), " +
+                    "FOREIGN KEY (recipe_id) REFERENCES recipes(id)" +
+                ")"
+            )
+        ) {
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        
+        try (
+            PreparedStatement stmt = connection.prepareStatement(
+                "CREATE TABLE IF NOT EXISTS tags (" +
+                    "id INT NOT NULL AUTO_INCREMENT, " +
+                    "name VARCHAR(255) NOT NULL, " +
+                    "PRIMARY KEY (id)" +
+                ")"
+            )
+        ) {
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        
+        try (
+            PreparedStatement stmt = connection.prepareStatement(
+                "CREATE TABLE IF NOT EXISTS recipe_tags (" +
+                    "recipe_id INT NOT NULL, " +
+                    "tag_id INT NOT NULL, " +
+                    "PRIMARY KEY (recipe_id, tag_id), " +
+                    "FOREIGN KEY (recipe_id) REFERENCES recipes(id), " +
+                    "FOREIGN KEY (tag_id) REFERENCES tags(id)" +
+                ")"
+            )
+        ) {
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+    //Sprint2  change stop here
 
     public ArrayList<Recipe> loadAllRecipes() {
         ArrayList<Recipe> recipes = new ArrayList<>();
