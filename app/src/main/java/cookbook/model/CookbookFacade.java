@@ -19,12 +19,18 @@ public class CookbookFacade {
      * Add a recipe to the cookbook.
      *
      * @param recipe the information about the recipe in a string array
-     * @param ingredients the ingredients of the recipe in a 2-dimentional string array
+     * @param ingredients the ingredients of the recipe in an arraylist of string arrays
      * @param tags the tags of the recipe in a string array
      */
-    /*public void addRecipe(String recipe[], ArrayList<String[]> ingredients, ArrayList<String> tags) {
+    public void addRecipe(String recipe[], ArrayList<String[]> ingredients, ArrayList<String> tags) {
         recipes.add(new Recipe(recipe[0], recipe[1], recipe[2], ingredients, tags));
-    }*/
+    }
+
+    /**
+     * Add a pre-made recipe object to the cookbook.
+     *
+     * @param recipe the recipe object.
+     */
     public void addRecipe(Recipe recipe) {
         recipes.add(recipe);
     }
