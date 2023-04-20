@@ -22,6 +22,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.CheckBox;
 
 public class BrowserView{
@@ -174,6 +175,11 @@ public class BrowserView{
                     observer.handleGoToRecipeClicked(recipe);
                 }
             });
+        // Add a tooltip with the short description
+        Tooltip tooltip = new Tooltip(recipe.getShortDesc()); 
+        tooltip.setFont(Font.font("Arial", 12));
+        Tooltip.install(recipeButton, tooltip);
+
             grid.add(recipeButton, 0, i + 7, 1, 1);
             GridPane.setHalignment(recipeButton, javafx.geometry.HPos.LEFT);
             int columnIndex = 1;

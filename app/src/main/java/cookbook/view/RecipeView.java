@@ -1,29 +1,49 @@
 package cookbook.view;
 
-import cookbook.controller.RecipeController;
+import java.util.ArrayList;
+import java.util.List;
+
+
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import cookbook.model.Ingredient;
 import cookbook.model.Recipe;
 
 
 public class RecipeView {
-  private RecipeController recipeController;
+  private RecipeViewObserver observer;
   private BorderPane view;
   private Recipe recipe;
+  private GridPane grid;
+  private VBox vbox;
 
-  public RecipeView(RecipeController recipeController, Recipe recipe) {
-    this.recipeController = recipeController;
+  public RecipeView(Recipe recipe) {
     this.recipe = recipe;
     this.view = new BorderPane();
-
     initLayout();
+  }
+
+  public void setObserver(RecipeViewObserver observer) {
+    this.observer = observer;
+  }
+
+  public void setRecipe(Recipe recipe) {
+    this.recipe = recipe;
   }
 
   public Node getView() {
@@ -31,32 +51,134 @@ public class RecipeView {
   }
   
   public void initLayout() {
-    GridPane grid = new GridPane();
-    grid.setAlignment(Pos.CENTER);
-    grid.setPadding(new Insets(20, 20, 20, 20));
-    grid.setVgap(20);
-    grid.setHgap(10);
+    vbox = new VBox();
+    vbox.setAlignment(Pos.CENTER);
+    vbox.setSpacing(10);
+    vbox.setPadding(new Insets(20, 20, 20, 20));
 
-    // Add a title to the homepage
-    Text title = new Text("Recipe for " + recipe.getName());
-    title.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-    grid.add(title, 0, 0, 2, 1);
+    // Add a title (recipe name)
+    Text title = new Text(recipe.getName());
+    title.setFont(Font.font("Arial", FontWeight.BOLD, 30));
+    vbox.getChildren().add(title);
 
-    // Add option to return to home
+    // Add short description with italics
+    Text shortDescription = new Text(recipe.getShortDesc()); 
+    shortDescription.setFont(Font.font("Arial", FontPosture.ITALIC, 24));
+    vbox.getChildren().add(shortDescription);
+
+    // Add ingredients as a list
+    Text ingredientsTitle = new Text("Ingredients:");
+    ingredientsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 22));
+    vbox.getChildren().add(ingredientsTitle);
+
+    for (Ingredient ingredient : recipe.getIngredients()) {
+        Text ingredientText = new Text(ingredient.toString());
+        vbox.getChildren().add(ingredientText);
+    }
+
+
+
+    // Display directions
+    Text directionsTitle = new Text("Directions:");
+    directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    vbox.getChildren().add(directionsTitle);
+
+    Text directions = new Text(recipe.getDirections());
+    vbox.getChildren().add(directions);
+
+
+    // Display tags
+    Text tagsTitle = new Text("Tags:");
+    tagsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    vbox.getChildren().add(tagsTitle);
+
+    for (String tag : recipe.getTags()) {
+        Text tagText = new Text(tag);
+        vbox.getChildren().add(tagText);
+    }
+
+    // Add tags
+    Label addTagLabel = new Label("Add Tag:");
+    vbox.getChildren().add(addTagLabel);
+
+    TextField addTagField = new TextField();
+    vbox.getChildren().add(addTagField);
+
+    Button addTagButton = new Button("Add");
+    addTagButton.setOnAction(e -> {
+      if (observer != null) {
+        String newTag = addTagField.getText().trim();
+          if (!newTag.isEmpty()) {
+            observer.handleAddTag(newTag);
+              addTagField.clear();
+            }
+          }
+        });
+        vbox.getChildren().add(addTagButton);
+
+    // Display comments
+    Text commentsTitle = new Text("Comments:");
+    commentsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    vbox.getChildren().add(commentsTitle);
+
+    TextArea commentsArea = new TextArea();
+    commentsArea.setWrapText(true);
+    commentsArea.setEditable(false);
+    commentsArea.setText(recipe.getComments());
+    vbox.getChildren().add(commentsArea);
+
+    // Add comment
+    Label addCommentLabel = new Label("Add Comment:");
+    vbox.getChildren().add(addCommentLabel);
+
+    TextArea addCommentField = new TextArea();
+    addCommentField.setWrapText(true);
+    vbox.getChildren().add(addCommentField);
+
+    Button addCommentButton = new Button("Add");
+    // Add option to return to brows
     Button backButton = new Button("Back to Browser");
     backButton.setFont(Font.font("Arial", 12));
-    backButton.setOnAction(e -> {       
-      recipeController.handleBackToBrowserClicked();
+    backButton.setOnAction(e -> {
+        observer.handleBackToBrowserClicked();
     });
-    grid.add(backButton, 0, 1, 1, 1);
-    GridPane.setHalignment(backButton, javafx.geometry.HPos.LEFT);
+    vbox.getChildren().add(backButton);
+    addCommentButton.setOnAction(e -> {
+      if (observer != null) {
+          String newComment = addCommentField.getText().trim();
+          if (!newComment.isEmpty()) {
+              observer.handleAddComment(newComment);
+              addCommentField.clear();
+          }
+      }
+    });
+    vbox.getChildren().add(addCommentButton);
 
-    // Add grid to view
-    view.setTop(grid);
+    vbox.setPadding(new Insets(10));
+      // Add vbox to view
+    
+    vbox.setAlignment(Pos.TOP_LEFT);
+    view.setCenter(vbox);
+    }
 
-
+  
+  // Method to update the view when a new tag is added
+  public void updateTags(ArrayList<String> tags) {
+    for (String tag : tags) {
+      Text tagText = new Text(tag);
+      vbox.getChildren().add(tagText);
+    }
   }
-  
+
+  // Method to update the view when a new comment is added
+  public void updateComments(String comment) {
+    TextArea commentsArea = (TextArea)vbox.lookup(".text-area");
+    if (commentsArea != null) {
+      String updatedComments = commentsArea.getText() + "\n" + comment;
+      commentsArea.setText(updatedComments);
+    }
+  }
+
+}
 
   
-}

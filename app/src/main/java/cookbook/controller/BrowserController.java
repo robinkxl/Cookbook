@@ -45,7 +45,7 @@ public class BrowserController implements BrowserViewObserver, BaseController {
   }
 
   public void handleGoToRecipeClicked(Recipe recipe) {
-    this.controllerManager.showRecipeView();
+    this.controllerManager.showRecipeView(recipe);
   }
 
   public void handleSearch(String searchTextByName, String searchTextByIngredient, ObservableList<String> selectedTags) {

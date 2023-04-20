@@ -27,7 +27,8 @@ public class ControllerManager {
     this.cookBook = new CookbookFacade();
     this.database = new Database();
     loadRecipesFromDatabase();
-    this.initControllers();
+    this.homePageController = new HomePageController(this);
+    this.browserController = new BrowserController(this);
     this.initLayout();
   }
 
@@ -42,15 +43,10 @@ public class ControllerManager {
     }
   }
 
-  private void initControllers() {
-    this.homePageController = new HomePageController(this);
-    this.browserController = new BrowserController(this);
-    this.recipeController = new RecipeController(this);
-  }
 
   private void initLayout() {
     this.root = new BorderPane();
-    Scene scene = new Scene(this.root, 800.0, 600.0);
+    Scene scene = new Scene(this.root, 1024.0, 768.0);
     this.stage.setScene(scene);
     this.stage.show();
     this.showHomePageView();
@@ -76,7 +72,8 @@ public class ControllerManager {
     showView(this.browserController);
   }
 
-  public void showRecipeView() {
+  public void showRecipeView(Recipe recipe) {
+    this.recipeController = new RecipeController(this, recipe);
     showView(this.recipeController);
   }
 
