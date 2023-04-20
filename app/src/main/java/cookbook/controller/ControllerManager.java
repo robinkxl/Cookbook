@@ -19,7 +19,7 @@ public class ControllerManager {
   private BaseController homePageController;
   private BaseController browserController;
   private BaseController recipeController;
-
+  private BaseController addRecipeController;
 
 
   public ControllerManager(Stage stage) {
@@ -46,6 +46,7 @@ public class ControllerManager {
     this.homePageController = new HomePageController(this);
     this.browserController = new BrowserController(this);
     this.recipeController = new RecipeController(this);
+    this.addRecipeController = new AddRecipeController(this);
   }
 
   private void initLayout() {
@@ -78,6 +79,10 @@ public class ControllerManager {
 
   public void showRecipeView() {
     showView(this.recipeController);
+  }
+
+  public void showAddRecipeView() {
+    showView(this.addRecipeController);
   }
 
   private void showView(BaseController controller) {

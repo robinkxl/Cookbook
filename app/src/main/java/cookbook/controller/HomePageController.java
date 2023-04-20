@@ -28,6 +28,10 @@ public class HomePageController implements HomePageViewObserver, BaseController 
     public void handleBrowseRecipesClicked() {
         this.controllerManager.showBrowserView();
     }
+
+    public void handleAddRecipeClicked() {
+        this.controllerManager.showAddRecipeView();
+    }
 }
 
   
