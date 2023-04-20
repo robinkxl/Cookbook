@@ -50,7 +50,7 @@ public class BrowserController implements BrowserViewObserver, BaseController {
   }
 
   /**
-   * ?
+   * Display the recipe browser.
    */
   public void handleBrowseRecipesClicked() {
     this.controllerManager.showBrowserView();
