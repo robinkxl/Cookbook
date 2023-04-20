@@ -1,23 +1,22 @@
 package cookbook.controller;
 
-
+import javafx.scene.Node;
+import java.util.ArrayList;
 import cookbook.model.Recipe;
 import cookbook.view.AddRecipeView;
 import cookbook.view.AddRecipeViewObserver;
-import java.util.ArrayList;
-import javafx.scene.Node;
 
 /**
- * Controller for the Add Recipe view.
+ * Controller for managing adding a new recipe to the cookbook.
  */
 public class AddRecipeController implements BaseController, AddRecipeViewObserver {
   private AddRecipeView addRecipeView;
   private ControllerManager controllerManager; 
 
   /**
-   * Constructor.
+   * Add Recipe Controller Constructor.
    *
-   * @param controllerManager The controller manager.
+   * @param controllerManager the main controller (used to navigate to other controllers)
    */
   public AddRecipeController(ControllerManager controllerManager) {
     this.controllerManager = controllerManager; 
