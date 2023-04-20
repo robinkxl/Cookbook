@@ -30,16 +30,12 @@ public class HomePageController implements HomePageViewObserver, BaseController 
         return this.homePageView.getView();
     }
 
-    /**
-     * Display the recipe browser.
-     */
+    @Override
     public void handleBrowseRecipesClicked() {
         this.controllerManager.showBrowserView();
     }
 
-    /**
-     * Display the page for adding a new recipe.
-     */
+    @Override
     public void handleAddRecipeClicked() {
         this.controllerManager.showAddRecipeView();
     }

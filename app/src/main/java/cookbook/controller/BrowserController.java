@@ -56,25 +56,19 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     this.controllerManager.showBrowserView();
   }
 
-  /**
-   * Go back to the Home Page.
-   */
+  @Override
   public void handleBackToHomeClicked() {
     this.browserView.resetSearchInputs();
     updateDisplayedRecipes(recipes);
     this.controllerManager.showHomePageView();
   }
 
-  /**
-   * Display the recipe chosen by the user.
-   */
+  @Override
   public void handleGoToRecipeClicked(Recipe recipe) {
     this.controllerManager.showRecipeView();
   }
 
-  /**
-   * Flow control for applying filters during search.
-   */
+  @Override
   public void handleSearch(String searchTextByName, String searchTextByIngredient, ObservableList<String> selectedTags) {
 
     ArrayList<Recipe> searchResults = new ArrayList<>();
