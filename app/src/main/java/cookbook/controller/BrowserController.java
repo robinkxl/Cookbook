@@ -32,7 +32,11 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     this.browserView.setObserver(this);
   }
 
-  // 
+  /**
+   * Add the main controller as an attribute.
+   *
+   * @param manager the main controller
+   */
   public void setControllerManager(ControllerManager manager) {
     this.controllerManager = manager;
 }
@@ -45,20 +49,32 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     return this.browserView.getView();
   }
 
+  /**
+   * ?
+   */
   public void handleBrowseRecipesClicked() {
     this.controllerManager.showBrowserView();
   }
 
+  /**
+   * Go back to the Home Page.
+   */
   public void handleBackToHomeClicked() {
     this.browserView.resetSearchInputs();
     updateDisplayedRecipes(recipes);
     this.controllerManager.showHomePageView();
   }
 
+  /**
+   * Display the recipe chosen by the user.
+   */
   public void handleGoToRecipeClicked(Recipe recipe) {
     this.controllerManager.showRecipeView();
   }
 
+  /**
+   * Flow control for applying filters during search.
+   */
   public void handleSearch(String searchTextByName, String searchTextByIngredient, ObservableList<String> selectedTags) {
 
     ArrayList<Recipe> searchResults = new ArrayList<>();
@@ -111,10 +127,9 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     updateDisplayedRecipes(filteredResults);
 }
 
-
-
-
-
+  /**
+   * ?
+   */
   public void updateDisplayedRecipes(ArrayList<Recipe> filteredResults) {
     this.browserView.displayRecipes(filteredResults);
   }
