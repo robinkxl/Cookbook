@@ -7,35 +7,44 @@ import cookbook.view.AddRecipeViewObserver;
 import java.util.ArrayList;
 import javafx.scene.Node;
 
-
+/**
+ * Controller for the Add Recipe view.
+ */
 public class AddRecipeController implements BaseController, AddRecipeViewObserver {
-    private AddRecipeView addRecipeView;
-    private ControllerManager controllerManager; 
+  private AddRecipeView addRecipeView;
+  private ControllerManager controllerManager; 
 
-    public AddRecipeController(ControllerManager controllerManager) {
-        this.controllerManager = controllerManager; 
-        this.addRecipeView = new AddRecipeView();
-        this.addRecipeView.setObserver(this);
-    }
+  /**
+   * Constructor.
+   *
+   * @param controllerManager The controller manager.
+   */
+  public AddRecipeController(ControllerManager controllerManager) {
+    this.controllerManager = controllerManager; 
+    this.addRecipeView = new AddRecipeView();
+    this.addRecipeView.setObserver(this);
+  }
 
-    public String getTitle() {
-        return "Add Recipe";
-    }
+  public String getTitle() {
+    return "Add Recipe";
+  }
 
-    public Node getView() {
-        return this.addRecipeView.getView();
-    }
+  public Node getView() {
+    return this.addRecipeView.getView();
+  }
 
-    // Implement the AddRecipeViewObserver methods
-    @Override
-    public void handleBackToBrowserClicked() {
-        controllerManager.showBrowserView(); 
-    }
+  // Implement the AddRecipeViewObserver methods
+  @Override
+  public void handleBackToBrowserClicked() {
+    controllerManager.showBrowserView(); 
+  }
 
-    @Override
-    public void handleSaveRecipeClicked(String[] recipeData, ArrayList<String[]> ingredientsData, ArrayList<String> tagsData) {
-        Recipe recipe = new Recipe(recipeData[0], recipeData[1], recipeData[2], ingredientsData, tagsData);
-        controllerManager.getCookbook().addRecipe(recipe); 
-        controllerManager.showBrowserView(); 
-    }
+  @Override
+  public void handleSaveRecipeClicked(String[] recipeData, 
+      ArrayList<String[]> ingredientsData, ArrayList<String> tagsData) {
+    Recipe recipe = new Recipe(recipeData[0], recipeData[1], 
+        recipeData[2], ingredientsData, tagsData);
+    controllerManager.getCookbook().addRecipe(recipe); 
+    controllerManager.showBrowserView(); 
+  }
 }
