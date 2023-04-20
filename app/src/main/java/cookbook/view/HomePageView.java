@@ -55,6 +55,7 @@ public class HomePageView{
         addRecipeButton.setFont(Font.font("Arial", 18));
         addRecipeButton.setOnAction(e -> {
             // Handle add recipe action
+            observer.handleAddRecipeClicked();
         });
         grid.add(addRecipeButton, 0, 2, 1, 1);
         GridPane.setHalignment(addRecipeButton, javafx.geometry.HPos.LEFT);

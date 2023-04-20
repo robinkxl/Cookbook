@@ -1,7 +1,5 @@
 package cookbook.view;
 
-import cookbook.model.Recipe;
-
 import java.util.ArrayList;
 
 import cookbook.model.Ingredient;
@@ -15,7 +13,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.scene.text.Text;
 
 public class AddRecipeView {
     private AddRecipeViewObserver observer;
