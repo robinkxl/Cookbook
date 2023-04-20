@@ -1,17 +1,19 @@
 package cookbook.controller;
 
-import javafx.scene.Node;
+
+import cookbook.model.Recipe;
 import cookbook.view.AddRecipeView;
 import cookbook.view.AddRecipeViewObserver;
-import cookbook.model.Recipe;
 import java.util.ArrayList;
+import javafx.scene.Node;
+
 
 public class AddRecipeController implements BaseController, AddRecipeViewObserver {
     private AddRecipeView addRecipeView;
-    private ControllerManager controllerManager; // Add this line
+    private ControllerManager controllerManager; 
 
     public AddRecipeController(ControllerManager controllerManager) {
-        this.controllerManager = controllerManager; // Add this line
+        this.controllerManager = controllerManager; 
         this.addRecipeView = new AddRecipeView();
         this.addRecipeView.setObserver(this);
     }
@@ -27,13 +29,13 @@ public class AddRecipeController implements BaseController, AddRecipeViewObserve
     // Implement the AddRecipeViewObserver methods
     @Override
     public void handleBackToBrowserClicked() {
-        controllerManager.showBrowserView(); // Modify this line
+        controllerManager.showBrowserView(); 
     }
 
     @Override
     public void handleSaveRecipeClicked(String[] recipeData, ArrayList<String[]> ingredientsData, ArrayList<String> tagsData) {
         Recipe recipe = new Recipe(recipeData[0], recipeData[1], recipeData[2], ingredientsData, tagsData);
-        controllerManager.getCookbook().addRecipe(recipe); // Modify this line
-        controllerManager.showBrowserView(); // Modify this line
+        controllerManager.getCookbook().addRecipe(recipe); 
+        controllerManager.showBrowserView(); 
     }
 }
