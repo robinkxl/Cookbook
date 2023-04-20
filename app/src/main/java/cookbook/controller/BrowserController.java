@@ -2,26 +2,37 @@ package cookbook.controller;
 
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
-
 import java.util.ArrayList;
 import java.util.Arrays;
-
 import cookbook.model.Recipe;
 import cookbook.view.BrowserView;
 import cookbook.view.BrowserViewObserver;
 
+/**
+ * Controller for managing the browsing of recipes.
+ */
 public class BrowserController implements BrowserViewObserver, BaseController {
+
   private ControllerManager controllerManager;
   private BrowserView browserView;
   private ArrayList<Recipe> recipes;
 
+  /**
+   * Browser Controller Constructor.
+   *
+   * @param controllerManager the main controller (used to navigate to other controllers)
+   */
   public BrowserController(ControllerManager controllerManager) {
+    // initialize attributes
     this.controllerManager = controllerManager;
     recipes = this.controllerManager.getCookbook().getRecipes();
     this.browserView = new BrowserView(recipes);
+
+    // become an observer of the browser's view.
     this.browserView.setObserver(this);
   }
 
+  // 
   public void setControllerManager(ControllerManager manager) {
     this.controllerManager = manager;
 }
