@@ -25,6 +25,7 @@ public class AddRecipeView {
     private TextField quantityField;
     private TextField measureUnitField;
     private TextField tagField;
+    private TableView<Ingredient> ingredientsTable;
 
     public AddRecipeView() {
         view = new BorderPane();
@@ -82,6 +83,23 @@ public class AddRecipeView {
         measureUnitField = new TextField();
         measureUnitField.setPromptText("Measure unit");
         Button addIngredientButton = new Button("Add Ingredient");
+
+        // Add event handler for add ingredient button
+        addIngredientButton.setOnAction(e -> {
+            String ingredientName = ingredientNameField.getText();
+            String quantity = quantityField.getText();
+            String measureUnit = measureUnitField.getText();
+            if (!ingredientName.isEmpty() && !quantity.isEmpty() && !measureUnit.isEmpty()) {
+                Ingredient newIngredient = new Ingredient(ingredientName, Float.parseFloat(quantity), measureUnit);
+                ingredientsTable.getItems().add(newIngredient);
+            
+                // Clear fields
+                ingredientNameField.clear();
+                quantityField.clear();
+                measureUnitField.clear();
+            }
+        });
+
         ingredientsInput.getChildren().addAll(ingredientNameField, quantityField, measureUnitField, addIngredientButton);
         TableView<Ingredient> ingredientsTable = new TableView<>();
         TableColumn<Ingredient, String> ingredientNameColumn = new TableColumn<>("Ingredient");
