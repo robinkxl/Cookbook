@@ -112,4 +112,21 @@ public class CookbookFacade {
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /**
+     * Get the recipes of the cookbook containing the given filters.
+     *
+     * @param keywords the keywords to search for in the recipes names
+     * @param ingredients the ingredients to search for in the recipes
+     * @param tags the tags to search for in the recipes
+     * @return the recipes containing the all the keywords, ingredients, and tags
+     */
+    public ArrayList<Recipe> getRecipesWithFilters(ArrayList<String> keywords, ArrayList<String> ingredients, ArrayList<String> tags) {
+        ArrayList<Recipe> filteredRecipes = new ArrayList<Recipe>();
+        filteredRecipes.add(getRecipesWithName(keywords));
+        filteredRecipes.retainAll(getRecipesWithIngredients(ingredients));
+        filteredRecipes.retainAll(getRecipesWithTags(tags));
+        
+        return filteredRecipes;
+    }
+
 }
