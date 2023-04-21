@@ -49,9 +49,9 @@ class AppTest {
         // Perform the search by name method
         ArrayList<Recipe> searchedRecipes = cookbook.getRecipesWithName(keywords);
 
-        // Confirm that all the recipes have at least one of the keywords in the name
+        // Confirm that all the recipes have all the keywords in the name
         for (Recipe recipe : searchedRecipes) {
-            assertTrue(recipe.getName().toLowerCase().contains("chicken") || recipe.getName().toLowerCase().contains("mango"));
+            assertTrue(recipe.getName().toLowerCase().contains("chicken") && recipe.getName().toLowerCase().contains("mango"));
         }
 
         // Choose ingredients to search for
@@ -62,12 +62,12 @@ class AppTest {
         searchedRecipes.clear();
         searchedRecipes = cookbook.getRecipesWithIngredients(ingredientNames);
 
-        // Confirm that all the recipes have at least one of the given ingredients
+        // Confirm that all the recipes have all the given ingredients
         boolean containsIngredient = false;
         for (Recipe recipe : searchedRecipes) {
             containsIngredient = false;
             for (Ingredient ingredient : recipe.getIngredients()) {
-                if (ingredient.getName().toLowerCase().contains("olive oil") || ingredient.getName().toLowerCase().contains("garlic")) {
+                if (ingredient.getName().toLowerCase().contains("olive oil") && ingredient.getName().toLowerCase().contains("garlic")) {
                     containsIngredient = true;
                 }
             }
@@ -82,12 +82,38 @@ class AppTest {
         searchedRecipes.clear();
         searchedRecipes = cookbook.getRecipesWithTags(tagNames);
 
-        // Confirm that all the recipes have at least one of the given tags
+        // Confirm that all the recipes have all the given tags
         for (Recipe recipe : searchedRecipes) {
-            for (String tag : recipe.getTags())
-            assertTrue(tag.toLowerCase().contains("vegan") || tag.toLowerCase().contains("main course"));
+            for (String tag : recipe.getTags()) {
+                assertTrue(tag.toLowerCase().contains("vegan") && tag.toLowerCase().contains("main course"));
+            }
         }
-        
+
+        // Perform the search by filters method
+        searchedRecipes.clear();
+        searchedRecipes = cookbook.getRecipesWithFilters(keywords, ingredientNames, tagNames);
+
+        // Confirm that all the recipes have all the given filters
+        for (Recipe recipe : searchedRecipes) {
+
+            // Confirm that all the recipes have all the keywords in the name
+            assertTrue(recipe.getName().toLowerCase().contains("chicken") && recipe.getName().toLowerCase().contains("mango"));
+
+            // Confirm that all the recipes have all the given ingredients
+            containsIngredient = false;
+            for (Ingredient ingredient : recipe.getIngredients()) {
+                if (ingredient.getName().toLowerCase().contains("olive oil") && ingredient.getName().toLowerCase().contains("garlic")) {
+                    containsIngredient = true;
+                }
+            }
+            assertTrue(containsIngredient);
+
+             // Confirm that all the recipes have all the given tags
+             for (String tag : recipe.getTags()) {
+                assertTrue(tag.toLowerCase().contains("vegan") && tag.toLowerCase().contains("main course"));
+            }
+        }
+
     }
 
     @Test void readRecipes() {
