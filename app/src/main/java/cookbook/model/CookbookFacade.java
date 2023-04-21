@@ -122,10 +122,10 @@ public class CookbookFacade {
      */
     public ArrayList<Recipe> getRecipesWithFilters(ArrayList<String> keywords, ArrayList<String> ingredients, ArrayList<String> tags) {
         ArrayList<Recipe> filteredRecipes = new ArrayList<Recipe>();
-        filteredRecipes.add(getRecipesWithName(keywords));
+        filteredRecipes.addAll(getRecipesWithName(keywords));
         filteredRecipes.retainAll(getRecipesWithIngredients(ingredients));
         filteredRecipes.retainAll(getRecipesWithTags(tags));
-        
+
         return filteredRecipes;
     }
 
