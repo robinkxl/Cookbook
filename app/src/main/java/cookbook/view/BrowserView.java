@@ -1,6 +1,5 @@
 package cookbook.view;
 
-
 import java.util.ArrayList;
 import cookbook.model.Recipe;
 import javafx.geometry.HPos;
@@ -17,14 +16,14 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
 
-public class BrowserView{
+public class BrowserView {
+
     private BrowserViewObserver observer;
     private ArrayList<Recipe> recipeList;
     private BorderPane view;
@@ -33,7 +32,9 @@ public class BrowserView{
     private FlowPane tagsFlowPane;
     private GridPane grid;
 
-
+    /**
+     * Browser View Constructor.
+     */
     public BrowserView(ArrayList<Recipe> recipeList) {
         this.recipeList = recipeList;
         view = new BorderPane();
@@ -50,13 +51,9 @@ public class BrowserView{
         return this.view;
     }
 
-    public void updateRecipeList(ArrayList<Recipe> updatedRecipeList) {
-        recipeList.clear();
-        recipeList.addAll(updatedRecipeList);
-        displayRecipes(recipeList);
-        
-    }
-
+    /**
+     * Initialize the layout of the browser page.
+     */
     private void initLayout() {
         // Create a grid pane for the options
         grid = new GridPane();
@@ -133,7 +130,9 @@ public class BrowserView{
         displayRecipes(recipeList);
     }
     
-
+    /**
+     * Return tags selected by the user.
+     */
     public ObservableList<String> getSelectedTags() {
         ObservableList<String> selectedTags = FXCollections.observableArrayList();
         for (Node node : tagsFlowPane.getChildren()) {
@@ -147,7 +146,11 @@ public class BrowserView{
         return selectedTags;
     }
     
-    
+    /**
+     * Display the given recipes.
+     *
+     * @param recipes the recipes to display
+     */
     public void displayRecipes(ArrayList<Recipe> recipeList) {
         grid.getChildren().removeIf(node -> (node instanceof Button && !((Button) node).getText().equals("Search") && !((Button) node).getText().equals("Back to Home Page")) || (node instanceof Text && GridPane.getRowIndex(node) != null && GridPane.getRowIndex(node) > 6) || (node instanceof Text && node.getId() != null && node.getId().equals("recipeCount")));
     
@@ -187,7 +190,9 @@ public class BrowserView{
         }
     }
 
-
+    /**
+     * Reset the filters when going back to the home page.
+     */
     public void resetSearchInputs() {
         searchByNameField.clear();
         searchByIngredientField.clear();
