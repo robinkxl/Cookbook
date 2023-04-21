@@ -42,6 +42,7 @@ public class ControllerManager {
     this.initLayout();
   }
 
+  // used in browser controller for handling search
   public CookbookFacade getCookbook() {
     return this.cookBook;
   }
