@@ -43,6 +43,20 @@ public class AddRecipeView {
         VBox root = new VBox(10);
         root.setPadding(new Insets(10));
 
+        // Add Recipe title
+        Label titleLabel = new Label("Add Recipe");
+        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+        root.getChildren().add(titleLabel);
+
+        // Back to Browser button
+        Button backButton = new Button("Back");
+        backButton.setOnAction(e -> {
+            if (observer != null) {
+                observer.handleBackToBrowserClicked();
+            }
+        });
+        root.getChildren().add(backButton);
+
         // Recipe name
         Label nameLabel = new Label("Recipe Name:");
         nameField = new TextField();
@@ -122,3 +136,4 @@ public class AddRecipeView {
         view.setCenter(root);
     }
 }
+
