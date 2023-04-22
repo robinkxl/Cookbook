@@ -119,10 +119,21 @@ public class AddRecipeView {
         tagField = new TextField();
         tagField.setPromptText("Enter tag");
         Button addTagButton = new Button("Add Tag");
+
         tagsInput.getChildren().addAll(tagField, addTagButton);
         ListView<String> tagsList = new ListView<>();
         ObservableList<String> tags = FXCollections.observableArrayList();
         tagsList.setItems(tags);
+
+        // Add event handler for add tag button
+        addTagButton.setOnAction(e -> {
+            String tag = tagField.getText();
+            if (!tag.isEmpty()) {
+                tagsList.getItems().add(tag);
+                tagField.clear();
+            }
+        });
+
         root.getChildren().addAll(tagsLabel, tagsInput, tagsList);
 
         // Save Recipe button
