@@ -49,7 +49,7 @@ public class RecipeController implements RecipeViewObserver, BaseController {
       recipe.getTags().add(tag);
 
       // Update the RecipeView
-      recipeView.updateTags(recipe.getTags());
+      recipeView.updateTags(tag);
   }
 
   @Override

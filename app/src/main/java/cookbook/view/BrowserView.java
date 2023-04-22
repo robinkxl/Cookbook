@@ -175,7 +175,7 @@ public class BrowserView{
                     observer.handleGoToRecipeClicked(recipe);
                 }
             });
-        // Add a tooltip with the short description
+        // Add a tooltip with the short description for hovering effect
         Tooltip tooltip = new Tooltip(recipe.getShortDesc()); 
         tooltip.setFont(Font.font("Arial", 12));
         Tooltip.install(recipeButton, tooltip);

@@ -32,7 +32,6 @@ public class RecipeView {
   private RecipeViewObserver observer;
   private BorderPane view;
   private Recipe recipe;
-  private GridPane grid;
   private VBox vbox;
   private ComboBox<String> tagComboBox;
 
@@ -78,7 +77,7 @@ public class RecipeView {
       }
     });
     HBox topBar = new HBox();
-    topBar.setAlignment(Pos.TOP_RIGHT);
+    topBar.setAlignment(Pos.TOP_LEFT);
     topBar.setPadding(new Insets(10));
     topBar.getChildren().add(backButton);
     view.setTop(topBar);
