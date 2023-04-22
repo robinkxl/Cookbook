@@ -116,24 +116,34 @@ public class AddRecipeView {
         // Tags
         Label tagsLabel = new Label("Tags:");
         HBox tagsInput = new HBox(5);
-        tagField = new TextField();
-        tagField.setPromptText("Enter tag");
+
+        ComboBox<String> tagComboBox = new ComboBox<>();
+        tagComboBox.setEditable(true);
+        tagComboBox.setPromptText("Enter or Choose a Tag");
+
+        // You can add existing tags to the combo box here
+        ObservableList<String> existingTags = FXCollections.observableArrayList("Vegan", "vegetarian", "lactose free", "gluten free", "starter", "main course", "dessert and sweets");
+        tagComboBox.setItems(existingTags);
+
         Button addTagButton = new Button("Add Tag");
 
-        tagsInput.getChildren().addAll(tagField, addTagButton);
+        // Define tagslist
         ListView<String> tagsList = new ListView<>();
         ObservableList<String> tags = FXCollections.observableArrayList();
         tagsList.setItems(tags);
 
         // Add event handler for add tag button
         addTagButton.setOnAction(e -> {
-            String tag = tagField.getText();
-            if (!tag.isEmpty()) {
+            // Get tag from combo box
+            String tag = tagComboBox.getEditor().getText();
+
+            if (!tag.isEmpty() && !tagsList.getItems().contains(tag)) {
                 tagsList.getItems().add(tag);
-                tagField.clear();
+                tagComboBox.getEditor().clear();
             }
         });
 
+        tagsInput.getChildren().addAll(tagComboBox, addTagButton);
         root.getChildren().addAll(tagsLabel, tagsInput, tagsList);
 
         // Save Recipe button
