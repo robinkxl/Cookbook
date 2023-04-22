@@ -118,11 +118,15 @@ public class ControllerManager {
     showView(this.addRecipeController);
   }
 
+  public void updateBrowserView() {
+    ((BrowserController) browserController).updateRecipeList(cookBook.getRecipes());
+  }
+  
   /**
    * Display the page associated with the given controller.
    */
   private void showView(BaseController controller) {
     this.root.setCenter(controller.getView());
     this.setTitle(controller.getTitle());
-}
+  }
 } 

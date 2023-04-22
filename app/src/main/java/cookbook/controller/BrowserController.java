@@ -128,4 +128,8 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     this.browserView.displayRecipes(filteredResults);
   }
 
+  public void updateRecipeList(ArrayList<Recipe> updatedRecipeList) {
+    browserView.updateRecipeList(updatedRecipeList);
+  }
+
 }
