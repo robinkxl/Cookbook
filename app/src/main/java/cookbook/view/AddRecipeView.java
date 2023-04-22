@@ -24,7 +24,6 @@ public class AddRecipeView {
     private TextField ingredientNameField;
     private TextField quantityField;
     private TextField measureUnitField;
-    private TextField tagField;
     private TableView<Ingredient> ingredientsTable;
 
     public AddRecipeView() {
@@ -101,7 +100,9 @@ public class AddRecipeView {
         });
 
         ingredientsInput.getChildren().addAll(ingredientNameField, quantityField, measureUnitField, addIngredientButton);
-        TableView<Ingredient> ingredientsTable = new TableView<>();
+
+        ingredientsTable = new TableView<>();
+        
         TableColumn<Ingredient, String> ingredientNameColumn = new TableColumn<>("Ingredient");
         ingredientNameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
         TableColumn<Ingredient, String> quantityColumn = new TableColumn<>("Quantity");
