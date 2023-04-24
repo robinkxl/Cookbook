@@ -31,6 +31,9 @@ public class RecipeController implements RecipeViewObserver, BaseController {
     return this.recipeView.getView();
   }
 
+  /**
+   * Go back to the Home Page.
+   */
   public void handleBackToBrowserClicked() {
     this.controllerManager.showBrowserView();
   }
