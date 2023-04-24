@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -16,8 +17,15 @@ import javafx.scene.text.Text;
 public class HomePageView {
   private HomePageViewObserver observer;
   private BorderPane view;
-    
-  public HomePageView() {
+  private View mainView;
+
+  /**
+   * Home Page View Constructor.
+   *
+   * @param mainView the main view
+   */
+  public HomePageView(View mainView) {
+    this.mainView = mainView;
     this.view = new BorderPane();
     initLayout();
   }
@@ -26,8 +34,8 @@ public class HomePageView {
     this.observer = observer;
   }
 
-  public Node getView() {
-    return this.view;
+  public void display() {
+    mainView.display(this.view, "Home Page");
   }
 
   /**

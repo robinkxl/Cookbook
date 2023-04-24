@@ -3,39 +3,27 @@ package cookbook.controller;
 import javafx.scene.Node;
 import java.util.ArrayList;
 import cookbook.model.Recipe;
+import cookbook.model.CookbookFacade;
 import cookbook.view.AddRecipeView;
 import cookbook.view.AddRecipeViewObserver;
+import cookbook.view.View;
 
 /**
  * Controller for managing adding a new recipe to the cookbook.
  */
-public class AddRecipeController implements BaseController, AddRecipeViewObserver {
-  private AddRecipeView addRecipeView;
-  private ControllerManager controllerManager; 
+public class AddRecipeController implements AddRecipeViewObserver {
 
-  /**
-   * Add Recipe Controller Constructor.
-   *
-   * @param controllerManager the main controller (used to navigate to other controllers)
-   */
-  public AddRecipeController(ControllerManager controllerManager) {
-    this.controllerManager = controllerManager; 
-    this.addRecipeView = new AddRecipeView();
+  private AddRecipeView addRecipeView;
+  private CookbookFacade model;
+
+  public AddRecipeController(View view, CookbookFacade model) {
+    this.model = model;
+    this.addRecipeView = new AddRecipeView(view);
     this.addRecipeView.setObserver(this);
   }
 
-  public String getTitle() {
-    return "Add Recipe";
-  }
-
-  public Node getView() {
-    return this.addRecipeView.getView();
-  }
-
-  // Implement the AddRecipeViewObserver methods
-  @Override
-  public void handleBackToBrowserClicked() {
-    controllerManager.showBrowserView(); 
+  public void goToAddRecipe() {
+    addRecipeView.display();
   }
 
   @Override
@@ -43,7 +31,6 @@ public class AddRecipeController implements BaseController, AddRecipeViewObserve
       ArrayList<String[]> ingredientsData, ArrayList<String> tagsData) {
     Recipe recipe = new Recipe(recipeData[0], recipeData[1], 
         recipeData[2], ingredientsData, tagsData);
-    controllerManager.getCookbook().addRecipe(recipe); 
-    controllerManager.showBrowserView(); 
+    model.addRecipe(recipe);
   }
 }

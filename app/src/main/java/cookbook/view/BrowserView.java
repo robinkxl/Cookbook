@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -20,60 +21,71 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.CheckBox;
 
 public class BrowserView {
 
     private BrowserViewObserver observer;
-    private ArrayList<Recipe> recipeList;
     private BorderPane view;
     private TextField searchByNameField;
     private TextField searchByIngredientField;
     private FlowPane tagsFlowPane;
     private GridPane grid;
+    private View mainView;
 
     /**
      * Browser View Constructor.
      */
-    public BrowserView(ArrayList<Recipe> recipeList) {
-        this.recipeList = recipeList;
+    public BrowserView(View mainView, ArrayList<Recipe> recipeList) {
+        this.mainView = mainView;
         view = new BorderPane();
         this.grid = new GridPane();
         this.tagsFlowPane = new FlowPane(5, 5);
-        initLayout();
+        initLayout(recipeList);
     }
 
+    /**
+     * Set an observer of the browser view.
+     */
     public void setObserver(BrowserViewObserver observer) {
         this.observer = observer;
     }
 
-    public Node getView() {
-        return this.view;
-    }
+    /**
+     * Display the recipe browser.
+     */
+    public void display() {
+        mainView.display(this.view, "Browser");
+      }
 
     /**
-     * Initialize the layout of the browser page.
+     * Initialize the view for the recipe browser.
+     *
+     * @param recipeList the recipes of the cookbook
      */
-    private void initLayout() {
+    private void initLayout(ArrayList<Recipe> recipeList) {
         // Create a grid pane for the options
         grid = new GridPane();
-        grid.setAlignment(Pos.TOP_LEFT);
-        grid.setPrefWidth(800);
+        grid.setAlignment(Pos.CENTER);
+        grid.setPrefWidth(1024);
         grid.setPadding(new Insets(20, 20, 20, 20));
         grid.setVgap(20);
         grid.setHgap(10);
     
         // Add a title to the homepage
         Text title = new Text("Recipe Browser ");
-        title.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+        title.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         grid.add(title, 0, 0, 2, 1);
-    
+        title.setFill(Color.GREEN);
+        GridPane.setHalignment(title, HPos.CENTER);
+        
         // Add option to return to home
         Button backButton = new Button("Back to Home Page");
-        backButton.setFont(Font.font("Arial", 12));
+        backButton.setFont(Font.font("Arial", 14));
         backButton.setOnAction(e -> {
             if (observer != null) {
-                observer.handleBackToHomeClicked();
+                return;
             }
         });
         grid.add(backButton, 0, 1, 1, 1);
@@ -82,6 +94,9 @@ public class BrowserView {
         // Add search input fields for name and ingredients
         Label searchByNameLabel = new Label("Search by Name:");
         grid.add(searchByNameLabel, 0, 2);
+        searchByNameLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByNameLabel.setTextFill(Color.GREY);
+
     
         searchByNameField = new TextField();
         searchByNameField.setPrefWidth(300);
@@ -89,6 +104,9 @@ public class BrowserView {
     
         Label searchByIngredientLabel = new Label("Search by Ingredients:");
         grid.add(searchByIngredientLabel, 0, 3);
+        searchByIngredientLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByIngredientLabel.setTextFill(Color.GREY);
+
     
         searchByIngredientField = new TextField();
         searchByIngredientField.setPrefWidth(300);
@@ -97,12 +115,15 @@ public class BrowserView {
         // Add tags View
         tagsFlowPane.setHgap(5);
         tagsFlowPane.setVgap(5);
-        tagsFlowPane.setPrefWrapLength(250); // Set the preferred width before wrapping to the next row
+        // Set the preferred width before wrapping to the next row
+        tagsFlowPane.setPrefWrapLength(250); 
     
         ObservableList<String> tags = FXCollections.observableArrayList("vegan", "vegetarian", "lactose free", "gluten free", "starter", "main course", "dessert and sweets");
     
         for (String tag : tags) {
             CheckBox checkBox = new CheckBox(tag);
+            checkBox.setFont(Font.font("Arial", FontWeight.NORMAL, 16));
+            checkBox.setTextFill(Color.GREY); 
             tagsFlowPane.getChildren().add(checkBox);
         }
     
@@ -110,6 +131,7 @@ public class BrowserView {
     
         // Add search button
         Button searchButton = new Button("Search");
+        searchButton.setStyle("-fx-text-fill: grey;");
         searchButton.setOnAction(e -> {
             if (observer != null) {
                 String searchTextByName = searchByNameField.getText();
@@ -129,7 +151,7 @@ public class BrowserView {
         view.setCenter(scrollPane);
         displayRecipes(recipeList);
     }
-    
+
     /**
      * Return tags selected by the user.
      */
@@ -144,7 +166,7 @@ public class BrowserView {
             }
         }
         return selectedTags;
-    }
+    }  
     
     /**
      * Display the given recipes.
@@ -156,10 +178,11 @@ public class BrowserView {
     
         // Add a Text node to display the number of recipes found
         Text recipeCount = new Text(recipeList.size() + " recipes found");
-        recipeCount.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+        recipeCount.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         recipeCount.setId("recipeCount"); // Set the unique ID for the recipe count Text node
         grid.add(recipeCount, 0, 5, 2, 1);
         GridPane.setHalignment(recipeCount, HPos.CENTER);
+        recipeCount.setFill(Color.BLUEVIOLET);
     
         // Add a separator line before the recipe buttons
         Separator separator = new Separator(Orientation.HORIZONTAL);
@@ -167,22 +190,29 @@ public class BrowserView {
     
     
         for (int i = 0; i < recipeList.size(); i++) {
-    
             Recipe recipe = recipeList.get(i);
-    
             Button recipeButton = new Button(recipe.getName());
-            recipeButton.setFont(Font.font("Arial", 12));
+            recipeButton.setFont(Font.font("Arial", 20));
+            recipeButton.setStyle("-fx-text-fill: green;");
             recipeButton.setOnAction(e -> {
                 if (observer != null) {
                     observer.handleGoToRecipeClicked(recipe);
                 }
             });
-            grid.add(recipeButton, 0, i + 7, 1, 1);
-            GridPane.setHalignment(recipeButton, javafx.geometry.HPos.LEFT);
-            int columnIndex = 1;
+
+        // Add a tooltip with the short description for hovering effect
+        Tooltip tooltip = new Tooltip(recipe.getShortDesc()); 
+        tooltip.setFont(Font.font("Arial", 22));
+        tooltip.setStyle("-fx-background-color: green; -fx-text-fill: white;");
+        Tooltip.install(recipeButton, tooltip);
+
+        grid.add(recipeButton, 0, i + 7, 1, 1);
+        GridPane.setHalignment(recipeButton, javafx.geometry.HPos.LEFT);
+        int columnIndex = 1;
             for (int j = 0; j < recipe.getTags().size(); j++) {
-                Text recipeInfo = new Text(recipe.getTags().get(j));
-                recipeInfo.setFont(Font.font("Arial", FontWeight.BOLD, 10));
+                Text recipeInfo = new Text("# " + recipe.getTags().get(j));
+                recipeInfo.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+				recipeInfo.setFill(Color.GREY);
                 grid.add(recipeInfo, columnIndex, i + 7, 1, 1);
                 GridPane.setHalignment(recipeInfo, javafx.geometry.HPos.RIGHT);
                 columnIndex++;
@@ -203,8 +233,5 @@ public class BrowserView {
             }
         }
     }
-    
-    
-    
-    
+
 }

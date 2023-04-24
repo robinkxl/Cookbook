@@ -36,6 +36,15 @@ public class CookbookFacade {
     }
 
     /**
+     * Set the recipes of the cookbook.
+     *
+     * @param recipes the recipe objects
+     */
+    public void setRecipes(ArrayList<Recipe> recipes) {
+        this.recipes.addAll(recipes);
+    }
+
+    /**
      * Delete a recipe from the cookbook.
      *
      * @param name the name of the recipe to remove.
@@ -122,9 +131,24 @@ public class CookbookFacade {
      */
     public ArrayList<Recipe> getRecipesWithFilters(ArrayList<String> keywords, ArrayList<String> ingredients, ArrayList<String> tags) {
         ArrayList<Recipe> filteredRecipes = new ArrayList<Recipe>();
-        filteredRecipes.addAll(getRecipesWithName(keywords));
-        filteredRecipes.retainAll(getRecipesWithIngredients(ingredients));
-        filteredRecipes.retainAll(getRecipesWithTags(tags));
+
+        // Apply keywords filter
+        if (!keywords.isEmpty()) {
+            filteredRecipes.addAll(getRecipesWithName(keywords));
+        // If no keywords are given add all the recipes
+        } else {
+            filteredRecipes.addAll(recipes);
+        }
+
+        // Apply ingredients filter and retain mutual recipes
+        if (!ingredients.isEmpty()) {
+            filteredRecipes.retainAll(getRecipesWithIngredients(ingredients));
+        }
+
+        // Apply tags filter and retain mutual recipes
+        if (!tags.isEmpty()) {
+            filteredRecipes.retainAll(getRecipesWithTags(tags));
+        }
 
         return filteredRecipes;
     }

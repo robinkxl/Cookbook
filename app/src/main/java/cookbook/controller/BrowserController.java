@@ -5,121 +5,76 @@ import javafx.scene.Node;
 import java.util.ArrayList;
 import java.util.Arrays;
 import cookbook.model.Recipe;
+import cookbook.model.CookbookFacade;
 import cookbook.view.BrowserView;
 import cookbook.view.BrowserViewObserver;
+import cookbook.view.View;
 
 /**
  * Controller for managing the browsing of recipes.
  */
-public class BrowserController implements BrowserViewObserver, BaseController {
+public class BrowserController implements BrowserViewObserver {
 
-  private ControllerManager controllerManager;
+  // private ControllerManager controllerManager;
   private BrowserView browserView;
-  private ArrayList<Recipe> recipes;
+  // private ArrayList<Recipe> recipes;
+  private CookbookFacade model;
+  private RecipeController recipeViewer;
 
   /**
    * Browser Controller Constructor.
    *
-   * @param controllerManager the main controller (used to navigate to other controllers)
+   * @param view the main view
+   * @param model the facade to the model
    */
-  public BrowserController(ControllerManager controllerManager) {
+  public BrowserController(View view, CookbookFacade model) {
     // initialize attributes
-    this.controllerManager = controllerManager;
-    recipes = this.controllerManager.getCookbook().getRecipes();
-    this.browserView = new BrowserView(recipes);
+    this.browserView = new BrowserView(view, model.getRecipes());
+    this.model = model;
+    recipeViewer = new RecipeController(view, model);
 
     // become an observer of the browser's view.
     this.browserView.setObserver(this);
   }
 
-  /**
-   * Add the main controller as an attribute.
-   *
-   * @param manager the main controller
-   */
-  public void setControllerManager(ControllerManager manager) {
-    this.controllerManager = manager;
-}
-
-  public String getTitle() {
-    return "Recipe Browser";
-  }
-
-  public Node getView() {
-    return this.browserView.getView();
+  public void goToBrowser() {
+    browserView.display();
   }
 
   /**
    * Display the recipe browser.
    */
+  /*
   public void handleBrowseRecipesClicked() {
     this.controllerManager.showBrowserView();
   }
-
-  @Override
-  public void handleBackToHomeClicked() {
-    this.browserView.resetSearchInputs();
-    updateDisplayedRecipes(recipes);
-    this.controllerManager.showHomePageView();
-  }
+  */
 
   @Override
   public void handleGoToRecipeClicked(Recipe recipe) {
-    this.controllerManager.showRecipeView();
+    recipeViewer.goToRecipe(recipe);
   }
 
   @Override
   public void handleSearch(String searchTextByName, String searchTextByIngredient, ObservableList<String> selectedTags) {
-
-    ArrayList<Recipe> searchResults = new ArrayList<>();
-    selectedTags = browserView.getSelectedTags();
-
-    ArrayList<Recipe> nameSearchResults = new ArrayList<>();
-    ArrayList<Recipe> ingredientSearchResults = new ArrayList<>();
-
+    // Convert keywords string into an arraylist
+    ArrayList<String> keywords = new ArrayList<>();
     if (!searchTextByName.isEmpty()) {
-        String[] names = searchTextByName.split(" ");
-        ArrayList<String> nameList = new ArrayList<>(Arrays.asList(names));
-        nameSearchResults.addAll(this.controllerManager.getCookbook().getRecipesWithName(nameList));
+        keywords.addAll(Arrays.asList(searchTextByName.split(" ")));
     }
 
+    // Convert ingredients string into an arraylist
+    ArrayList<String> ingredients = new ArrayList<>();
     if (!searchTextByIngredient.isEmpty()) {
-        String[] ingredients = searchTextByIngredient.split(" ");
-        ArrayList<String> ingredientList = new ArrayList<>(Arrays.asList(ingredients));
-        ingredientSearchResults.addAll(this.controllerManager.getCookbook().getRecipesWithIngredients(ingredientList));
+        ingredients.addAll(Arrays.asList(searchTextByIngredient.split(" ")));
     }
 
-    if (!searchTextByName.isEmpty() && !searchTextByIngredient.isEmpty()) {
-        for (Recipe recipe : nameSearchResults) {
-            if (ingredientSearchResults.contains(recipe)) {
-                searchResults.add(recipe);
-            }
-        }
-    } else if (!searchTextByName.isEmpty()) {
-        searchResults.addAll(nameSearchResults);
-    } else if (!searchTextByIngredient.isEmpty()) {
-        searchResults.addAll(ingredientSearchResults);
-    } else {
-        searchResults.addAll(this.controllerManager.getCookbook().getRecipes());
-    }
+    // Convert tags observable list into an arraylist
+    ArrayList<String> tags = new ArrayList<>(selectedTags);
 
-    ArrayList<Recipe> filteredResults = new ArrayList<>();
-    ArrayList<String> selectedTagList = new ArrayList<>(selectedTags);
-
-
-    ArrayList<Recipe> recipeWithSelectedTags = this.controllerManager.getCookbook().getRecipesWithTags(selectedTagList);
-
-    if (!selectedTags.isEmpty()) {
-      for (Recipe recipe : searchResults) {
-        if (recipeWithSelectedTags.contains(recipe)) {
-          filteredResults.add(recipe);
-        }
-      }
-    } else {
-      filteredResults.addAll(searchResults);
-    }
-    updateDisplayedRecipes(filteredResults);
-}
+    // Apply the filters and display the filtered recipes
+    browserView.displayRecipes(model.getRecipesWithFilters(keywords, ingredients, tags));
+  }
 
   /**
    * Update recipes with the new filters.
