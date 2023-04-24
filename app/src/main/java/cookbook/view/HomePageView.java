@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -45,6 +46,7 @@ public class HomePageView {
     // Add a title to the homepage
     Text title = new Text("Welcome to Cookbook!");
     title.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+    title.setFill(Color.GREEN);
     grid.add(title, 0, 0, 2, 1);
 
     // Add five options to the homepage, one per row

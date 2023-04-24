@@ -2,12 +2,9 @@ package cookbook.view;
 
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
@@ -54,21 +51,17 @@ public class RecipeView {
     scrollPane.setContent(vbox);
     scrollPane.setFitToWidth(true);
     scrollPane.setPadding(new Insets(10));
-    vbox.prefWidthProperty().bind(scrollPane.widthProperty().subtract(20));
     scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
     scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-    VBox.setVgrow(vbox, Priority.ALWAYS);
-    vbox.minWidthProperty().bind(scrollPane.widthProperty().subtract(20));
+
+    // Bind vbox width properties to scrollPane width properties
     vbox.prefWidthProperty().bind(scrollPane.widthProperty().subtract(20));
-    vbox.maxWidthProperty().bind(scrollPane.widthProperty().subtract(20));
-    scrollPane.layout();
-    scrollPane.setFitToWidth(true);
-            
+
     // Add scroll pane to view
     view.setCenter(scrollPane);
 
     // Add a back to broswer button
-    Button backButton = new Button("Back to Browser");
+    Button backButton = new Button("Back to Recipe Browser");
     backButton.setOnAction(e -> {
       if (observer != null) {
           observer.handleBackToBrowserClicked();
@@ -82,44 +75,63 @@ public class RecipeView {
 
     // Add a title (recipe name)
     Text title = new Text(recipe.getName());
-    title.setFont(Font.font("Arial", FontWeight.BOLD, 30));
-    vbox.getChildren().add(title);
-    GridPane.setHalignment(title, HPos.CENTER);
+    title.setFont(Font.font("Arial", FontWeight.BOLD, 32));
+    HBox titleBox = new HBox(title);
+    titleBox.setAlignment(Pos.CENTER);
+    vbox.getChildren().add(titleBox);
 
     // Add short description with italics
-    Text shortDescription = new Text(recipe.getShortDesc()); 
-    shortDescription.setFont(Font.font("Arial", FontPosture.ITALIC, 24));
-    vbox.getChildren().add(shortDescription);
+    Text shortDescription = new Text(recipe.getShortDesc());
+    shortDescription.setFont(Font.font("Arial", FontPosture.ITALIC, 28));
+    HBox shortDescriptionBox = new HBox(shortDescription);
+    shortDescriptionBox.setAlignment(Pos.CENTER);
+    vbox.getChildren().add(shortDescriptionBox);
+
 
     // Add ingredients as a list
     Text ingredientsTitle = new Text("Ingredients:");
-    ingredientsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 22));
-    vbox.getChildren().add(ingredientsTitle);
+    ingredientsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+    HBox ingredientsTitleBox = new HBox(ingredientsTitle);
+    ingredientsTitleBox.setAlignment(Pos.CENTER_LEFT);
+    vbox.getChildren().add(ingredientsTitleBox);
 
     for (Ingredient ingredient : recipe.getIngredients()) {
         Text ingredientText = new Text(ingredient.toString());
-        vbox.getChildren().add(ingredientText);
+        ingredientText.setFont(Font.font("Arial", 20));
+        HBox ingredientBox = new HBox(ingredientText);
+        ingredientBox.setAlignment(Pos.CENTER_LEFT);
+        vbox.getChildren().add(ingredientBox);
     }
 
 
 
     // Display directions
     Text directionsTitle = new Text("Directions:");
-    directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
-    vbox.getChildren().add(directionsTitle);
+    directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+    HBox directionsTitleBox = new HBox(directionsTitle);
+    directionsTitleBox.setAlignment(Pos.CENTER_LEFT);
+    vbox.getChildren().add(directionsTitleBox);
 
     Text directions = new Text(recipe.getDirections());
-    vbox.getChildren().add(directions);
+    directions.setFont(Font.font("Arial", 20));
+    HBox directionsBox = new HBox(directions);
+    directionsBox.setAlignment(Pos.CENTER_LEFT);
+    vbox.getChildren().add(directionsBox);
 
 
     // Display tags
     Text tagsTitle = new Text("Tags:");
-    tagsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
-    vbox.getChildren().add(tagsTitle);
+    tagsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+    HBox tagsTitleBox = new HBox(tagsTitle);
+    tagsTitleBox.setAlignment(Pos.CENTER_LEFT);
+    vbox.getChildren().add(tagsTitleBox);
 
     for (String tag : recipe.getTags()) {
-        Text tagText = new Text(tag);
-        vbox.getChildren().add(tagText);
+        Text tagText = new Text("# "+tag);
+        tagText.setFont(Font.font("Arial", FontPosture.ITALIC, 16));
+        HBox tagBox = new HBox(tagText);
+        tagBox.setAlignment(Pos.CENTER_LEFT);
+        vbox.getChildren().add(tagBox);
     }
 
   }
