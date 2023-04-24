@@ -63,7 +63,6 @@ public class ControllerManager {
   private void initControllers() {
     this.homePageController = new HomePageController(this);
     this.browserController = new BrowserController(this);
-    this.recipeController = new RecipeController(this);
     this.addRecipeController = new AddRecipeController(this);
   }
 
