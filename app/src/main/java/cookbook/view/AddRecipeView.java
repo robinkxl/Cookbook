@@ -22,7 +22,6 @@ public class AddRecipeView {
 
   private TextField nameField;
   private TextField descField;
-  private TextArea directionsArea;
   private TextField ingredientNameField;
   private TextField quantityField;
   private TextField measureUnitField;
