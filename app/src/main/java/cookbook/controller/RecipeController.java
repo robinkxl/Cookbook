@@ -2,31 +2,30 @@ package cookbook.controller;
 
 import javafx.scene.Node;
 import cookbook.view.RecipeView;
+import cookbook.view.RecipeViewObserver;
+
+
 import cookbook.model.Recipe;
 
-/**
- * Controller for managing the detailed view of a recipe.
- */
-public class RecipeController implements BaseController {
-
+public class RecipeController implements RecipeViewObserver, BaseController {
   private ControllerManager controllerManager;
   private RecipeView recipeView;
   private Recipe recipe;
   
-  /**
-   * Recipe Controller Constructor.
-   *
-   * @param controllerManager the main controller (used to navigate to other controllers)
-   */
-  public RecipeController(ControllerManager controllerManager) {
+
+  public RecipeController(ControllerManager controllerManager, Recipe recipe) {
     this.controllerManager = controllerManager;
-    this.recipe = this.controllerManager.getCookbook().getRecipes().get(0);
-    this.recipeView = new RecipeView(this, recipe);
+    this.recipe = recipe;
+    this.recipeView = new RecipeView(recipe);
+    this.recipeView.setObserver(this);
   }
 
-  public String getTitle() {
-    return "Recipe for" + this.recipe.getName();
+  public void setRecipe(Recipe recipe) {
+    this.recipe = recipe;
+    this.recipeView.setRecipe(recipe);
   }
+
+
 
   public Node getView() {
     return this.recipeView.getView();
@@ -38,5 +37,13 @@ public class RecipeController implements BaseController {
   public void handleBackToBrowserClicked() {
     this.controllerManager.showBrowserView();
   }
+
+
+  @Override
+  public void handleBackToHomeClicked() {
+    this.controllerManager.showHomePageView();
+  }
+
+
   
 }

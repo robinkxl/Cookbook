@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -22,6 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.CheckBox;
 
 public class BrowserView{
@@ -60,8 +62,8 @@ public class BrowserView{
     private void initLayout() {
         // Create a grid pane for the options
         grid = new GridPane();
-        grid.setAlignment(Pos.TOP_LEFT);
-        grid.setPrefWidth(800);
+        grid.setAlignment(Pos.CENTER);
+        grid.setPrefWidth(1024);
         grid.setPadding(new Insets(20, 20, 20, 20));
         grid.setVgap(20);
         grid.setHgap(10);
@@ -70,7 +72,9 @@ public class BrowserView{
         Text title = new Text("Recipe Browser ");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 40));
         grid.add(title, 0, 0, 2, 1);
-    
+        title.setFill(Color.GREEN);
+        GridPane.setHalignment(title, HPos.CENTER);
+        
         // Add option to return to home
         Button backButton = new Button("Back to Home Page");
         backButton.setFont(Font.font("Arial", 12));
@@ -85,6 +89,9 @@ public class BrowserView{
         // Add search input fields for name and ingredients
         Label searchByNameLabel = new Label("Search by Name:");
         grid.add(searchByNameLabel, 0, 2);
+        searchByNameLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByNameLabel.setTextFill(Color.GREY);
+
     
         searchByNameField = new TextField();
         searchByNameField.setPrefWidth(300);
@@ -92,6 +99,9 @@ public class BrowserView{
     
         Label searchByIngredientLabel = new Label("Search by Ingredients:");
         grid.add(searchByIngredientLabel, 0, 3);
+        searchByIngredientLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByIngredientLabel.setTextFill(Color.GREY);
+
     
         searchByIngredientField = new TextField();
         searchByIngredientField.setPrefWidth(300);
@@ -106,6 +116,7 @@ public class BrowserView{
     
         for (String tag : tags) {
             CheckBox checkBox = new CheckBox(tag);
+            checkBox.setTextFill(Color.STEELBLUE); 
             tagsFlowPane.getChildren().add(checkBox);
         }
     
@@ -113,6 +124,7 @@ public class BrowserView{
     
         // Add search button
         Button searchButton = new Button("Search");
+        searchButton.setStyle("-fx-text-fill: grey;");
         searchButton.setOnAction(e -> {
             if (observer != null) {
                 String searchTextByName = searchByNameField.getText();
@@ -157,6 +169,8 @@ public class BrowserView{
         recipeCount.setId("recipeCount"); // Set the unique ID for the recipe count Text node
         grid.add(recipeCount, 0, 5, 2, 1);
         GridPane.setHalignment(recipeCount, HPos.CENTER);
+        recipeCount.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        recipeCount.setFill(Color.BLUEVIOLET);
     
         // Add a separator line before the recipe buttons
         Separator separator = new Separator(Orientation.HORIZONTAL);
@@ -168,18 +182,27 @@ public class BrowserView{
             Recipe recipe = recipeList.get(i);
     
             Button recipeButton = new Button(recipe.getName());
-            recipeButton.setFont(Font.font("Arial", 12));
+            recipeButton.setFont(Font.font("Arial", 18));
+            recipeButton.setStyle("-fx-text-fill: green;");
             recipeButton.setOnAction(e -> {
                 if (observer != null) {
                     observer.handleGoToRecipeClicked(recipe);
                 }
             });
+
+        // Add a tooltip with the short description for hovering effect
+        Tooltip tooltip = new Tooltip(recipe.getShortDesc()); 
+        tooltip.setFont(Font.font("Arial", 16));
+        tooltip.setStyle("-fx-background-color: aliceblue; -fx-text-fill: seagreen;");
+        Tooltip.install(recipeButton, tooltip);
+
             grid.add(recipeButton, 0, i + 7, 1, 1);
             GridPane.setHalignment(recipeButton, javafx.geometry.HPos.LEFT);
             int columnIndex = 1;
             for (int j = 0; j < recipe.getTags().size(); j++) {
                 Text recipeInfo = new Text(recipe.getTags().get(j));
-                recipeInfo.setFont(Font.font("Arial", FontWeight.BOLD, 10));
+                recipeInfo.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+                recipeInfo.setFill(Color.STEELBLUE); 
                 grid.add(recipeInfo, columnIndex, i + 7, 1, 1);
                 GridPane.setHalignment(recipeInfo, javafx.geometry.HPos.RIGHT);
                 columnIndex++;

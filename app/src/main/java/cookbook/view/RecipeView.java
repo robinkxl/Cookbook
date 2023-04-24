@@ -1,29 +1,42 @@
 package cookbook.view;
 
-import cookbook.controller.RecipeController;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import cookbook.model.Ingredient;
 import cookbook.model.Recipe;
 
 
 public class RecipeView {
-  private RecipeController recipeController;
+  private RecipeViewObserver observer;
   private BorderPane view;
   private Recipe recipe;
+  private VBox vbox;
 
-  public RecipeView(RecipeController recipeController, Recipe recipe) {
-    this.recipeController = recipeController;
+  public RecipeView(Recipe recipe) {
     this.recipe = recipe;
     this.view = new BorderPane();
-
     initLayout();
+  }
+
+  public void setObserver(RecipeViewObserver observer) {
+    this.observer = observer;
+  }
+
+  public void setRecipe(Recipe recipe) {
+    this.recipe = recipe;
   }
 
   public Node getView() {
@@ -31,32 +44,85 @@ public class RecipeView {
   }
   
   public void initLayout() {
-    GridPane grid = new GridPane();
-    grid.setAlignment(Pos.CENTER);
-    grid.setPadding(new Insets(20, 20, 20, 20));
-    grid.setVgap(20);
-    grid.setHgap(10);
+    vbox = new VBox();
+    vbox.setAlignment(Pos.CENTER);
+    vbox.setSpacing(10);
+    vbox.setPadding(new Insets(20, 20, 20, 20));
+    
+    // Add the VBox to a scroll pane
+    ScrollPane scrollPane = new ScrollPane();
+    scrollPane.setContent(vbox);
+    scrollPane.setFitToWidth(true);
+    scrollPane.setPadding(new Insets(10));
+    vbox.prefWidthProperty().bind(scrollPane.widthProperty().subtract(20));
+    scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+    scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+    VBox.setVgrow(vbox, Priority.ALWAYS);
+    vbox.minWidthProperty().bind(scrollPane.widthProperty().subtract(20));
+    vbox.prefWidthProperty().bind(scrollPane.widthProperty().subtract(20));
+    vbox.maxWidthProperty().bind(scrollPane.widthProperty().subtract(20));
+    scrollPane.layout();
+    scrollPane.setFitToWidth(true);
+            
+    // Add scroll pane to view
+    view.setCenter(scrollPane);
 
-    // Add a title to the homepage
-    Text title = new Text("Recipe for " + recipe.getName());
-    title.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-    grid.add(title, 0, 0, 2, 1);
-
-    // Add option to return to home
+    // Add a back to broswer button
     Button backButton = new Button("Back to Browser");
-    backButton.setFont(Font.font("Arial", 12));
-    backButton.setOnAction(e -> {       
-      recipeController.handleBackToBrowserClicked();
+    backButton.setOnAction(e -> {
+      if (observer != null) {
+          observer.handleBackToBrowserClicked();
+      }
     });
-    grid.add(backButton, 0, 1, 1, 1);
-    GridPane.setHalignment(backButton, javafx.geometry.HPos.LEFT);
+    HBox topBar = new HBox();
+    topBar.setAlignment(Pos.CENTER);
+    topBar.setPadding(new Insets(10));
+    topBar.getChildren().add(backButton);
+    view.setTop(topBar);
 
-    // Add grid to view
-    view.setTop(grid);
+    // Add a title (recipe name)
+    Text title = new Text(recipe.getName());
+    title.setFont(Font.font("Arial", FontWeight.BOLD, 30));
+    vbox.getChildren().add(title);
+    GridPane.setHalignment(title, HPos.CENTER);
 
+    // Add short description with italics
+    Text shortDescription = new Text(recipe.getShortDesc()); 
+    shortDescription.setFont(Font.font("Arial", FontPosture.ITALIC, 24));
+    vbox.getChildren().add(shortDescription);
+
+    // Add ingredients as a list
+    Text ingredientsTitle = new Text("Ingredients:");
+    ingredientsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 22));
+    vbox.getChildren().add(ingredientsTitle);
+
+    for (Ingredient ingredient : recipe.getIngredients()) {
+        Text ingredientText = new Text(ingredient.toString());
+        vbox.getChildren().add(ingredientText);
+    }
+
+
+
+    // Display directions
+    Text directionsTitle = new Text("Directions:");
+    directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    vbox.getChildren().add(directionsTitle);
+
+    Text directions = new Text(recipe.getDirections());
+    vbox.getChildren().add(directions);
+
+
+    // Display tags
+    Text tagsTitle = new Text("Tags:");
+    tagsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    vbox.getChildren().add(tagsTitle);
+
+    for (String tag : recipe.getTags()) {
+        Text tagText = new Text(tag);
+        vbox.getChildren().add(tagText);
+    }
 
   }
-  
+}
 
   
-}

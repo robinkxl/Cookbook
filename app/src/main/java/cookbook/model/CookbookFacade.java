@@ -25,12 +25,6 @@ public class CookbookFacade {
     public void addRecipe(String recipe[], ArrayList<String[]> ingredients, ArrayList<String> tags) {
         recipes.add(new Recipe(recipe[0], recipe[1], recipe[2], ingredients, tags));
     }
-
-    /**
-     * Add a pre-made recipe object to the cookbook.
-     *
-     * @param recipe the recipe object.
-     */
     public void addRecipe(Recipe recipe) {
         recipes.add(recipe);
     }

@@ -72,19 +72,13 @@ public class ControllerManager {
    */
   private void initLayout() {
     this.root = new BorderPane();
-    Scene scene = new Scene(this.root, 800.0, 600.0);
+    Scene scene = new Scene(this.root, 1024.0, 768.0);
     this.stage.setScene(scene);
     this.stage.show();
     this.showHomePageView();
   }
 
-  private void setTitle(String title) {
-    this.stage.setTitle("Cookbook " + title);
-  }
 
-  /**
-   * Quit the application.
-   */
   public void end() {
     this.stage.close();
     System.exit(0);
@@ -104,10 +98,8 @@ public class ControllerManager {
     showView(this.browserController);
   }
 
-  /**
-   * Display a recipe.
-   */
-  public void showRecipeView() {
+  public void showRecipeView(Recipe recipe) {
+    this.recipeController = new RecipeController(this, recipe);
     showView(this.recipeController);
   }
 
@@ -127,6 +119,5 @@ public class ControllerManager {
    */
   private void showView(BaseController controller) {
     this.root.setCenter(controller.getView());
-    this.setTitle(controller.getTitle());
-  }
+}
 } 
