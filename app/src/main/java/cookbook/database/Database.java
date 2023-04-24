@@ -8,11 +8,17 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import cookbook.model.Recipe;
 
-
+/**
+ * Handler for the database connection.
+ */
 public class Database {
 
     private Connection connection;
 
+    /**
+     * Database Constructor.
+     * Opes the connection with the database.
+     */
     public Database() {
         try {
             connection = DriverManager.getConnection("jdbc:mysql://localhost/cookbook?user=root&password=12345678&useSSL=false");
@@ -26,6 +32,9 @@ public class Database {
         return connection;
     }
 
+    /**
+     * Load recipes from the database and return arraylist of Recipe (from model) objects.
+     */
     public ArrayList<Recipe> loadAllRecipes() {
         ArrayList<Recipe> recipes = new ArrayList<>();
         
@@ -40,9 +49,11 @@ public class Database {
                 String description = rs.getString(3);
                 String instructions = rs.getString(4);
 
+                // load ingredients and tags
                 ArrayList<String[]> ingredients = loadIngredientsForRecipe(recipeId);
                 ArrayList<String> tags = loadTagsForRecipe(name);
 
+                // create the recipe objects with ingredients and tags
                 Recipe recipe = new Recipe(name, description, instructions, ingredients, tags);
                 recipes.add(recipe);
             }
@@ -56,6 +67,9 @@ public class Database {
         return recipes;
     }
     
+    /**
+     * Load the ingredients of recipes from the database and return them in an arraylist of string arrays.
+     */
     private ArrayList<String[]> loadIngredientsForRecipe(int recipeId) {
         ArrayList<String[]> ingredients = new ArrayList<>();
     
@@ -82,6 +96,9 @@ public class Database {
         return ingredients;
     }
     
+    /**
+     * Load the tags of recipes from the database and return them in an arraylist of String Objects.
+     */
     private ArrayList<String> loadTagsForRecipe(String recipeName) {
         ArrayList<String> tags = new ArrayList<>();
     
@@ -107,8 +124,9 @@ public class Database {
         return tags;
     }
     
-
-    
+    /**
+     * Close the connection with the database.
+     */
     public void disconnect() {
         // disconnect from the database
         try {
