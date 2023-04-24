@@ -26,7 +26,10 @@ public class AddRecipeView {
   private TextField ingredientNameField;
   private TextField quantityField;
   private TextField measureUnitField;
+  private TextField directionLineField;
   private TableView<Ingredient> ingredientsTable;
+  private ListView<String> tagsList;
+  private ListView<String> directionsList;
 
   public AddRecipeView() {
     view = new BorderPane();
@@ -40,6 +43,7 @@ public class AddRecipeView {
   public Node getView() {
     return view;
   }
+
 
   private void initLayout() {
     VBox root = new VBox(10);
@@ -56,7 +60,19 @@ public class AddRecipeView {
       if (observer != null) {
         observer.handleBackToBrowserClicked();
       }
+
+      // Clear all fields
+      nameField.clear();
+      descField.clear();
+      directionLineField.clear();
+      directionsList.getItems().clear();
+      ingredientNameField.clear();
+      quantityField.clear();
+      measureUnitField.clear();
+      ingredientsTable.getItems().clear();
+      tagsList.getItems().clear();
     });
+
     root.getChildren().add(backButton);
 
     // Recipe name
@@ -71,8 +87,30 @@ public class AddRecipeView {
 
     // Directions
     Label directionsLabel = new Label("Directions:");
-    directionsArea = new TextArea();
-    root.getChildren().addAll(directionsLabel, directionsArea);
+
+    // Input for a single direction line
+    directionLineField = new TextField();
+    directionLineField.setPromptText("Add direction line");
+
+    // Button to add a new direction line
+    Button addDirectionLineButton = new Button("Add Direction Line");
+
+    //ListView for displaying added direction lines
+    directionsList = new ListView<>();
+    ObservableList<String> directionLines = FXCollections.observableArrayList();
+    directionsList.setItems(directionLines);
+
+    // Add event handler for add direction line button
+    addDirectionLineButton.setOnAction(e -> {
+      String directionLine = directionLineField.getText();
+      if (!directionLine.isEmpty()) {
+        directionsList.getItems().add(directionLine);
+        directionLineField.clear();
+      }
+    });
+
+    root.getChildren().addAll(directionsLabel, directionLineField, 
+        addDirectionLineButton, directionsList);
 
     // Ingredients
     Label ingredientsLabel = new Label("Ingredients:");
@@ -133,7 +171,7 @@ public class AddRecipeView {
     Button addTagButton = new Button("Add Tag");
 
     // Define tagslist
-    ListView<String> tagsList = new ListView<>();
+    tagsList = new ListView<>();
     ObservableList<String> tags = FXCollections.observableArrayList();
     tagsList.setItems(tags);
 
@@ -158,7 +196,12 @@ public class AddRecipeView {
       if (observer != null) {
         String name = nameField.getText();
         String description = descField.getText();
-        String directions = directionsArea.getText();
+        StringBuilder directionsBuilder = new StringBuilder();
+        for (String line : directionsList.getItems()) {
+          directionsBuilder.append(line).append(System.lineSeparator());
+        }
+        String directions = directionsBuilder.toString().trim();
+      
         ObservableList<Ingredient> ingredientsList = ingredientsTable.getItems();
         ObservableList<String> tagsListItems = tagsList.getItems();
         
@@ -172,6 +215,17 @@ public class AddRecipeView {
         String[] recipeData = new String[]{name, description, directions};
         observer.handleSaveRecipeClicked(recipeData, ingredientsData, tagsData);
       }
+
+      // Clear all fields
+      nameField.clear();
+      descField.clear();
+      directionLineField.clear();
+      directionsList.getItems().clear();
+      ingredientNameField.clear();
+      quantityField.clear();
+      measureUnitField.clear();
+      ingredientsTable.getItems().clear();
+      tagsList.getItems().clear();
     });
     root.setAlignment(Pos.CENTER);
     root.getChildren().add(saveButton);
