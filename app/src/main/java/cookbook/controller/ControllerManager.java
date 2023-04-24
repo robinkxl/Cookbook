@@ -53,10 +53,6 @@ public class ControllerManager {
   }
 
 
-  private void setTitle(String title) {
-    this.stage.setTitle("Cookbook " + title);
-  }
-
   public void end() {
     this.stage.close();
     System.exit(0);
@@ -79,6 +75,5 @@ public class ControllerManager {
 
   private void showView(BaseController controller) {
     this.root.setCenter(controller.getView());
-    this.setTitle(controller.getTitle());
 }
 } 

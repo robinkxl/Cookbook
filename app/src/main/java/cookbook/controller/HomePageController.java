@@ -17,10 +17,6 @@ public class HomePageController implements HomePageViewObserver, BaseController 
     }
 
 
-    public String getTitle() {
-        return "HomePage";
-    }
-
     public Node getView() {
         return this.homePageView.getView();
     }

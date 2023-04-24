@@ -26,9 +26,6 @@ public class BrowserController implements BrowserViewObserver, BaseController {
     this.controllerManager = manager;
 }
 
-  public String getTitle() {
-    return "Recipe Browser";
-  }
 
   public Node getView() {
     return this.browserView.getView();

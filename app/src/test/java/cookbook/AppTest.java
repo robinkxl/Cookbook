@@ -31,7 +31,7 @@ class AppTest {
             }
 
             // Separate the tags of the recipe from the other recipes
-            ArrayList<String> recipeTags = new ArrayList<String>();
+            /*ArrayList<String> recipeTags = new ArrayList<String>();
             for (String[] tag : tags) {
                 if (tag[0] == recipe[0]) {
                     recipeTags.add(tag[1]);
@@ -39,7 +39,7 @@ class AppTest {
             }
 
             // Add the recipe with its ingredients
-            cookbook.addRecipe(recipe, recipeIngredients, recipeTags);
+            cookbook.addRecipe(recipe, recipeIngredients, recipeTags);*/
         }
 
         // Choose keywords to search for

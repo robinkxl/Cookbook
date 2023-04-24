@@ -4,7 +4,6 @@ import javafx.scene.Node;
 import cookbook.view.RecipeView;
 import cookbook.view.RecipeViewObserver;
 
-import java.util.Arrays;
 
 import cookbook.model.Recipe;
 
@@ -26,9 +25,7 @@ public class RecipeController implements RecipeViewObserver, BaseController {
     this.recipeView.setRecipe(recipe);
   }
 
-  public String getTitle() {
-    return "Recipe for" + this.recipe.getName();
-  }
+
 
   public Node getView() {
     return this.recipeView.getView();
@@ -43,24 +40,7 @@ public class RecipeController implements RecipeViewObserver, BaseController {
   public void handleBackToHomeClicked() {
     this.controllerManager.showHomePageView();
   }
-  @Override
-  public void handleAddTag(String tag) {
-      // Add the tag to the Recipe object
-      recipe.getTags().add(tag);
 
-      // Update the RecipeView
-      recipeView.updateTags(tag);
-  }
 
-  @Override
-  public void handleAddComment(String comment) {
-      // Add the comment to the Recipe object
-      String currentComments = recipe.getComments();
-      String updatedComments = currentComments.isEmpty() ? comment : currentComments + "\n" + comment;
-      recipe.setComments(updatedComments);
-
-      // Update the RecipeView
-      recipeView.updateComments(comment);
-  }
   
 }
