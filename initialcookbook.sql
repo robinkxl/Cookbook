@@ -69,11 +69,11 @@ FOREIGN KEY (weekmenu_id) REFERENCES WeekMenuRecipe(weekmenu_id) ON DELETE CASCA
 
 INSERT INTO recipes (name, description, instructions, servings)
 VALUES
-('Chicken Alfredo', 'Creamy pasta dish with chicken and parmesan cheese', '1. Cook pasta according to package instructions. 2. In a separate pan, cook chicken until browned. 3. Add heavy cream and parmesan cheese to the chicken and cook until thickened. 4. Serve chicken mixture over cooked pasta.', 2),
-('Beef Tacos', 'Tacos filled with seasoned ground beef and toppings', '1. Brown ground beef in a pan. 2. Add taco seasoning and water to the beef and simmer. 3. Warm tortillas in a separate pan. 4. Assemble tacos with beef and desired toppings.', 2),
-('Spaghetti Bolognese', 'Classic Italian dish with spaghetti and tomato-based sauce', '1. Cook spaghetti according to package instructions. 2. In a separate pan, cook ground beef until browned. 3. Add chopped onions and garlic to the beef and cook until softened. 4. Add canned tomatoes, tomato paste, and seasonings to the beef mixture and simmer. 5. Serve beef mixture over cooked spaghetti.', 2),
-('Caprese Salad', 'Salad made with fresh mozzarella, tomatoes, and basil', '1. Slice fresh mozzarella and tomatoes. 2. Layer mozzarella and tomato slices on a plate. 3. Drizzle with olive oil and balsamic vinegar. 4. Sprinkle with salt, pepper, and chopped fresh basil.', 2),
-('Grilled Cheese', 'Classic sandwich made with bread and melted cheese', '1. Butter two slices of bread. 2. Place cheese between the slices of bread. 3. Cook sandwich on a hot skillet until bread is toasted and cheese is melted.', 2);
+('Chicken Alfredo', 'Creamy pasta dish with chicken and parmesan cheese', '1. Cook pasta according to package instructions. \n2. In a separate pan, cook chicken until browned. \n3. Add heavy cream and parmesan cheese to the chicken and cook until thickened. \n4. Serve chicken mixture over cooked pasta.', 2),
+('Beef Tacos', 'Tacos filled with seasoned ground beef and toppings', '1. Brown ground beef in a pan. \n2. Add taco seasoning and water to the beef and simmer. \n3. Warm tortillas in a separate pan. \n4. Assemble tacos with beef and desired toppings.', 2),
+('Spaghetti Bolognese', 'Classic Italian dish with spaghetti and tomato-based sauce', '1. Cook spaghetti according to package instructions. \n2. In a separate pan, cook ground beef until browned. \n3. Add chopped onions and garlic to the beef and cook until softened. \n4. Add canned tomatoes, tomato paste, and seasonings to the beef mixture and simmer. \n5. Serve beef mixture over cooked spaghetti.', 2),
+('Caprese Salad', 'Salad made with fresh mozzarella, tomatoes, and basil', '1. Slice fresh mozzarella and tomatoes. \n2. Layer mozzarella and tomato slices on a plate. \n3. Drizzle with olive oil and balsamic vinegar. \n4. Sprinkle with salt, pepper, and chopped fresh basil.', 2),
+('Grilled Cheese', 'Classic sandwich made with bread and melted cheese', '1. Butter two slices of bread. \n2. Place cheese between the slices of bread. \n3. Cook sandwich on a hot skillet until bread is toasted and cheese is melted.', 2);
 
 INSERT INTO ingredients (name, recipe_id, quantity, measurementUnit)
 VALUES
@@ -124,7 +124,7 @@ INSERT INTO recipe_tags (recipe_id, tag_id) VALUES
 
 
 INSERT INTO recipes (name, description, instructions, servings)
-VALUES ('Beef and Penne Pasta', 'Pasta dish with ground beef and penne', '1. Cook penne pasta according to package instructions. 2. Brown ground beef in a separate pan. 3. Add onion and garlic to the beef and cook until softened. 4. Add canned tomatoes, tomato paste, and taco seasoning to the beef and simmer. 5. Serve beef mixture over cooked penne pasta.', 2);
+VALUES ('Beef and Penne Pasta', 'Pasta dish with ground beef and penne', '1. Cook penne pasta according to package instructions. \n2. Brown ground beef in a separate pan. \n3. Add onion and garlic to the beef and cook until softened. \n4. Add canned tomatoes, tomato paste, and taco seasoning to the beef and simmer. \n5. Serve beef mixture over cooked penne pasta.', 2);
 
 
 INSERT INTO ingredients (name, recipe_id, quantity, measurementUnit)
@@ -143,7 +143,7 @@ VALUES (6, 1), (6, 3), (6, 4);
 
 
 INSERT INTO recipes (name, description, instructions, servings)
-VALUES ('Chicken Parmesan', 'Breaded chicken served with tomato sauce and melted cheese', '1. Preheat the oven to 375°F. 2. Pound chicken breasts until they are even in thickness. 3. Mix breadcrumbs, parmesan cheese, and Italian seasoning in a shallow dish. 4. Dip chicken in beaten egg, then coat with breadcrumb mixture. 5. Heat oil in a skillet and cook chicken until browned. 6. Transfer chicken to a baking dish, top with tomato sauce and mozzarella cheese. 7. Bake for 20-25 minutes or until cheese is melted and bubbly.', 4);
+VALUES ('Chicken Parmesan', 'Breaded chicken served with tomato sauce and melted cheese', '1. Preheat the oven to 375°F. \n2. Pound chicken breasts until they are even in thickness. \n3. Mix breadcrumbs, parmesan cheese, and Italian seasoning in a shallow dish. \n4. Dip chicken in beaten egg, then coat with breadcrumb mixture. \n5. Heat oil in a skillet and cook chicken until browned. \n6. Transfer chicken to a baking dish, top with tomato sauce and mozzarella cheese. \n7. Bake for 20-25 minutes or until cheese is melted and bubbly.', 4);
 
 INSERT INTO ingredients (name, recipe_id, quantity, measurementUnit)
 VALUES 
@@ -162,7 +162,7 @@ VALUES (7, 1), (7, 2), (7, 4);
 
 
 INSERT INTO recipes (name, description, instructions, servings)
-VALUES ('Beef and Broccoli Stir-Fry', 'Stir-fried beef and broccoli in a savory sauce', '1. Cut beef into thin strips and marinate in soy sauce, cornstarch, and sugar. 2. In a wok or large skillet, heat oil over high heat. 3. Add garlic and ginger and stir-fry for 30 seconds. 4. Add beef and stir-fry until browned. 5. Add broccoli and stir-fry for 2-3 minutes. 6. Mix together soy sauce, oyster sauce, and cornstarch. 7. Add sauce to the wok and stir-fry until thickened.', 4);
+VALUES ('Beef and Broccoli Stir-Fry', 'Stir-fried beef and broccoli in a savory sauce', '1. Cut beef into thin strips and marinate in soy sauce, cornstarch, and sugar. \n2. In a wok or large skillet, heat oil over high heat. \n3. Add garlic and ginger and stir-fry for 30 seconds. \n4. Add beef and stir-fry until browned. \n5. Add broccoli and stir-fry for 2-3 minutes. \n6. Mix together soy sauce, oyster sauce, and cornstarch. \n7. Add sauce to the wok and stir-fry until thickened.', 4);
 
 INSERT INTO ingredients (name, recipe_id, quantity, measurementUnit)
 VALUES 
@@ -182,7 +182,7 @@ VALUES (8, 1), (8, 2), (8, 5);
 
 
 INSERT INTO recipes (name, description, instructions, servings)
-VALUES ('Caprese Stuffed Chicken', 'Chicken breasts stuffed with mozzarella cheese, tomatoes, and basil', '1. Preheat oven to 400°F. 2. Cut a pocket in each chicken breast. 3. Stuff each pocket with slices of mozzarella cheese, tomato, and fresh basil. 4. Season chicken with salt and pepper. 5. Heat oil in a skillet over medium-high heat. 6. Add chicken and sear until browned. 7. Transfer chicken to a baking dish and bake for 20-25 minutes or until chicken is cooked through and cheese is melted.', 4);
+VALUES ('Caprese Stuffed Chicken', 'Chicken breasts stuffed with mozzarella cheese, tomatoes, and basil', '1. Preheat oven to 400°F. \n2. Cut a pocket in each chicken breast. \n3. Stuff each pocket with slices of mozzarella cheese, tomato, and fresh basil. \n4. Season chicken with salt and pepper. \n5. Heat oil in a skillet over medium-high heat. \n6. Add chicken and sear until browned. \n7. Transfer chicken to a baking dish and bake for 20-25 minutes or until chicken is cooked through and cheese is melted.', 4);
 INSERT INTO ingredients (name, recipe_id, quantity, measurementUnit)
 VALUES
 ('Boneless Chicken Breast', 9, 4, 'pieces'),
