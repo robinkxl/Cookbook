@@ -21,7 +21,6 @@ import cookbook.model.Recipe;
  */
 public class RecipeView {
 
-  private RecipeViewObserver observer;
   private BorderPane view;
   private VBox vbox;
   private View mainView;
@@ -34,13 +33,6 @@ public class RecipeView {
   public RecipeView(View mainView) {
     this.view = new BorderPane();
     this.mainView = mainView;
-  }
-
-  /**
-   * Set an observer of the recipe view
-   */
-  public void setObserver(RecipeViewObserver observer) {
-    this.observer = observer;
   }
 
   /**
@@ -58,12 +50,12 @@ public class RecipeView {
    *
    * @param recipe the recipe to display
    */
-public void initLayout(Recipe recipe) {
+  public void initLayout(Recipe recipe) {
     vbox = new VBox();
     vbox.setAlignment(Pos.CENTER);
     vbox.setSpacing(30);
     vbox.setPadding(new Insets(20, 20, 20, 20));
-    
+  
     // Add the VBox to a scroll pane
     ScrollPane scrollPane = new ScrollPane();
     scrollPane.setContent(vbox);
@@ -81,15 +73,10 @@ public void initLayout(Recipe recipe) {
     // Add a back to broswer button
     Button backButton = new Button("Back to Recipe Browser");
     backButton.setOnAction(e -> {
-      if (observer != null) {
-          return;
-      }
+      mainView.goToBrowser();
     });
-    HBox topBar = new HBox();
-    topBar.setAlignment(Pos.CENTER);
-    topBar.setPadding(new Insets(10));
-    topBar.getChildren().add(backButton);
-    view.setTop(topBar);
+    view.setTop(backButton); 
+    BorderPane.setAlignment(backButton, Pos.TOP_LEFT);
 
     // Add a title (recipe name)
     Text title = new Text(recipe.getName());
@@ -127,7 +114,7 @@ public void initLayout(Recipe recipe) {
       ingredientsVBox.getChildren().add(ingredientBox);
     }
     vbox.getChildren().add(ingredientsVBox);
-    
+  
     // Display directions
     Text directionsTitle = new Text("Directions:");
     directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));

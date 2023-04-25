@@ -37,12 +37,11 @@ public class BrowserView {
     /**
      * Browser View Constructor.
      */
-    public BrowserView(View mainView, ArrayList<Recipe> recipeList) {
+    public BrowserView(View mainView) {
         this.mainView = mainView;
         view = new BorderPane();
         this.grid = new GridPane();
         this.tagsFlowPane = new FlowPane(5, 5);
-        initLayout(recipeList);
     }
 
     /**
@@ -54,8 +53,11 @@ public class BrowserView {
 
     /**
      * Display the recipe browser.
+     *
+     * @param recipeList the recipes to display
      */
-    public void display() {
+    public void display(ArrayList<Recipe> recipeList) {
+        initLayout(recipeList);
         mainView.display(this.view, "Browser");
       }
 
@@ -85,7 +87,7 @@ public class BrowserView {
         backButton.setFont(Font.font("Arial", 14));
         backButton.setOnAction(e -> {
             if (observer != null) {
-                return;
+                mainView.goToHomePage();
             }
         });
         grid.add(backButton, 0, 1, 1, 1);
@@ -196,7 +198,7 @@ public class BrowserView {
             recipeButton.setStyle("-fx-text-fill: green;");
             recipeButton.setOnAction(e -> {
                 if (observer != null) {
-                    observer.handleGoToRecipeClicked(recipe);
+                    mainView.goToRecipe(recipe);
                 }
             });
 

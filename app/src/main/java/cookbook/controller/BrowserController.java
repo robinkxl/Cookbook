@@ -15,11 +15,8 @@ import cookbook.view.View;
  */
 public class BrowserController implements BrowserViewObserver {
 
-  // private ControllerManager controllerManager;
   private BrowserView browserView;
-  // private ArrayList<Recipe> recipes;
   private CookbookFacade model;
-  private RecipeController recipeViewer;
 
   /**
    * Browser Controller Constructor.
@@ -29,30 +26,15 @@ public class BrowserController implements BrowserViewObserver {
    */
   public BrowserController(View view, CookbookFacade model) {
     // initialize attributes
-    this.browserView = new BrowserView(view, model.getRecipes());
+    this.browserView = new BrowserView(view);
     this.model = model;
-    recipeViewer = new RecipeController(view, model);
 
     // become an observer of the browser's view.
     this.browserView.setObserver(this);
   }
 
-  public void goToBrowser() {
-    browserView.display();
-  }
-
-  /**
-   * Display the recipe browser.
-   */
-  /*
-  public void handleBrowseRecipesClicked() {
-    this.controllerManager.showBrowserView();
-  }
-  */
-
-  @Override
-  public void handleGoToRecipeClicked(Recipe recipe) {
-    recipeViewer.goToRecipe(recipe);
+  public void displayView() {
+    browserView.display(model.getRecipes());
   }
 
   @Override

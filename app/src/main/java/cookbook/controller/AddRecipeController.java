@@ -22,7 +22,7 @@ public class AddRecipeController implements AddRecipeViewObserver {
     this.addRecipeView.setObserver(this);
   }
 
-  public void goToAddRecipe() {
+  public void displayView() {
     addRecipeView.display();
   }
 

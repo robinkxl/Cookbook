@@ -5,11 +5,13 @@ import javafx.scene.Node;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import cookbook.model.Recipe;
 
 public class View {
 
   private Stage primaryStage;
   private BorderPane root;
+  private ViewObserver observer;
   
   /**
    * View Constructor.
@@ -22,11 +24,10 @@ public class View {
 
     // Initialize the border pane
     this.root = new BorderPane();
+  }
 
-    // Initialize the scene
-    Scene scene = new Scene(this.root, 1024.0, 768.0);
-    this.primaryStage.setScene(scene);
-    this.primaryStage.show();
+  public void setObserver(ViewObserver observer) {
+    this.observer = observer;
   }
 
   /**
@@ -37,10 +38,41 @@ public class View {
    */
   public void display(BorderPane view, String title) {
     primaryStage.setTitle("Cookbook " + title);   
+    root.setTop(view.getTop());
     root.setCenter(view.getCenter());
     Scene scene = new Scene(root);
     this.primaryStage.setScene(scene);
     this.primaryStage.show();
+  }
+
+  /**
+   * Go to the home page from any view.
+   */
+  public void goToHomePage() {
+    observer.goToHomePage();
+  }
+
+  /**
+   * Go to the recipe browser from any view.
+   */
+  public void goToBrowser() {
+    observer.goToBrowser();
+  }
+
+  /**
+   * Go to the add recipe page from any view.
+   */
+  public void goToAddRecipe() {
+    observer.goToAddRecipe();
+  }
+
+  /**
+   * Go to the recipe page from any view.
+   *
+   * @param recipe the chosen recipe
+   */
+  public void goToRecipe(Recipe recipe) {
+    observer.goToRecipe(recipe);
   }
 
   /**

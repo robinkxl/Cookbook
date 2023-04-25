@@ -15,7 +15,7 @@ import javafx.scene.text.Text;
  * The view for the home page.
  */
 public class HomePageView {
-  private HomePageViewObserver observer;
+
   private BorderPane view;
   private View mainView;
 
@@ -27,14 +27,10 @@ public class HomePageView {
   public HomePageView(View mainView) {
     this.mainView = mainView;
     this.view = new BorderPane();
-    initLayout();
-  }
-
-  public void setObserver(HomePageViewObserver observer) {
-    this.observer = observer;
   }
 
   public void display() {
+    initLayout();
     mainView.display(this.view, "Home Page");
   }
 
@@ -60,7 +56,7 @@ public class HomePageView {
     browseRecipesButton.setFont(Font.font("Arial", 18));
     browseRecipesButton.setOnAction(e -> {       
       // Handle browse recipes action
-      observer.handleBrowseRecipesClicked();
+      mainView.goToBrowser();
     });
     grid.add(browseRecipesButton, 0, 1, 1, 1);
     GridPane.setHalignment(browseRecipesButton, javafx.geometry.HPos.LEFT);
@@ -69,7 +65,7 @@ public class HomePageView {
     addRecipeButton.setFont(Font.font("Arial", 18));
     addRecipeButton.setOnAction(e -> {
       // Handle add recipe action
-      observer.handleAddRecipeClicked();
+      mainView.goToAddRecipe();
     });
     grid.add(addRecipeButton, 0, 2, 1, 1);
     GridPane.setHalignment(addRecipeButton, javafx.geometry.HPos.LEFT);

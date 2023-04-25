@@ -2,7 +2,6 @@ package cookbook.controller;
 
 import javafx.scene.Node;
 import cookbook.view.RecipeView;
-import cookbook.view.RecipeViewObserver;
 import cookbook.view.View;
 import cookbook.model.Recipe;
 import cookbook.model.CookbookFacade;
@@ -13,7 +12,6 @@ import cookbook.model.CookbookFacade;
 public class RecipeController {
 
   private RecipeView recipeView;
-  private Recipe recipe;
   private CookbookFacade model;
 
   public RecipeController(View view, CookbookFacade model) {
@@ -21,7 +19,7 @@ public class RecipeController {
     this.recipeView = new RecipeView(view);
   }
 
-  public void goToRecipe(Recipe recipe) {
+  public void displayView(Recipe recipe) {
     recipeView.display(recipe);
   }
 

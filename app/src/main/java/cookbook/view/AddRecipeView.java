@@ -19,7 +19,6 @@ public class AddRecipeView {
 
     private AddRecipeViewObserver observer;
     private BorderPane view;
-    private View mainView;
     private TextField nameField;
     private TextField descField;
     private TextField ingredientNameField;
@@ -30,6 +29,7 @@ public class AddRecipeView {
     private ListView<String> tagsList;
     private ListView<String> directionsList;
     private Label errorLabel;
+    private View mainView;
 
     /**
      * Add Recipe View Constructor.
@@ -55,6 +55,7 @@ public class AddRecipeView {
      * Display the add recipe view.
      */
     public void display() {
+        initLayout();
         mainView.display(this.view, "Add Recipe");
       }
 
@@ -79,12 +80,11 @@ public class AddRecipeView {
         errorLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 16));
         root.getChildren().add(errorLabel);
 
-        // Back to Browser button
-        Button backButton = new Button("Back to Recipe Browser");
+        // Back to Home Page button
+        Button backButton = new Button("Back to Home Page");
         backButton.setOnAction(e -> {
-            if (observer != null) {
-                return;
-            }
+            mainView.goToHomePage();
+
             // Clear all fields
             nameField.clear();
             descField.clear();
@@ -371,6 +371,7 @@ public class AddRecipeView {
 
                     String[] recipeData = new String[]{name, description, directionsText};
                     observer.handleSaveRecipeClicked(recipeData, ingredientsData, tagsData);
+                    mainView.goToBrowser();
                 }
 
                 // Clear all fields

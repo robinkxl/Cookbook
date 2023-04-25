@@ -7,12 +7,7 @@ import javafx.collections.ObservableList;
  * Interface for the BrowserView observer.
  */
 public interface BrowserViewObserver {
-
-  /**
-   * Display the recipe chosen by the user.
-   */
-  void handleGoToRecipeClicked(Recipe recipe);
-
+  
   /**
    * Flow control for applying filters during search.
    */
