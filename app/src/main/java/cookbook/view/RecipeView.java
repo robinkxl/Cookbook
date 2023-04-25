@@ -69,11 +69,8 @@ public class RecipeView {
           observer.handleBackToBrowserClicked();
       }
     });
-    HBox topBar = new HBox();
-    topBar.setAlignment(Pos.CENTER);
-    topBar.setPadding(new Insets(10));
-    topBar.getChildren().add(backButton);
-    view.setTop(topBar);
+    view.setTop(backButton); 
+    BorderPane.setAlignment(backButton, Pos.TOP_LEFT);
 
     // Add a title (recipe name)
     Text title = new Text(recipe.getName());

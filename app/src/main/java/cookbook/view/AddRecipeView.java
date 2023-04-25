@@ -49,23 +49,26 @@ public class AddRecipeView {
   private void initLayout() {
     VBox root = new VBox(10);
     root.setPadding(new Insets(10));
-    root.setAlignment(Pos.TOP_CENTER);
+    root.setAlignment(Pos.CENTER_LEFT);
 
     // Add Recipe title
     Label titleLabel = new Label("Add a Recipe");
     titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 36));
     titleLabel.setTextFill(Color.GREEN);
-    System.out.println(titleLabel);
-    root.getChildren().add(titleLabel);
-
+    HBox titleContainer = new HBox();
+    titleContainer.setAlignment(Pos.CENTER);
+    titleContainer.getChildren().add(titleLabel);
+    root.getChildren().add(titleContainer);
+    
     // Error label
     errorLabel = new Label("");
     errorLabel.setStyle("-fx-text-fill: red;");
-    errorLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 16));
+    errorLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 18));
     root.getChildren().add(errorLabel);
 
     // Back to Browser button
     Button backButton = new Button("Back to Recipe Browser");
+    backButton.setAlignment(Pos.TOP_LEFT);
     backButton.setOnAction(e -> {
         if (observer != null) {
             observer.handleBackToBrowserClicked();
@@ -81,18 +84,18 @@ public class AddRecipeView {
         ingredientsTable.getItems().clear();
         tagsList.getItems().clear();
     });
-    root.getChildren().add(backButton);
+
 
     // Recipe name
     Label nameLabel = new Label("Recipe Name");
-    nameLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+    nameLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
     nameLabel.setTextFill(Color.GREEN);
     nameField = new TextField();
     root.getChildren().addAll(nameLabel, nameField);
 
     // Short description
     Label descLabel = new Label("Short Description");
-    descLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+    descLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
     descLabel.setTextFill(Color.GREEN);
     descField = new TextField();
     root.getChildren().addAll(descLabel, descField);
@@ -104,7 +107,7 @@ public class AddRecipeView {
     directionsGrid.setPadding(new Insets(5, 5, 5, 5));
 
     Label directionsLabel = new Label("Directions");
-    directionsLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+    directionsLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
     directionsLabel.setTextFill(Color.GREEN);
 
     // Input for a single direction line
@@ -187,7 +190,8 @@ public class AddRecipeView {
     ingredientsInput.setHgap(5);
 
     Label ingredientsLabel = new Label("Ingredients");
-    ingredientsLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+    ingredientsLabel.setAlignment(Pos.CENTER_LEFT);
+    ingredientsLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
     ingredientsLabel.setTextFill(Color.GREEN);
 
     ingredientNameField = new TextField();
@@ -278,7 +282,8 @@ public class AddRecipeView {
 
     // Tags
     Label tagsLabel = new Label("Tags");
-    tagsLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+    tagsLabel.setAlignment(Pos.CENTER_LEFT);
+    tagsLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
     tagsLabel.setTextFill(Color.GREEN);
     HBox tagsInput = new HBox(5);
 
@@ -325,7 +330,7 @@ public class AddRecipeView {
 
     // Save Recipe button
     Button saveButton = new Button("Save Recipe");
-    saveButton.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+    saveButton.setFont(Font.font("Arial", FontWeight.BOLD, 16));
     saveButton.setOnAction(e -> {
       // Clear error label
       errorLabel.setText("");
@@ -378,6 +383,8 @@ public class AddRecipeView {
 
     // Set view
     view.setCenter(wrapper);
+    view.setTop(backButton);
+
   }
 
 }

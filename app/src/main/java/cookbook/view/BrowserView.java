@@ -83,35 +83,36 @@ public class BrowserView{
                 observer.handleBackToHomeClicked();
             }
         });
-        grid.add(backButton, 0, 1, 1, 1);
-        GridPane.setHalignment(backButton, HPos.LEFT);
+        // Add the backButton to the top of the BorderPane
+        view.setTop(backButton); 
+        BorderPane.setAlignment(backButton, Pos.TOP_LEFT);
     
         // Add search input fields for name and ingredients
         Label searchByNameLabel = new Label("Search by Name:");
         grid.add(searchByNameLabel, 0, 2);
-        searchByNameLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByNameLabel.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         searchByNameLabel.setTextFill(Color.GREY);
 
     
         searchByNameField = new TextField();
-        searchByNameField.setPrefWidth(300);
+        searchByNameField.setPrefWidth(500);
         grid.add(searchByNameField, 1, 2);
     
         Label searchByIngredientLabel = new Label("Search by Ingredients:");
         grid.add(searchByIngredientLabel, 0, 3);
-        searchByIngredientLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        searchByIngredientLabel.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         searchByIngredientLabel.setTextFill(Color.GREY);
 
     
         searchByIngredientField = new TextField();
-        searchByIngredientField.setPrefWidth(300);
+        searchByIngredientField.setPrefWidth(500);
         grid.add(searchByIngredientField, 1, 3);
     
         // Add tags View
         tagsFlowPane.setHgap(5);
         tagsFlowPane.setVgap(5);
         // Set the preferred width before wrapping to the next row
-        tagsFlowPane.setPrefWrapLength(250); 
+        tagsFlowPane.setPrefWrapLength(800); 
     
         ObservableList<String> tags = FXCollections.observableArrayList("vegan", "vegetarian", "lactose free", "gluten free", "starter", "main course", "dessert and sweets");
     
@@ -171,7 +172,7 @@ public class BrowserView{
       recipeCount.setId("recipeCount"); // Set the unique ID for the recipe count Text node
       grid.add(recipeCount, 0, 5, 2, 1);
       GridPane.setHalignment(recipeCount, HPos.CENTER);
-      recipeCount.setFill(Color.BLUEVIOLET);
+      recipeCount.setFill(Color.GREEN);
     
       // Add a separator line before the recipe buttons
       Separator separator = new Separator(Orientation.HORIZONTAL);
@@ -181,7 +182,7 @@ public class BrowserView{
       for (int i = 0; i < recipeList.size(); i++) {
         Recipe recipe = recipeList.get(i);
         Button recipeButton = new Button(recipe.getName());
-        recipeButton.setFont(Font.font("Arial", 20));
+        recipeButton.setFont(Font.font("Arial",FontWeight.BOLD, 20));
         recipeButton.setStyle("-fx-text-fill: green;");
         recipeButton.setOnAction(e -> {
           if (observer != null) {
