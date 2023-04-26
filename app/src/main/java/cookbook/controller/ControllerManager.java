@@ -16,7 +16,7 @@ public class ControllerManager {
 
   private Stage stage;
   private BorderPane root;
-  private CookbookFacade cookBook;
+  private CookbookFacade model;
   private Database database;
   private BaseController homePageController;
   private BaseController browserController;
@@ -31,20 +31,24 @@ public class ControllerManager {
   public ControllerManager(Stage stage) {
     // initialize the view's main stage, model and database classes
     this.stage = stage;
-    this.cookBook = new CookbookFacade();
+    this.model = new CookbookFacade();
     this.database = new Database();
 
     // load data from the database
     loadRecipesFromDatabase();
 
-    // initialize the rest of the controllers and display the home page
-    this.initControllers();
+    // initialize the rest of the controllers
+    this.homePageController = new HomePageController(this);
+    this.browserController = new BrowserController(this, model);
+    this.addRecipeController = new AddRecipeController(this);
+
+    // Initialize main stage layout
     this.initLayout();
   }
 
   // used in browser controller for handling search
   public CookbookFacade getCookbook() {
-    return this.cookBook;
+    return this.model;
   }
 
   /**
@@ -53,17 +57,8 @@ public class ControllerManager {
   private void loadRecipesFromDatabase() {
     ArrayList<Recipe> recipes = database.loadAllRecipes();
     for (Recipe recipe : recipes) {
-        cookBook.addRecipe(recipe);
+        model.addRecipe(recipe);
     }
-  }
-
-  /**
-   * Initialize the controllers responsible for the flows of all the functionalities.
-   */
-  private void initControllers() {
-    this.homePageController = new HomePageController(this);
-    this.browserController = new BrowserController(this);
-    this.addRecipeController = new AddRecipeController(this);
   }
 
   /**
@@ -110,7 +105,7 @@ public class ControllerManager {
   }
 
   public void updateBrowserView() {
-    ((BrowserController) browserController).updateRecipeList(cookBook.getRecipes());
+    ((BrowserController) browserController).updateRecipeList(model.getRecipes());
   }
   
   /**

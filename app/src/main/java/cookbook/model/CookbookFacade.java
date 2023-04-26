@@ -106,4 +106,36 @@ public class CookbookFacade {
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /**
+     * Get the recipes of the cookbook containing the given filters.
+     *
+     * @param keywords the keywords to search for in the recipes names
+     * @param ingredients the ingredients to search for in the recipes
+     * @param tags the tags to search for in the recipes
+     * @return the recipes containing the all the keywords, ingredients, and tags
+     */
+    public ArrayList<Recipe> getRecipesWithFilters(ArrayList<String> keywords, ArrayList<String> ingredients, ArrayList<String> tags) {
+        ArrayList<Recipe> filteredRecipes = new ArrayList<Recipe>();
+
+        // Apply keywords filter
+        if (!keywords.isEmpty()) {
+            filteredRecipes.addAll(getRecipesWithName(keywords));
+        // If no keywords are given add all the recipes
+        } else {
+            filteredRecipes.addAll(recipes);
+        }
+
+        // Apply ingredients filter and retain mutual recipes
+        if (!ingredients.isEmpty()) {
+            filteredRecipes.retainAll(getRecipesWithIngredients(ingredients));
+        }
+
+        // Apply tags filter and retain mutual recipes
+        if (!tags.isEmpty()) {
+            filteredRecipes.retainAll(getRecipesWithTags(tags));
+        }
+
+        return filteredRecipes;
+    }
+
 }
