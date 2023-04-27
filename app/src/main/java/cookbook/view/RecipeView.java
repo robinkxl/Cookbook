@@ -5,10 +5,10 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.geometry.Pos;
+
 import javafx.geometry.Insets;
-import javafx.scene.control.Button;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.control.*;
+
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
@@ -44,57 +44,48 @@ public class RecipeView {
   
   public void initLayout() {
     vbox = new VBox();
-    vbox.setAlignment(Pos.CENTER);
-    vbox.setSpacing(30);
-    vbox.setPadding(new Insets(20, 20, 20, 20));
-    
-    // Add the VBox to a scroll pane
+    vbox.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;");
+    vbox.setSpacing(20); // Add spacing between sections in the VBox
+
+    view.setCenter(vbox); 
+
+    //Add a scroll pane
     ScrollPane scrollPane = new ScrollPane();
     scrollPane.setContent(vbox);
     scrollPane.setFitToWidth(true);
-    scrollPane.setPadding(new Insets(10));
-    scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-    scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-
-    // Bind vbox width properties to scrollPane width properties
-    vbox.prefWidthProperty().bind(scrollPane.widthProperty().subtract(20));
-
-    // Add scroll pane to view
+    scrollPane.setFitToHeight(true);
+    scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
     view.setCenter(scrollPane);
 
+
     // Add a back to broswer button
-    Button backButton = new Button("Back to Recipe Browser");
+    Hyperlink backButton = new Hyperlink("← Back to Recipe Browser");
+    backButton.setFont(Font.font("Roboto",20));
     backButton.setOnAction(e -> {
       if (observer != null) {
           observer.handleBackToBrowserClicked();
       }
     });
-    view.setTop(backButton); 
-    BorderPane.setAlignment(backButton, Pos.TOP_LEFT);
+    vbox.getChildren().add(backButton); 
 
     // Add a title (recipe name)
     Text title = new Text(recipe.getName());
     title.setFont(Font.font("Arial", FontWeight.BOLD, 40));
-    title.setFill(Color.GREEN);
-    HBox titleBox = new HBox(title);
-    titleBox.setAlignment(Pos.CENTER);
+    VBox titleBox = new VBox(title);
     vbox.getChildren().add(titleBox);
 
     // Add short description with italics
     Text shortDescription = new Text(recipe.getShortDesc());
     shortDescription.setFont(Font.font("Arial", FontPosture.ITALIC, 28));
     shortDescription.setFill(Color.DARKSLATEGREY);
-    HBox shortDescriptionBox = new HBox(shortDescription);
-    shortDescriptionBox.setAlignment(Pos.CENTER);
+    VBox shortDescriptionBox = new VBox(shortDescription);
     shortDescriptionBox.setPadding(new Insets(0, 0, 20, 0));
     vbox.getChildren().add(shortDescriptionBox);
 
     // Add ingredients as a list
     Text ingredientsTitle = new Text("Ingredients:");
     ingredientsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-    ingredientsTitle.setFill(Color.GREEN);
-    HBox ingredientsTitleBox = new HBox(ingredientsTitle);
-    ingredientsTitleBox.setAlignment(Pos.CENTER_LEFT);
+    VBox ingredientsTitleBox = new VBox(ingredientsTitle);
     vbox.getChildren().add(ingredientsTitleBox);
 
     // Add ingredients as a list with reduced spacing
@@ -103,38 +94,39 @@ public class RecipeView {
     for (Ingredient ingredient : recipe.getIngredients()) {
       Text ingredientText = new Text(ingredient.toString());
       ingredientText.setFont(Font.font("Arial", 20));
-      HBox ingredientBox = new HBox(ingredientText);
-      ingredientBox.setAlignment(Pos.CENTER_LEFT);
+      VBox ingredientBox = new VBox(ingredientText);
       ingredientsVBox.getChildren().add(ingredientBox);
     }
     vbox.getChildren().add(ingredientsVBox);
     
+ 
     // Display directions
     Text directionsTitle = new Text("Directions:");
     directionsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-    directionsTitle.setFill(Color.GREEN);
-    HBox directionsTitleBox = new HBox(directionsTitle);
-    directionsTitleBox.setAlignment(Pos.CENTER_LEFT);
-    vbox.getChildren().add(directionsTitleBox);
+    vbox.getChildren().add(directionsTitle);
 
     Text directions = new Text(recipe.getDirections());
-    directions.setFont(Font.font("Arial", 20));
-    HBox directionsBox = new HBox(directions);
-    directionsBox.setAlignment(Pos.CENTER_LEFT);
+    directions.setFont(Font.font("Roboto", 20));
+    // wrap text in vbox and add to vbox container
+    VBox directionsTitleBox = new VBox(directionsTitle);
+    directionsTitleBox.setPadding(new Insets(40, 0, 20, 0));
+    vbox.getChildren().add(directionsTitleBox);
+    
+    VBox directionsBox = new VBox(directions);
     vbox.getChildren().add(directionsBox);
+    
 
     // Display tags
     Text tagsTitle = new Text("Tags:");
     tagsTitle.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-    tagsTitle.setFill(Color.GREEN);
     HBox tagsTitleBox = new HBox(tagsTitle);
-    tagsTitleBox.setAlignment(Pos.CENTER_LEFT);
+    tagsTitleBox.setPadding(new Insets(40, 0, 20, 0));
     vbox.getChildren().add(tagsTitleBox);
 
+ 
     // Display tags in a single line
     HBox tagsHBox = new HBox();
     tagsHBox.setSpacing(10); // Set spacing between tags
-    tagsHBox.setAlignment(Pos.CENTER_LEFT);
     for (String tag : recipe.getTags()) {
       Text tagText = new Text("# " + tag);
       tagText.setFont(Font.font("Arial", FontPosture.ITALIC, 20));
@@ -143,7 +135,7 @@ public class RecipeView {
     vbox.getChildren().add(tagsHBox);
   }
 
-}
 
+}
 
   
