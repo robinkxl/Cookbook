@@ -1,0 +1,105 @@
+
+package cookbook.view;
+
+import java.util.List;
+
+import cookbook.model.Recipe;
+import javafx.collections.ObservableList;
+import javafx.collections.FXCollections;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
+
+/**
+ * View class for the favorites page.
+ */
+public class FavoriteView {
+  private FavoriteViewObserver observer;
+  private VBox view;
+  private ListView<Recipe> favoriteRecipesListView;
+  private Button backButton;
+
+  /**
+   * Favorite View Constructor.
+   */
+  public FavoriteView() {
+    this.view = new VBox();
+    initLayout();
+  }
+
+  /**
+   * Set an observer of the favorite view.
+   */
+  public void setObserver(FavoriteViewObserver observer) {
+    this.observer = observer;
+  }
+
+  /**
+   * Get the view of the favorite page.
+   */
+  public Node getView() {
+    return view;
+  }
+
+  /**
+   * Set the favorite recipes list.
+   */
+  public void setFavoriteRecipes(List<Recipe> favoriteRecipes) {
+    ObservableList<Recipe> observableList = FXCollections.observableArrayList(favoriteRecipes);
+    favoriteRecipesListView.setItems(observableList);
+  }
+
+  public void addFavoriteRecipe(Recipe recipe) {
+    favoriteRecipesListView.getItems().add(recipe);
+  }
+  
+
+  /**
+   * init the layout of the favorite page.
+   */
+  public void initLayout() {
+    view.setSpacing(10);
+
+    // Create a back button
+    backButton = new Button("Back");
+    backButton.setOnAction(event -> {
+      if (observer != null) {
+        observer.handleBackButtonClicked();
+      }
+    });
+    view.getChildren().add(backButton);
+    
+
+    // Create a ListView for favorite recipes
+    favoriteRecipesListView = new ListView<>();
+    favoriteRecipesListView.setCellFactory(recipeListView -> new ListCell<Recipe>() {
+      @Override
+      protected void updateItem(Recipe item, boolean empty) {
+        super.updateItem(item, empty);
+
+        if (empty || item == null) {
+          setText(null);
+          setGraphic(null);
+        } else {
+          setText(item.getName());
+        }
+      }
+    });
+    view.getChildren().add(favoriteRecipesListView);
+}
+
+  /**
+   * Show an alert with the given alert type, title, and message.
+   */
+  public void showAlert(Alert.AlertType alertType, String title, String message) {
+    Alert alert = new Alert(alertType);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
+}
+

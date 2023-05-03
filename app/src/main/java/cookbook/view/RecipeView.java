@@ -133,6 +133,19 @@ public class RecipeView {
     VBox titleBox = new VBox(title);
     vbox.getChildren().add(titleBox);
 
+    // Add a Star button
+    Button starButton = new Button("Star");
+    starButton.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
+    starButton.setStyle(
+      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+      + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+    starButton.setOnAction(e -> {
+      if (observer != null) {
+        observer.handleStarClicked(recipe);
+      }
+    });
+    vbox.getChildren().add(starButton);
+
     // Add short description with italics
     Text shortDescription = new Text(recipe.getShortDesc());
     shortDescription.setFont(Font.font("ARIAL", FontPosture.ITALIC, 28));

@@ -5,6 +5,7 @@ import cookbook.model.CookbookFacade;
 import cookbook.model.Recipe;
 import cookbook.view.RecipeView;
 import cookbook.view.RecipeViewObserver;
+import cookbook.view.FavoriteView; 
 import java.util.ArrayList;
 import javafx.scene.Node;
 
@@ -17,6 +18,7 @@ public class RecipeController implements RecipeViewObserver {
   private RecipeView recipeView;
   private CookbookFacade model;
   private MainController mainController;
+  private FavoriteView favoriteView;
 
   /**Recipe Controller Constructor.
   *
@@ -29,6 +31,7 @@ public class RecipeController implements RecipeViewObserver {
     this.recipeView.setRecipe(recipe);
     this.recipeView.setObserver(this);
     this.mainController = mainController;
+    this.favoriteView = favoriteView;
   }
 
   /**
@@ -65,5 +68,11 @@ public class RecipeController implements RecipeViewObserver {
     model.updateTagToDatabase(updatedTags, recipeName);
     mainController.goToBrowser();
   }
+
+  @Override
+  public void handleStarClicked(Recipe recipe) {
+    favoriteView.addFavoriteRecipe(recipe);
+  }
+
 
 }

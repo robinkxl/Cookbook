@@ -1,6 +1,10 @@
+
+
 package cookbook.model;
 
 import cookbook.database.Database;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -30,21 +34,35 @@ public class CookbookFacade {
   }
 
   public boolean userLogin(String userName, String password) {
-    return database.userLogin(userName, password);
+    boolean loginSuccess = database.userLogin(userName, password);
+    if (loginSuccess) {
+      setCurrentUser(userName);
+    }
+    return loginSuccess;
   }
+  
 
   public boolean userSignUp(String userName, String password, String displayName) {
-    return database.userSignUp(userName, password, displayName);
+    boolean signUpSuccess = database.userSignUp(userName, password, displayName);
+    if (signUpSuccess) {
+      setCurrentUser(userName);
+    }
+    return signUpSuccess;
   }
+  
 
   public void setCurrentUser(String userName) {
     user = new User(database.getUserId(userName), userName, database.getUserDisplayName(userName));
   }
 
   public String getUserDisplayName() {
+    if (user == null) {
+      return "Unknown User";
+    }
     System.out.println("Current user: " + user.getUsername());
     return user.getDisplayName();
   }
+  
 
 
   public ArrayList<String> getPrivateTagsForUser() {
@@ -206,4 +224,34 @@ public class CookbookFacade {
     return filteredRecipes;
   }
 
+  public ArrayList<Recipe> getFavoriteRecipes() {
+    return database.getFavoriteRecipes(user.getUsername());
+  }
+  
+  public void addRecipeToFavorites(String username, Recipe recipe) throws SQLException {
+    database.addRecipeToFavorites(username, recipe);
+  }
+  
+  
+  public void removeRecipeFromFavorites(String username, Recipe recipe) throws SQLException {
+    database.removeRecipeFromFavorites(username, recipe);
+  }
+  
+  
+  public boolean isRecipeFavorite(String username, Recipe recipe) throws SQLException {
+    return database.isRecipeFavorite(username, recipe);
+  }
+  
+  
+  public String getCurrentUser() {
+    if (user != null) {
+      return user.getUsername();
+    } else {
+      return null;
+    }
+  }
+  
+
+
 }
+
