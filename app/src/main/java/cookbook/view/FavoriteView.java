@@ -1,25 +1,25 @@
 
 package cookbook.view;
 
-import java.util.List;
-
 import cookbook.model.Recipe;
-import javafx.collections.ObservableList;
+import java.util.List;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.geometry.Insets;
-import javafx.scene.control.ContentDisplay;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+
 
 /**
  * View class for the favorites page.
@@ -128,6 +128,9 @@ public class FavoriteView {
     alert.showAndWait();
   }
 
+  /**
+   * Update the favorite recipe list.
+   */
   public void updateFavoriteRecipe(Recipe recipe, boolean isFavorite) {
     if (isFavorite) {
       addFavoriteRecipe(recipe);
