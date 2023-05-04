@@ -50,6 +50,7 @@ public class User {
    * @param recipe the recipe to add to the favorites
    */
   public void addToFavorites(Recipe recipe) {
+    recipe.star();
     this.favorites.add(recipe);
   }
 
@@ -90,6 +91,7 @@ public class User {
    * @param recipe the recipe to remove
    */
   public void removeFromFavorites(Recipe recipe) {
+    recipe.unstar();
     favorites.remove(recipe);
   }
 

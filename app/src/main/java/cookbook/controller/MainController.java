@@ -57,15 +57,9 @@ public class MainController {
    */
   public void runCookbook() {
     initMainLayout();
-    // Load data from the database
 
     // Animation & login
     goToLogin();
-    
-
-
-
-
 
     // Quit
     // quitCookbook();
