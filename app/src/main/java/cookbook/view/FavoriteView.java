@@ -16,7 +16,14 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 
 /**
  * View class for the favorites page.
@@ -90,12 +97,29 @@ public class FavoriteView {
           setText(null);
           setGraphic(null);
         } else {
-          setText(item.getName());
+          HBox hBox = new HBox();
+          Label nameLabel = new Label(item.getName());
+          nameLabel.setMaxWidth(Double.MAX_VALUE);
+          HBox.setHgrow(nameLabel, Priority.ALWAYS);
+
+          Button removeButton = new Button("Remove");
+          removeButton.setOnAction(event -> {
+            if (observer != null) {
+              observer.handleRemoveRecipeFromFavorites(item);
+            }
+          });
+          hBox.getChildren().addAll(nameLabel, removeButton);
+          hBox.setAlignment(Pos.CENTER_LEFT);
+          hBox.setSpacing(10);
+          hBox.setPadding(new Insets(0, 10, 0, 10));
+
+          setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+          setGraphic(hBox);
         }
       }
     });
     view.getChildren().add(favoriteRecipesListView);
-}
+  }
 
   /**
    * Show an alert with the given alert type, title, and message.
@@ -120,7 +144,7 @@ public class FavoriteView {
     favoriteRecipesListView.getItems().add(recipe);
   }
 
-  private void removeFavoriteRecipe(Recipe recipe) {
+  public void removeFavoriteRecipe(Recipe recipe) {
     favoriteRecipesListView.getItems().remove(recipe);
   }
 

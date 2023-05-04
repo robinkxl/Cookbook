@@ -84,6 +84,11 @@ public class FavoriteController implements FavoriteViewObserver {
     mainController.goToHomePage();
   }
 
+  @Override
+   public void handleRemoveRecipeFromFavorites(Recipe recipe) {
+    mainController.handleStarButtonClicked(recipe);
+    favoriteView.removeFavoriteRecipe(recipe);
+  }
 
 }
 
