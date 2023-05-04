@@ -32,6 +32,7 @@ public class CookbookFacade {
   }
 
   public boolean userLogin(String userName, String password) {
+    database.test();//delete this later
     return database.userLogin(userName, password);
   }
 
@@ -63,6 +64,7 @@ public class CookbookFacade {
   }
 
   public void userLogout() {
+    database.test();
     user = null;
   }
 
@@ -222,8 +224,8 @@ public class CookbookFacade {
     ArrayList<Dinner> dinnerList = new ArrayList<Dinner>();
     LocalDate date = LocalDate.now();
     LocalDate date2 = LocalDate.of(2023, 5, 5);
-    Dinner dinner = new Dinner(date);
-    Dinner dinner2  = new Dinner(date2);
+    Dinner dinner = new Dinner(date, null);
+    Dinner dinner2  = new Dinner(date2, null);
     Recipe recipe2 = new Recipe("test2", "test2", "test2", new ArrayList<String[]>(), new ArrayList<String>());
     Recipe recipe = new Recipe("test", "test", "test", new ArrayList<String[]>(), new ArrayList<String>());
     dinner.addRecipe(recipe);
@@ -235,10 +237,11 @@ public class CookbookFacade {
   }
 
   public void saveWeeklyDinnerToDatabase(){
-    database.saveWeeklyDinnerListToDatabase(getDinnerList(), user.getUsername());
+    database.saveWeeklyDinnerToDatabase(getDinnerList(), user.getUsername());
   }
 
   public void loadWeeklyDinnerFromDatebase(){
     ArrayList<Dinner> dinnerList = database.loadWeeklyDinnerListFromDatabase(user.getUsername());
   }
+    
 }

@@ -1,5 +1,3 @@
-
-
 package cookbook.database;
 
 import cookbook.model.Dinner;
@@ -238,6 +236,84 @@ public class Database {
     } catch (NoSuchAlgorithmException e) {
       // Handle the exception if the hashing algorithm is not supported
       throw new RuntimeException("SHA-256 is not supported", e);
+    }
+  }
+
+  /**
+   * Save a recipe to the database and associate tags with the recipe.
+   */
+  public boolean saveRecipeToDatabase(String[] recipe, ArrayList<String[]> ingredients, ArrayList<String> tags,
+      String userName) {
+    try {
+      // Get the user id
+      int userId = getUserId(userName);
+      // Insert the recipe into the recipes table
+      String query = "INSERT INTO recipes (name, description, instructions) VALUES (?, ?, ?)";
+      try (PreparedStatement statement = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+        statement.setString(1, recipe[0]); // name
+        statement.setString(2, recipe[1]); // description
+        statement.setString(3, recipe[2]); // instructions
+        statement.executeUpdate();
+        ResultSet generatedKeys = statement.getGeneratedKeys();
+        if (generatedKeys.next()) {
+          int recipeId = generatedKeys.getInt(1);
+
+          // Insert ingredients into the ingredients table
+          for (String[] ingredient : ingredients) {
+            String name = ingredient[0];
+            String quantity = ingredient[1];
+            String measurementUnit = ingredient[2];
+            insertIngredient(recipeId, name, quantity, measurementUnit);
+          }
+
+          // Define the predefined tags
+          List<String> predefinedTags = Arrays.asList("vegan", "vegetarian", "lactose free",
+              "gluten free", "starter", "main course", "dessert and sweets");
+
+          // Add tags to the database
+          for (String tag : tags) {
+            int tagId = getTagId(tag);
+            if (tagId == -1) {
+              // If the tag doesn't exist, insert it into the tags table
+              tagId = insertTag(tag);
+            }
+            // If the tag is a predefined tag, insert it into the recipe_tags table,
+            // otherwise insert it into the PersonalTags table
+            if (predefinedTags.contains(tag.toLowerCase())) {
+              insertRecipeTag(recipeId, tagId);
+            } else {
+              insertPersonalTag(userId, recipeId, tagId);
+            }
+          }
+          return true;
+        }
+      }
+    } catch (SQLException e) {
+      System.out.println("Error while saving recipe to the database: " + e.getMessage());
+    }
+    return false;
+  }
+
+  /**
+   * Insert an ingredient into the ingredients table and associate it with a
+   * recipe.
+   */
+  /**
+   * Insert an ingredient into the ingredients table and associate it with a
+   * recipe.
+   */
+  private void insertIngredient(int recipeId, String name, String quantity, String measurementUnit) {
+    try {
+      String query = "INSERT INTO ingredients (recipe_id, name, quantity, measurementUnit) VALUES (?, ?, ?, ?)";
+      try (PreparedStatement statement = connection.prepareStatement(query)) {
+        statement.setInt(1, recipeId); // recipe_id
+        statement.setString(2, name); // name
+        statement.setString(3, quantity); // quantity
+        statement.setString(4, measurementUnit); // measurementUnit
+        statement.executeUpdate();
+      }
+    } catch (SQLException e) {
+      System.out.println("Error while inserting ingredient into the database: " + e.getMessage());
     }
   }
 
@@ -702,7 +778,38 @@ public class Database {
     return weeklyDinnerList;
 }
 
+  public void test() {
+    ArrayList<Dinner> weeklyDinnerList = new ArrayList<>();
 
+    // Create a new Dinner for Monday with two recipes
+    Recipe recipe1 = new Recipe("Spaghetti", "Classic Italian pasta dish", "Boil spaghetti and add sauce", new ArrayList<>(), new ArrayList<>());
+    Recipe recipe2 = new Recipe("Caesar Salad", "Classic salad with romaine lettuce, croutons, and parmesan cheese", "Mix lettuce, croutons, and parmesan cheese with dressing", new ArrayList<>(), new ArrayList<>());
+    Dinner dinner1 = new Dinner(LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.MONDAY)), recipe1);
+    dinner1.addRecipe(recipe2);
+    weeklyDinnerList.add(dinner1);
+
+    // Create a new Dinner for Wednesday with one recipe
+    Recipe recipe3 = new Recipe("Tacos", "Mexican dish with seasoned meat, lettuce, tomatoes, and cheese in a tortilla shell", "Cook meat and assemble ingredients in a tortilla shell", new ArrayList<>(), new ArrayList<>());
+    Dinner dinner2 = new Dinner(LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.WEDNESDAY)), recipe3);
+    weeklyDinnerList.add(dinner2);
+
+    // Save the weekly dinner list to the database
+    saveWeeklyDinnerToDatabase(weeklyDinnerList, "testuser");
+
+    // Load the weekly dinner list from the database
+    ArrayList<Dinner> loadedDinnerList = loadWeeklyDinnerListFromDatabase("testuser");
+
+    // Print the loaded dinner list
+    for (Dinner dinner : loadedDinnerList) {
+      System.out.println(dinner);
+    }
+
+    // Get the recipe with ID 1 from the database
+    Recipe recipe = getRecipeById(1);
+    System.out.println(recipe);
+  }
+
+  
 
 
   /**
