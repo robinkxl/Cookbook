@@ -17,7 +17,7 @@ CREATE TABLE ingredients (
 id INT PRIMARY KEY AUTO_INCREMENT,
 name VARCHAR(255) NOT NULL,
 recipe_id INT NOT NULL,
-quantity INT NOT NULL,
+quantity double NOT NULL,
 measurementUnit VARCHAR(50) NOT NULL,
 FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE
 );

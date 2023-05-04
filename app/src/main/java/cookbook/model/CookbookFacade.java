@@ -1,6 +1,8 @@
 package cookbook.model;
 
 import cookbook.database.Database;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -53,6 +55,11 @@ public class CookbookFacade {
     } else {
       return database.getPrivateTagsForUser(user.getUsername());
     }
+  }
+
+  public boolean saveRecipeToDatabase(String[] recipe, ArrayList<String[]> ingredients,
+      ArrayList<String> tags) {
+    return database.saveRecipeToDatabase(recipe, ingredients, tags, user.getUsername());
   }
 
   public void userLogout() {
@@ -206,4 +213,32 @@ public class CookbookFacade {
     return filteredRecipes;
   }
 
+  public void addRecipeToDinnerList(LocalDate date, Recipe recipe) {
+
+    
+  }
+
+  public ArrayList<Dinner> getDinnerList(){
+    ArrayList<Dinner> dinnerList = new ArrayList<Dinner>();
+    LocalDate date = LocalDate.now();
+    LocalDate date2 = LocalDate.of(2023, 5, 5);
+    Dinner dinner = new Dinner(date);
+    Dinner dinner2  = new Dinner(date2);
+    Recipe recipe2 = new Recipe("test2", "test2", "test2", new ArrayList<String[]>(), new ArrayList<String>());
+    Recipe recipe = new Recipe("test", "test", "test", new ArrayList<String[]>(), new ArrayList<String>());
+    dinner.addRecipe(recipe);
+    dinner2.addRecipe(recipe2);
+    dinnerList.add(dinner);
+    dinnerList.add(dinner2);
+    return dinnerList;
+    
+  }
+
+  public void saveWeeklyDinnerToDatabase(){
+    database.saveWeeklyDinnerListToDatabase(getDinnerList(), user.getUsername());
+  }
+
+  public void loadWeeklyDinnerFromDatebase(){
+    ArrayList<Dinner> dinnerList = database.loadWeeklyDinnerListFromDatabase(user.getUsername());
+  }
 }

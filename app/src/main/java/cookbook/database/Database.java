@@ -2,6 +2,7 @@
 
 package cookbook.database;
 
+import cookbook.model.Dinner;
 import cookbook.model.Recipe;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -12,6 +13,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
@@ -572,6 +576,131 @@ public class Database {
     }
     return false;
   }
+
+  /**　
+   * Get the recipe with the given id.
+   */
+  public Recipe getRecipeById(int recipeId) {
+    Recipe recipe = null;
+    try (
+        PreparedStatement stmt = connection.prepareStatement(
+            "SELECT name, description, instructions FROM recipes WHERE id = ?"
+        )
+    ) {
+      stmt.setInt(1, recipeId);
+      ResultSet rs = stmt.executeQuery();
+      if (rs.next()) {
+        String name = rs.getString(1);
+        String description = rs.getString(2);
+        String instructions = rs.getString(3);
+
+        ArrayList<String[]> ingredients = loadIngredientsForRecipe(recipeId);
+        ArrayList<String> tags = loadTagsForRecipe(recipeId, null);
+
+        recipe = new Recipe(name, description, instructions, ingredients, tags);
+      }
+      rs.close();
+    } catch (SQLException e) {
+      System.out.println(e.getMessage());
+    }
+    return recipe;
+  }
+
+  /**
+   * save weekly dinner to the database.
+   */
+  public void saveWeeklyDinnerToDatabase(ArrayList<Dinner> weeklyDinnerList, String username) {
+    try {
+        // Prepare a SQL statement to insert records into the WeekMenuRecipe table
+        String sql = "INSERT INTO WeekMenuRecipe (weekmenu_id, recipe_id, day_of_week) VALUES (?, ?, ?)";
+        PreparedStatement statement = connection.prepareStatement(sql);
+        
+        // Get the user ID from the username
+        int userId = getUserId(username);
+        
+        // Loop through each Dinner object in the weeklyDinnerList
+        for (Dinner dinner : weeklyDinnerList) {
+            // Get the date and day of the week for this Dinner
+            LocalDate date = dinner.getDate();
+            String dayOfWeek = date.getDayOfWeek().toString();
+            
+            // Loop through each Recipe in the Dinner
+            for (Recipe recipe : dinner.getRecipes()) {
+                // Get the recipe ID from the recipe name
+                int recipeId = getRecipeId(recipe.getName());
+                
+                // Set the values in the prepared statement
+                statement.setInt(1, userId);
+                statement.setInt(2, recipeId);
+                statement.setString(3, dayOfWeek);
+                
+                // Execute the SQL statement to insert the record
+                statement.executeUpdate();
+            }
+        }
+        
+        // Close the prepared statement
+        statement.close();
+    } catch (SQLException e) {
+        System.out.println(e.getMessage());
+    }
+  }
+
+  /**
+   * load weekly dinner from the database.
+   */
+  public ArrayList<Dinner> loadWeeklyDinnerListFromDatabase(String username) {
+    ArrayList<Dinner> weeklyDinnerList = new ArrayList<>();
+
+    try {
+        // Get the user ID from the username
+        int userId = getUserId(username);
+
+        // Prepare a SQL statement to select records from the WeekMenuRecipe table
+        String sql = "SELECT recipe_id, day_of_week FROM WeekMenuRecipe WHERE weekmenu_id = " + userId;
+        Statement statement = connection.createStatement();
+
+        // Execute the SQL statement and get the result set
+        ResultSet result = statement.executeQuery(sql);
+
+        // Loop through each row in the result set
+        while (result.next()) {
+            // Get the recipe ID and day of the week for this row
+            int recipeId = result.getInt("recipe_id");
+            String dayOfWeek = result.getString("day_of_week");
+
+            // Get the Recipe object for this recipe ID
+            Recipe recipe = getRecipeById(recipeId);
+
+            // Check if there is already a Dinner object for this day of the week
+            Dinner dinner = null;
+            for (Dinner d : weeklyDinnerList) {
+                if (d.getDate().getDayOfWeek().toString().equals(dayOfWeek)) {
+                    dinner = d;
+                    break;
+                }
+            }
+
+            // If there is no Dinner object for this day of the week, create a new one
+            if (dinner == null) {
+                LocalDate date = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.valueOf(dayOfWeek.toUpperCase())));
+                dinner = new Dinner(date, recipe);
+                weeklyDinnerList.add(dinner);
+            }
+
+            // Add the Recipe object to the Dinner object
+            dinner.addRecipe(recipe);
+        }
+
+        // Close the result set and statement
+        result.close();
+        statement.close();
+    } catch (SQLException e) {
+        System.out.println("Error loading weekly dinner list from database: " + e.getMessage());
+    }
+
+    return weeklyDinnerList;
+}
 
 
 
