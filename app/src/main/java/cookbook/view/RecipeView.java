@@ -43,6 +43,8 @@ public class RecipeView {
   private Spinner<Integer> servingSpinner;
   private int initialServings;
   private Button saveButton;
+  private boolean isFavorite;
+  private Button starButton;
 
   /**
    * Recipe View Constructor.
@@ -50,6 +52,7 @@ public class RecipeView {
   public RecipeView() {
     this.view = new BorderPane();
     this.initialServings = 2;
+    this.isFavorite = false;
   }
 
   /**
@@ -69,6 +72,11 @@ public class RecipeView {
 
   public String getRecipeName() {
     return this.recipe.getName();
+  }
+
+  public void setFavorite(boolean isFavorite) {
+    this.isFavorite = isFavorite;
+    updateStarButton();
   }
 
   /**
@@ -134,16 +142,18 @@ public class RecipeView {
     vbox.getChildren().add(titleBox);
 
     // Add a Star button
-    Button starButton = new Button("Star");
+    starButton = new Button("Star");
     starButton.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
     starButton.setStyle(
       " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
       + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
-    starButton.setOnAction(e -> {
-      if (observer != null) {
-        observer.handleAddToFavorites(recipe);
-      }
-    });
+      starButton.setOnAction(e -> {
+        if (observer != null) {
+          observer.handleStarClicked(recipe);
+          isFavorite = !isFavorite;
+          updateStarButton();
+        }
+      });
     vbox.getChildren().add(starButton);
 
     // Add short description with italics
@@ -283,6 +293,8 @@ public class RecipeView {
       }
     });
     vbox.getChildren().add(saveButton);
+
+    updateStarButton();
   }
 
   private void createServingSpinner() {
@@ -347,6 +359,21 @@ public class RecipeView {
     }
     return false;
   }
+
+  private void updateStarButton() {
+    if (isFavorite) {
+      starButton.setText("Unstar");
+      starButton.setStyle(
+        " -fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+    } else {
+      starButton.setText("Star");
+      starButton.setStyle(
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+    }
+  }
+
 
   /**
    * Show an alert with the given alert type, title, and message.

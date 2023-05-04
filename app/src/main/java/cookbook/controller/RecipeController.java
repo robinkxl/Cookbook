@@ -86,4 +86,10 @@ public class RecipeController implements RecipeViewObserver {
     mainController.refreshFavoriteList(); // You need to implement this method in the mainController
   }
 
+  @Override
+  public void handleRemoveFromFavorites(Recipe recipe) {
+    updateFavorites(recipe);
+  }
+
+
 }
