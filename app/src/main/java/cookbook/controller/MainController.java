@@ -145,7 +145,7 @@ public class MainController {
    * Go to favorite recipes.
    */
   public void goToFavoriteRecipes() {
-    favoriteController.setFavoriteRecipes(model.getFavoriteRecipes());
+    favoriteController.setFavoriteRecipes(model.loadFavoriteRecipes());
     root.setCenter(favoriteController.getView());
   }
   
@@ -176,7 +176,7 @@ public class MainController {
   }
   
   public void refreshFavoriteList() {
-    ArrayList<Recipe> favoriteRecipes = model.getFavoriteRecipes();
+    ArrayList<Recipe> favoriteRecipes = model.loadFavoriteRecipes();
     favoriteController.getFavoriteView().setFavoriteRecipes(favoriteRecipes);
   }
 

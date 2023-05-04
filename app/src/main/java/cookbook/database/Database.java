@@ -392,7 +392,7 @@ public class Database {
     return privateTags;
   }
 
-  public ArrayList<Recipe> getFavoriteRecipes(String userName) {
+  public ArrayList<Recipe> loadFavoriteRecipes(String userName) {
     ArrayList<Recipe> favoriteRecipes = new ArrayList<>();
     int userId = getUserId(userName);
     try (

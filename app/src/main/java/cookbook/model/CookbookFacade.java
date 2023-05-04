@@ -1,5 +1,3 @@
-
-
 package cookbook.model;
 
 import cookbook.database.Database;
@@ -244,8 +242,8 @@ public class CookbookFacade {
   }
   
 
-  public ArrayList<Recipe> getFavoriteRecipes() {
-    return database.getFavoriteRecipes(user.getUsername());
+  public ArrayList<Recipe> loadFavoriteRecipes() {
+    return database.loadFavoriteRecipes(user.getUsername());
   }
   
   public void addRecipeToFavorites(String username, Recipe recipe) throws SQLException {
@@ -261,8 +259,7 @@ public class CookbookFacade {
   public boolean isRecipeFavorite(String username, Recipe recipe) throws SQLException {
     return database.isRecipeFavorite(username, recipe);
   }
-  
-  
+
   public String getCurrentUser() {
     if (user != null) {
       return user.getUsername();
@@ -271,7 +268,32 @@ public class CookbookFacade {
     }
   }
   
+  /**
+   * Star a recipe.
+   *
+   * @param recipe the recipe to star
+   */
+  public void starRecipe(Recipe recipe) {
+    user.addToFavorites(recipe);
+  }
 
+  /**
+   * Unstar recipe.
+   *
+   * @param recipe the recipe to unstar
+   */
+  public void unstarRecipe(Recipe recipe) {
+    user.removeFromFavorites(recipe);
+  }
+
+  /**
+   * Get the user's favorite recipes.
+   *
+   * @return an arraylist with the user's favorite recipes
+   */
+  public ArrayList<Recipe> getFavoriteRecipes() {
+    return user.getFavorites();
+  }
 
 }
 
