@@ -6,12 +6,17 @@ import java.util.List;
 import cookbook.model.Recipe;
 import javafx.collections.ObservableList;
 import javafx.collections.FXCollections;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+
 
 /**
  * View class for the favorites page.
@@ -62,6 +67,11 @@ public class FavoriteView {
    */
   public void initLayout() {
     view.setSpacing(10);
+
+    // Create a title
+    Label title = new Label("Favorite Recipes");
+    title.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+    view.getChildren().add(title);
 
     // Create a back button
     backButton = new Button("Back");
