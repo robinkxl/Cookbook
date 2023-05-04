@@ -73,6 +73,11 @@ public class FavoriteController implements FavoriteViewObserver {
     }
   }
   
+  public FavoriteView getFavoriteView() {
+    return favoriteView;
+  }
+
+
   @Override
   public void handleBackButtonClicked() {
   // Navigate back to the homepage

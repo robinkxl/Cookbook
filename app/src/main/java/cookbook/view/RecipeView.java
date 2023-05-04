@@ -141,7 +141,7 @@ public class RecipeView {
       + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     starButton.setOnAction(e -> {
       if (observer != null) {
-        observer.handleStarClicked(recipe);
+        observer.handleAddToFavorites(recipe);
       }
     });
     vbox.getChildren().add(starButton);

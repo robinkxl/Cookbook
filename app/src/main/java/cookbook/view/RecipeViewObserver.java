@@ -19,6 +19,8 @@ public interface RecipeViewObserver {
    */
   void handleSaveTagsClicked(ArrayList<String> updatedTags, String recipeName);
   void handleStarClicked(Recipe recipe);
+  void handleAddToFavorites(Recipe recipe);
+
 
 
 }

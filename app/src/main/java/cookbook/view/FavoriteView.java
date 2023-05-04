@@ -56,10 +56,6 @@ public class FavoriteView {
     ObservableList<Recipe> observableList = FXCollections.observableArrayList(favoriteRecipes);
     favoriteRecipesListView.setItems(observableList);
   }
-
-  public void addFavoriteRecipe(Recipe recipe) {
-    favoriteRecipesListView.getItems().add(recipe);
-  }
   
 
   /**
@@ -111,5 +107,24 @@ public class FavoriteView {
     alert.setContentText(message);
     alert.showAndWait();
   }
+
+  public void updateFavoriteRecipe(Recipe recipe, boolean isFavorite) {
+    if (isFavorite) {
+      addFavoriteRecipe(recipe);
+    } else {
+      removeFavoriteRecipe(recipe);
+    }
+  }
+
+  private void addFavoriteRecipe(Recipe recipe) {
+    favoriteRecipesListView.getItems().add(recipe);
+  }
+
+  private void removeFavoriteRecipe(Recipe recipe) {
+    favoriteRecipesListView.getItems().remove(recipe);
+  }
+
+
+
 }
 

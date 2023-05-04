@@ -8,6 +8,7 @@ import cookbook.view.RecipeViewObserver;
 import cookbook.view.FavoriteView; 
 import java.util.ArrayList;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 
 
 /**
@@ -71,8 +72,18 @@ public class RecipeController implements RecipeViewObserver {
 
   @Override
   public void handleStarClicked(Recipe recipe) {
-    favoriteView.addFavoriteRecipe(recipe);
+    updateFavorites(recipe);
   }
 
+  @Override
+  public void handleAddToFavorites(Recipe recipe) {
+    updateFavorites(recipe);
+  }
+
+  private void updateFavorites(Recipe recipe) {
+    boolean isFavorite = model.toggleFavorite(recipe); // You need to implement this method in the model
+    favoriteView.updateFavoriteRecipe(recipe, isFavorite);
+    mainController.refreshFavoriteList(); // You need to implement this method in the mainController
+  }
 
 }

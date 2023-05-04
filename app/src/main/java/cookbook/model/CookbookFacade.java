@@ -224,6 +224,26 @@ public class CookbookFacade {
     return filteredRecipes;
   }
 
+  public boolean toggleFavorite(Recipe recipe) {
+    boolean isFavorite;
+    try {
+      if (isRecipeFavorite(user.getUsername(), recipe)) {
+        removeRecipeFromFavorites(user.getUsername(), recipe);
+        isFavorite = false;
+      } else {
+        addRecipeToFavorites(user.getUsername(), recipe);
+        isFavorite = true;
+      }
+    } catch (SQLException e) {
+      // Handle SQLException properly
+      e.printStackTrace();
+      return false;
+    }
+  
+    return isFavorite;
+  }
+  
+
   public ArrayList<Recipe> getFavoriteRecipes() {
     return database.getFavoriteRecipes(user.getUsername());
   }

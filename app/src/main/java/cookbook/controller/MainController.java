@@ -1,9 +1,11 @@
 package cookbook.controller;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import cookbook.model.CookbookFacade;
 import cookbook.model.Recipe;
+import cookbook.view.FavoriteView;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -176,6 +178,15 @@ public class MainController {
     }
   }
   
+  public void refreshFavoriteList() {
+    ArrayList<Recipe> favoriteRecipes = model.getFavoriteRecipes();
+    favoriteController.getFavoriteView().setFavoriteRecipes(favoriteRecipes);
+  }
+
+  public FavoriteView getFavoriteView() {
+    return favoriteController.getFavoriteView();
+  }
+
 
   public void userLogout() {
     model.userLogout();
