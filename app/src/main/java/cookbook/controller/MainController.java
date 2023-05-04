@@ -1,7 +1,11 @@
 package cookbook.controller;
 
+import java.sql.SQLException;
+import java.util.ArrayList;
+
 import cookbook.model.CookbookFacade;
 import cookbook.model.Recipe;
+import cookbook.view.FavoriteView;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -21,6 +25,7 @@ public class MainController {
   private AddRecipeController addRecipeController;
   private LoginController loginController;
   private SignUpController signUpController;
+  private FavoriteController favoriteController;
 
   /**
    * Controller Constructor.
@@ -41,6 +46,7 @@ public class MainController {
     this.signUpController = new SignUpController(model, this);
     this.homePageController = new HomePageController(model, this);
     this.addRecipeController = new AddRecipeController(model, this);
+    this.favoriteController = new FavoriteController(model, this);
 
     // Initialize the main layout of the program
 
@@ -133,6 +139,51 @@ public class MainController {
   public void goToAddRecipe() {
     root.setCenter(addRecipeController.getView());
   }
+
+
+  /**
+   * Go to favorite recipes.
+   */
+  public void goToFavoriteRecipes() {
+    favoriteController.setFavoriteRecipes(model.getFavoriteRecipes());
+    root.setCenter(favoriteController.getView());
+  }
+  
+
+  public void handleStarButtonClicked(Recipe recipe) {
+    try {
+      String currentUser = model.getCurrentUser();
+      if (model.isRecipeFavorite(currentUser, recipe)) {
+        model.removeRecipeFromFavorites(currentUser, recipe);
+      } else {
+        model.addRecipeToFavorites(currentUser, recipe);
+      }
+    } catch (SQLException e) {
+      System.err.println("Error while handling star button click: " + e.getMessage());
+      // You may also show an error message to the user using an alert, if you wish
+    }
+  }
+  
+  public boolean isRecipeFavorite(Recipe recipe) {
+    try {
+      String currentUser = model.getCurrentUser();
+      return model.isRecipeFavorite(currentUser, recipe);
+    } catch (SQLException e) {
+      System.err.println("Error while checking if recipe is favorite: " + e.getMessage());
+      // You may also show an error message to the user using an alert, if you wish
+      return false;
+    }
+  }
+  
+  public void refreshFavoriteList() {
+    ArrayList<Recipe> favoriteRecipes = model.getFavoriteRecipes();
+    favoriteController.getFavoriteView().setFavoriteRecipes(favoriteRecipes);
+  }
+
+  public FavoriteView getFavoriteView() {
+    return favoriteController.getFavoriteView();
+  }
+
 
   public void userLogout() {
     model.userLogout();
