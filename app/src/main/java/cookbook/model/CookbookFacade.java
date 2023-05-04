@@ -134,7 +134,7 @@ public class CookbookFacade {
    * @param keywords the keywords to search for in the recipes
    * @return the recipes containing the keywords
    */
-  private ArrayList<Recipe> getRecipesWithName(ArrayList<String> keywords) {
+  public ArrayList<Recipe> getRecipesWithName(ArrayList<String> keywords) {
     // return a list of recipes that contain any of the keywords in their name
     return recipes.stream()
         // change the characters to lower case and to find the match use the stream
@@ -150,7 +150,7 @@ public class CookbookFacade {
    * @param ingredients the ingredients to search for in the recipes
    * @return the recipes containing the ingredients
    */
-  private ArrayList<Recipe> getRecipesWithIngredients(ArrayList<String> ingredients) {
+  public ArrayList<Recipe> getRecipesWithIngredients(ArrayList<String> ingredients) {
     // return a list of recipes that contain all the ingredients
     return recipes.stream()
         // as above
@@ -166,7 +166,7 @@ public class CookbookFacade {
    * @param tags the tags to search for in the recipes
    * @return the recipes containing the tags
    */
-  private ArrayList<Recipe> getRecipesWithTags(ArrayList<String> tags) {
+  public ArrayList<Recipe> getRecipesWithTags(ArrayList<String> tags) {
     // return a list of recipes that contain all the tags
     return recipes.stream()
         .filter(recipe -> recipe.getTags().containsAll(tags))
