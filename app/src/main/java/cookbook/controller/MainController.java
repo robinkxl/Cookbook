@@ -10,9 +10,6 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
-
-
-
 /**
  * The Main controller.
  * Manages the model, view, and all the other controllers.
