@@ -92,17 +92,12 @@ public class FavoriteController implements FavoriteViewObserver {
 
   @Override
   public void handleRecipeClicked(Recipe recipe) {
-    showRecipeDetails(recipe);
+    mainController.goToRecipe(recipe);
   }
 
-  private void showRecipeDetails(Recipe recipe) {
-    StringBuilder details = new StringBuilder();
-    details.append("Recipe: ").append(recipe.getName()).append("\n\n");
-    details.append("Ingredients:\n");
-    recipe.getIngredients().forEach(ingredient -> details.append(ingredient).append("\n"));
-    details.append("\nInstructions:\n").append(recipe.getDirections());
-
-  favoriteView.showAlert(Alert.AlertType.INFORMATION, "Recipe Details", details.toString());
+  @Override
+  public void goToRecipe(Recipe recipe) {
+    mainController.goToRecipe(recipe);
   }
 
 

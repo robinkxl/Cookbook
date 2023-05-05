@@ -8,5 +8,6 @@ public interface FavoriteViewObserver {
   void handleRemoveRecipeFromFavorites(Recipe recipe);
   boolean isRecipeFavorite(Recipe recipe);
   void handleRecipeClicked(Recipe recipe);
+  void goToRecipe(Recipe recipe);
 }
 

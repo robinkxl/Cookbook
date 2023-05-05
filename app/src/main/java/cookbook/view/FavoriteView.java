@@ -156,7 +156,7 @@ public class FavoriteView {
 
   public void handleRecipeClicked(Recipe recipe) {
     if (observer != null) {
-      observer.handleRecipeClicked(recipe);
+      observer.goToRecipe(recipe);
     }
   }
   
