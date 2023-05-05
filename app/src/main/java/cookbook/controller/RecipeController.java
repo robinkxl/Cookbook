@@ -81,9 +81,10 @@ public class RecipeController implements RecipeViewObserver {
   }
 
   private void updateFavorites(Recipe recipe) {
-    boolean isFavorite = model.toggleFavorite(recipe); // You need to implement this method in the model
+    boolean isFavorite = model.toggleFavorite(recipe); 
     favoriteView.updateFavoriteRecipe(recipe, isFavorite);
-    mainController.refreshFavoriteList(); // You need to implement this method in the mainController
+    mainController.refreshFavoriteList();
+    recipeView.updateStarButton();
   }
 
   @Override

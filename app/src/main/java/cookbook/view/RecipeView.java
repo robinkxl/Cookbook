@@ -66,6 +66,7 @@ public class RecipeView {
   public void setRecipe(Recipe recipe) {
     this.recipe = recipe;
     initLayout();
+    updateStarButton();
   }
 
   public String getRecipeName() {
@@ -358,19 +359,14 @@ public class RecipeView {
     return false;
   }
 
-  private void updateStarButton() {
+  public void updateStarButton() {
     if (isFavorite) {
       starButton.setText("Unstar");
-      starButton.setStyle(
-        " -fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius:"
-        + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     } else {
       starButton.setText("Star");
-      starButton.setStyle(
-        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-        + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     }
   }
+
 
 
   /**
