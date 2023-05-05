@@ -24,14 +24,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Priority;
-
-
 import javafx.util.Duration;
-
-
-
-
-
 
 /**
  * View class for the login page.
