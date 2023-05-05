@@ -6,7 +6,7 @@ import cookbook.model.Recipe;
 import cookbook.view.FavoriteView;
 import cookbook.view.FavoriteViewObserver;
 import javafx.scene.Node;
-
+import javafx.scene.control.Alert;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -89,6 +89,22 @@ public class FavoriteController implements FavoriteViewObserver {
     mainController.handleStarButtonClicked(recipe);
     favoriteView.removeFavoriteRecipe(recipe);
   }
+
+  @Override
+  public void handleRecipeClicked(Recipe recipe) {
+    showRecipeDetails(recipe);
+  }
+
+  private void showRecipeDetails(Recipe recipe) {
+    StringBuilder details = new StringBuilder();
+    details.append("Recipe: ").append(recipe.getName()).append("\n\n");
+    details.append("Ingredients:\n");
+    recipe.getIngredients().forEach(ingredient -> details.append(ingredient).append("\n"));
+    details.append("\nInstructions:\n").append(recipe.getDirections());
+
+  favoriteView.showAlert(Alert.AlertType.INFORMATION, "Recipe Details", details.toString());
+  }
+
 
 }
 

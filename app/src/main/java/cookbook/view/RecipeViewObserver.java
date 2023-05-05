@@ -21,6 +21,6 @@ public interface RecipeViewObserver {
   void handleStarClicked(Recipe recipe);
   void handleAddToFavorites(Recipe recipe);
   void handleRemoveFromFavorites(Recipe recipe);
-
+  
 
 }

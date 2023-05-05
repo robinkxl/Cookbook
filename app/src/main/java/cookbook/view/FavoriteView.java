@@ -98,6 +98,13 @@ public class FavoriteView {
           nameLabel.setMaxWidth(Double.MAX_VALUE);
           HBox.setHgrow(nameLabel, Priority.ALWAYS);
 
+          //Add a click event handler for nameLabel
+          nameLabel.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 1) {
+              handleRecipeClicked(item);
+            }
+          });
+
           Button removeButton = new Button("Remove");
           removeButton.setOnAction(event -> {
             if (observer != null) {
@@ -147,6 +154,12 @@ public class FavoriteView {
     favoriteRecipesListView.getItems().remove(recipe);
   }
 
+  public void handleRecipeClicked(Recipe recipe) {
+    if (observer != null) {
+      observer.handleRecipeClicked(recipe);
+    }
+  }
+  
 
 
 }
