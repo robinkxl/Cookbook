@@ -81,7 +81,7 @@ public class FavoriteController implements FavoriteViewObserver {
   @Override
   public void handleBackButtonClicked() {
   // Navigate back to the homepage
-    mainController.goToHomePage();
+    mainController.goBackToPreviousView();
   }
 
   @Override

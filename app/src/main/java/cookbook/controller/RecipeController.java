@@ -92,5 +92,11 @@ public class RecipeController implements RecipeViewObserver {
     updateFavorites(recipe);
   }
 
+  @Override
+  public void handleBackButtonClicked() {
+    // Navigate back to the previous view
+    mainController.goBackToPreviousView();
+  }
+
 
 }

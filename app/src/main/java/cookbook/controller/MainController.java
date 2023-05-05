@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import cookbook.model.CookbookFacade;
 import cookbook.model.Recipe;
 import cookbook.view.FavoriteView;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -26,6 +27,7 @@ public class MainController {
   private LoginController loginController;
   private SignUpController signUpController;
   private FavoriteController favoriteController;
+  private Node previousView;
 
   /**
    * Controller Constructor.
@@ -98,6 +100,7 @@ public class MainController {
    * Go to the home page.
    */
   public void goToHomePage() {
+    setPreviousView(root.getCenter());
     homePageController.setDisplayName(model.getUserDisplayName());
     root.setCenter(homePageController.getView());
   }
@@ -113,6 +116,7 @@ public class MainController {
    * Go to the browser.
    */
   public void goToBrowser() {
+    setPreviousView(root.getCenter());
     this.browserController = new BrowserController(model, this);
     root.setCenter(browserController.getView());
   }
@@ -123,6 +127,7 @@ public class MainController {
    * @param recipe the chosen recipe
    */
   public void goToRecipe(Recipe recipe) {
+    setPreviousView(root.getCenter());
     recipeController = new RecipeController(model, this, recipe);
     root.setCenter(recipeController.getView());
   }
@@ -131,6 +136,7 @@ public class MainController {
    * Go to add recipe.
    */
   public void goToAddRecipe() {
+    setPreviousView(root.getCenter());
     root.setCenter(addRecipeController.getView());
   }
 
@@ -139,6 +145,7 @@ public class MainController {
    * Go to favorite recipes.
    */
   public void goToFavoriteRecipes() {
+    setPreviousView(root.getCenter());
     favoriteController.setFavoriteRecipes(model.loadFavoriteRecipes());
     root.setCenter(favoriteController.getView());
   }
@@ -177,6 +184,16 @@ public class MainController {
   public FavoriteView getFavoriteView() {
     return favoriteController.getFavoriteView();
   }
+
+  public void setPreviousView(Node previousView) {
+    this.previousView = previousView;
+  }
+
+  public void goBackToPreviousView() {
+    if (previousView != null) {
+        root.setCenter(previousView);
+    }
+}
 
 
   public void userLogout() {
