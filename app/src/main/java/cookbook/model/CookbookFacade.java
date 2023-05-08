@@ -295,5 +295,14 @@ public class CookbookFacade {
     return user.getFavorites();
   }
 
+  public boolean isFavorite(Recipe recipe) {
+    if (user == null) {
+      return false;
+    }
+
+    ArrayList<Recipe> favoriteRecipes = user.getFavorites();
+    return favoriteRecipes.stream().anyMatch(favoriteRecipe -> favoriteRecipe.getName().equals(recipe.getName()));
+  }
+
 }
 
