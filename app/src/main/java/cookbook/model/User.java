@@ -1,5 +1,7 @@
 package cookbook.model;
 
+import java.util.ArrayList;
+
 /**
  * The User class.
  */
@@ -8,6 +10,7 @@ public class User {
   private int id;
   private String username;
   private String displayName;
+  private ShoppingList shoppingList;
 
   /**
    * User Constructor.
@@ -19,6 +22,7 @@ public class User {
     this.id = id;
     this.username = username;
     this.displayName = displayName;
+    this.shoppingList = new ShoppingList();
   }
 
   /**
@@ -55,6 +59,26 @@ public class User {
    */
   public String getDisplayName() {
     return displayName;
+  }
+
+  /**
+   * Get the shopping list of the user.
+   *
+   * @return an arraylist with the ingredients from the shopping list
+   */
+  public ArrayList<Ingredient> getShoppingList() {
+    return shoppingList.getIngredients();
+  }
+
+  /**
+   * Add ingredients to the user's shopping list.
+   *
+   * @param ingredients an arraylist of ingredients
+   */
+  public void addIngredientsToShoppingList(ArrayList<Ingredient> ingredients) {
+    for (Ingredient ingredient : ingredients) {
+      shoppingList.addIngredient(ingredient);
+    }
   }
 
   /**

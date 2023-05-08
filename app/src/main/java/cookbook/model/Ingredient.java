@@ -34,6 +34,10 @@ public class Ingredient {
     return quantity * serving;
   }
 
+  public void setQuantity(float quantity) {
+    this.quantity = quantity;
+  }
+
   public String getMeasurementUnit() {
     return measurementUnit;
   }

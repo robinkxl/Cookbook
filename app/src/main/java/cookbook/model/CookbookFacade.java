@@ -206,4 +206,13 @@ public class CookbookFacade {
     return filteredRecipes;
   }
 
+  /**
+   * Add ingredients to the user's shopping list.
+   *
+   * @param ingredients an arraylist of ingredients
+   */
+  public void addIngredientsToShoppingList(ArrayList<Ingredient> ingredients) {
+    user.addIngredientsToShoppingList(ingredients);
+  }
+
 }
