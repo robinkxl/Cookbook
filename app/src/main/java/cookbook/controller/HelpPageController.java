@@ -6,7 +6,9 @@ import cookbook.view.HelpPageView;
 import cookbook.view.HelpPageViewObserver;
 import javafx.scene.Node;
 
-
+/**
+ * Controller for managing the help page.
+ */
 public class HelpPageController extends BaseController implements HelpPageViewObserver {
   private HelpPageView helpPageView;  
 

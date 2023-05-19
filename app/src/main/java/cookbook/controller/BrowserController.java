@@ -14,9 +14,10 @@ import javafx.scene.Node;
  */
 public class BrowserController extends BaseController implements BrowserViewObserver {
   private BrowserView browserView;
+
   /**
   * Constructor for the browser controller.
-
+  *
   * @param model is the cookbookfacade model
   * @param mainController is the main controller
   */

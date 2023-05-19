@@ -1,7 +1,6 @@
 package cookbook.view;
 
 import java.util.HashMap;
-
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -23,6 +22,7 @@ public class Sidebar extends VBox {
   private VBox hyperlinkBox = new VBox(10);
   private Label title;
   private Label subtitle;
+  private SidebarObserver observer;
 
   /**
    * Constructor for the sidebar.
@@ -32,7 +32,7 @@ public class Sidebar extends VBox {
     setMaxWidth(250);
     setStyle("-fx-padding: 20px 0px 20px 0px;-fx-background-color: #F9F8F3;");
     this.setFillWidth(true);
-    title = new Label("Welcome," );
+    title = new Label("Welcome,");
     subtitle = new Label(displayName);
 
     title.setPrefWidth(250);
@@ -60,15 +60,18 @@ public class Sidebar extends VBox {
    */
   public void addButton(String name, EventHandler<ActionEvent> eventHandler) {
     Button button = new Button(name);
-    button.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B; -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
+    button.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B;"
+        + " -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
     button.setFont(Font.font("Roboto", 18));
     button.setMaxWidth(Double.MAX_VALUE);
     button.setPrefHeight(45);
     button.setOnAction(e -> {
       if (activeButton != null) {
-        activeButton.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B; -fx-cursor: hand; -fx-padding: 0px 20px 0px 50px;");
+        activeButton.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B;"
+            + " -fx-cursor: hand; -fx-padding: 0px 20px 0px 50px;");
       }
-      button.setStyle("-fx-background-color:#F2CC8F; -fx-text-fill:#3D405B; -fx-cursor: hand; -fx-padding: 0px 20px 0px 50px;");
+      button.setStyle("-fx-background-color:#F2CC8F; -fx-text-fill:#3D405B;"
+          + " -fx-cursor: hand; -fx-padding: 0px 20px 0px 50px;");
       activeButton = button;
       eventHandler.handle(e);
     });
@@ -99,9 +102,11 @@ public class Sidebar extends VBox {
     Button button = buttons.get(name);
     if (button != null) {
       if (activeButton != null) {
-        activeButton.setStyle("-fx-background-color: #F9F8F3; -fx-text-fill:#3D405B; -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
+        activeButton.setStyle("-fx-background-color: #F9F8F3; -fx-text-fill:#3D405B;"
+            + " -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
       }
-      button.setStyle("-fx-background-color:#F2CC8F; -fx-text-fill:#3D405B; -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
+      button.setStyle("-fx-background-color:#F2CC8F; -fx-text-fill:#3D405B;"
+          + " -fx-cursor: hand;-fx-padding: 0px 20px 0px 50px;");
       activeButton = button;
     }
   }
@@ -114,4 +119,45 @@ public class Sidebar extends VBox {
     VBox.setVgrow(hyperlinkBox, Priority.ALWAYS);
     getChildren().add(hyperlinkBox);
   }
+
+  public void goToHomePage() {
+    observer.goToHomePage();
+  }
+
+  public void goToBrowser() {
+    observer.goToBrowser();
+  }
+
+  public void goToAddRecipe() {
+    goToAddRecipe();
+  }
+
+  public void goToWeeklyDinner() {
+    observer.goToWeeklyDinner();
+  }
+
+  public void goToMyFavorite() {
+    observer.goToMyFavorite();
+  }
+
+  public void goToShoppingList() {
+    observer.goToShoppingList();
+  }
+
+  public void goToMessages() {
+    observer.goToMessages();
+  }
+
+  public void goToAccount() {
+    observer.goToAccount();
+  }
+
+  public void goToHelp() {
+    observer.goToHelp();
+  }
+
+  public void userLogout() {
+    observer.userLogout();
+  }
+
 }

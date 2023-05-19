@@ -2,18 +2,16 @@ package cookbook.controller;
 
 import cookbook.model.CookbookFacade;
 import cookbook.model.Recipe;
+import cookbook.view.SidebarObserver;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-
-
-
 
 /**
  * The Main controller.
  * Manages the model, view, and all the other controllers.
  */
-public class MainController {
+public class MainController implements SidebarObserver {
 
   private Stage stage;
   private BorderPane root;
