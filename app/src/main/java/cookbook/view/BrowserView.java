@@ -28,7 +28,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
-
 /**
  * The view for the recipe browser.
  */
@@ -43,11 +42,10 @@ public class BrowserView {
   private ArrayList<String> privateTags;
   private String displayName;
 
-
   /**
    * Browser View Constructor.
    */
-  public BrowserView(ArrayList<Recipe> recipeList, 
+  public BrowserView(ArrayList<Recipe> recipeList,
       ArrayList<String> privateTags, String displayName) {
     view = new BorderPane();
     rootVbox = new VBox();
@@ -72,16 +70,15 @@ public class BrowserView {
     return view;
   }
 
-
   /**
    * Initialize the view for the recipe browser.
    *
    * @param recipeList the recipes of the cookbook
    */
   private void initLayout(ArrayList<Recipe> recipeList) {
-    
+
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -91,10 +88,10 @@ public class BrowserView {
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
     sidebar.addHyperlink("Log Out", e -> observer.userLogout());
-    
+
     sidebar.setActiveButton("All Recipes");
     sidebar.finalizeLayout();
-        
+
     // Add the sidebar to the view
     view.setLeft(sidebar);
 
@@ -131,7 +128,7 @@ public class BrowserView {
     Button searchButton = new Button("Search");
     searchButton.setStyle(
         " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius: 20;"
-        + "-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+            + "-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     searchButton.setFont(Font.font("ROBOTO", 16));
     VBox.setMargin(searchButton, new Insets(0, 0, 30, 10));
 
@@ -148,8 +145,8 @@ public class BrowserView {
     // make a bar for recipe name and ingredients search fields
     HBox searchInputHbox = new HBox(20);
     searchInputHbox.setAlignment(Pos.BOTTOM_LEFT);
-    searchInputHbox.getChildren().addAll(searchByNameLabel, 
-          searchByNameField, searchByIngredientLabel, searchByIngredientField, searchButton);
+    searchInputHbox.getChildren().addAll(searchByNameLabel,
+        searchByNameField, searchByIngredientLabel, searchByIngredientField, searchButton);
     rootVbox.getChildren().add(searchInputHbox);
     VBox.setMargin(searchInputHbox, new Insets(10, 0, 20, 0));
 
@@ -159,10 +156,9 @@ public class BrowserView {
     // Set the preferred width before wrapping to the next row
     tagsFlowPane.setPrefWrapLength(800);
 
-    ObservableList<String> tags = 
-          FXCollections.observableArrayList("vegan", "vegetarian", "lactose free",
+    ObservableList<String> tags = FXCollections.observableArrayList("vegan", "vegetarian", "lactose free",
         "gluten free", "starter", "main course", "dessert and sweets");
-      
+
     tags.addAll(privateTags);
 
     for (String tag : tags) {
@@ -173,7 +169,7 @@ public class BrowserView {
     }
 
     rootVbox.getChildren().add(tagsFlowPane);
-    VBox.setMargin(tagsFlowPane, new Insets(0, 0, 10, 0));
+    VBox.setMargin(tagsFlowPane, new Insets(0, 0, 20, 0));
 
     // Wrap the rootVBox in a ScrollPane so that the content can be scrolled
     ScrollPane scrollPane = new ScrollPane(rootVbox);
@@ -206,7 +202,6 @@ public class BrowserView {
     return selectedTags;
   }
 
-
   /**
    * Display the recipes in the searchResultsVBox.
    *
@@ -224,10 +219,10 @@ public class BrowserView {
     }
     Text recipeCount = new Text(recipeCountText);
     recipeCount.setFont(Font.font("ROBOTO", 16));
-    recipeCount.setId("recipeCount"); 
+    recipeCount.setId("recipeCount");
     searchResultsVbox.getChildren().add(recipeCount);
     // add margin to the recipeCount
-    VBox.setMargin(recipeCount, new Insets(15, 0, 10, 0));
+    VBox.setMargin(recipeCount, new Insets(15, 0, 20, 0));
 
     // Add a separator line before the recipe buttons
     Separator separator = new Separator(Orientation.HORIZONTAL);
@@ -255,7 +250,7 @@ public class BrowserView {
 
       // Create a ToggleButton with the unstar icon as default
       ToggleButton starButton = new ToggleButton("", unstarIcon);
-      starButton.setStyle("-fx-background-color: white; -fx-cursor: hand;");
+      starButton.setStyle("-fx-background-color: #F9F8F3; -fx-cursor: hand;");
       starButton.setSelected(recipe.isStarred());
       if (recipe.isStarred()) {
         starButton.setGraphic(starIcon);
@@ -272,8 +267,17 @@ public class BrowserView {
         }
       });
 
+      Image recipeIcon = new Image(getClass()
+          .getResourceAsStream("/images/serving.png"));
+      ImageView recipeIconImage = new ImageView(recipeIcon);
+      recipeIconImage.setFitWidth(40);
+      recipeIconImage.setFitHeight(40);
+
       Hyperlink recipeButton = new Hyperlink(recipe.getName());
       recipeButton.setFont(Font.font("ROBOTO", FontWeight.BOLD, 22));
+      recipeButton.setGraphic(recipeIconImage);
+      recipeButton.setGraphicTextGap(20.0);
+
       recipeButton.setOnAction(e -> {
         if (observer != null) {
           observer.goToRecipe(recipe);
@@ -287,8 +291,11 @@ public class BrowserView {
       recipeBox.setAlignment(Pos.CENTER_LEFT);
       recipeBox.getChildren().addAll(starButton, recipeButton, recipeTags);
       FlowPane flowPane = new FlowPane();
-      flowPane.setStyle("-fx-padding: 5 10 5 10;-fx-background-color: white;");
+      flowPane.setStyle("-fx-padding: 5 10 5 10;");
       flowPane.getChildren().add(recipeBox);
+
+      Separator recipeSeparator = new Separator();
+      recipeSeparator.setOrientation(Orientation.HORIZONTAL);
 
       // Add a tooltip with the short description for hovering effect
       Tooltip tooltip = new Tooltip(recipe.getShortDesc());
@@ -297,10 +304,10 @@ public class BrowserView {
       Tooltip.install(flowPane, tooltip);
 
       searchResultsVbox.getChildren().add(flowPane);
-      VBox.setMargin(flowPane, new Insets(0, 0, 10, 0));
+      VBox.setMargin(flowPane, new Insets(10, 0, 10, 0));
+      searchResultsVbox.getChildren().add(recipeSeparator);
 
     }
   }
-
 
 }
