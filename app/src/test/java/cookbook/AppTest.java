@@ -15,7 +15,7 @@ class AppTest {
   @Test
   void testRecipeSearchByName() {
     CookbookFacade cookbook = new CookbookFacade(new Database());
-    cookbook.userSignUp("testUserName", "testPassword", "testDisplayName");
+    cookbook.userSignUp("testUsername", "testPassword", "testDisplayName");
     cookbook.setCurrentUser("testUserName");
     cookbook.loadAllRecipes();
 
@@ -81,6 +81,9 @@ class AppTest {
             && tag.toLowerCase().contains("gluten free"));
       }
     }
+
+    Database database = new Database();
+    database.deleteTestUser();
   }
 
 }
