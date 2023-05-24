@@ -32,7 +32,7 @@ public class Sidebar extends VBox {
     setStyle("-fx-padding: 20px 0px 20px 0px;-fx-background-color: #F9F8F3;");
     this.setFillWidth(true);
     Label title = new Label("Welcome,");
-    Label subtitle = new Label(displayName);
+    
 
     title.setPrefWidth(280);
     title.setWrapText(true);
@@ -40,6 +40,7 @@ public class Sidebar extends VBox {
     title.setStyle("-fx-text-fill:#3D405B;");
     title.setStyle("-fx-padding: 30px 20px 0px 40px;");
     title.setAlignment(Pos.CENTER_LEFT);
+    Label subtitle = new Label(displayName);
     subtitle.setPrefWidth(280);
     subtitle.setWrapText(true);
     subtitle.setFont(Font.font("Roboto", FontWeight.BOLD, 22));

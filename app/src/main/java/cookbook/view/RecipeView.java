@@ -250,8 +250,14 @@ public class RecipeView {
     vbox.getChildren().add(addToWeeklyDinnerBox);
 
     // Add ingredients as a list
-    Text ingredientsTitle = new Text("Ingredients");
+    Label ingredientsTitle = new Label("Ingredients");
     ingredientsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image ingredientsIcon = new Image(getClass()
+        .getResourceAsStream("/images/ingredients.png"));
+    ImageView ingredients = new ImageView(ingredientsIcon);
+    ingredients.setFitWidth(30);
+    ingredients.setFitHeight(30);
+    ingredientsTitle.setGraphic(ingredients);
     VBox ingredientsTitleBox = new VBox(ingredientsTitle);
     ingredientsTitleBox.setPadding(new Insets(30, 0, 0, 0));
     vbox.getChildren().add(ingredientsTitleBox);
@@ -280,8 +286,14 @@ public class RecipeView {
     vbox.getChildren().add(ingredientsGrid);
 
     // Display directions
-    Text directionsTitle = new Text("Directions");
+    Label directionsTitle = new Label("Directions");
     directionsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image directionsIcon = new Image(getClass()
+        .getResourceAsStream("/images/directions.png"));
+    ImageView directionsImage = new ImageView(directionsIcon);
+    directionsImage.setFitWidth(30);
+    directionsImage.setFitHeight(30);
+    directionsTitle.setGraphic(directionsImage);
     vbox.getChildren().add(directionsTitle);
     Text directions = new Text(recipe.getDirections());
     directions.setFont(Font.font("Roboto", 18));
@@ -295,8 +307,14 @@ public class RecipeView {
     vbox.getChildren().add(directionsBox);
 
     // Display tags
-    Text tagsTitle = new Text("Tags");
+    Label tagsTitle = new Label("Tags");
     tagsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image tagsIcon = new Image(getClass()
+        .getResourceAsStream("/images/tags.png"));
+    ImageView tagsImage = new ImageView(tagsIcon);
+    tagsImage.setFitWidth(30);
+    tagsImage.setFitHeight(30);
+    tagsTitle.setGraphic(tagsImage);
     HBox tagsTitleBox = new HBox(tagsTitle);
     tagsTitleBox.setPadding(new Insets(40, 0, 0, 0));
 
@@ -340,7 +358,7 @@ public class RecipeView {
         "vegetarian", "vegan", "lactose free", "gluten free",
         "starter", "main course", "dessert and sweets");
     predefinedTagsComboBox.setPromptText("Choose a predefined tag...");
-    predefinedTagsComboBox.setStyle("-fx-font: 16px \"Roboto\";");
+    predefinedTagsComboBox.setStyle("-fx-font: 16px \"Roboto\";-fx-background-color: white;");
     // Add new tag input field
     TextField newTagField = new TextField();
     newTagField.setPromptText("Or enter a new tag...");
@@ -423,8 +441,13 @@ public class RecipeView {
     });
 
     // Display comments
-    Text commentsTitle = new Text("Comments");
+    Label commentsTitle = new Label("Comments");
     commentsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image commentsIcon = new Image(getClass().getResourceAsStream("/images/comments.png"));
+    ImageView commentsIconView = new ImageView(commentsIcon);
+    commentsIconView.setFitHeight(30);
+    commentsIconView.setFitWidth(30);
+    commentsTitle.setGraphic(commentsIconView);
     VBox commentsTitleBox = new VBox(commentsTitle);
     commentsTitleBox.setPadding(new Insets(40, 0, 0, 0));
     vbox.getChildren().add(commentsTitleBox);
@@ -465,8 +488,14 @@ public class RecipeView {
     vbox.getChildren().add(postCommentButton);
 
     
-    Text sendTitle = new Text("Send Recipe");
+    Label sendTitle = new Label("Send Recipe");
     sendTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image sendrecipe = new Image(getClass().getResourceAsStream("/images/sendrecipe.png"));
+    ImageView sendrecipeIcon = new ImageView(sendrecipe);
+    sendrecipeIcon.setFitHeight(30);
+    sendrecipeIcon.setFitWidth(30);
+    sendTitle.setGraphic(sendrecipeIcon);
+    
     VBox sendTitleBox = new VBox(sendTitle);
     sendTitleBox.setPadding(new Insets(40, 0, 0, 0));
     vbox.getChildren().add(sendTitleBox);
@@ -482,7 +511,7 @@ public class RecipeView {
     // Create ComboBox to list all users
     ComboBox<User> userSelectionComboBox = new ComboBox<>();
 
-    User defaultUser = new User(-1, "Select a user", "");
+    User defaultUser = new User(-1, "Select a username", "");
     userSelectionComboBox.getItems().add(defaultUser);
     //add arraylist of loggedoutusers to the combobox
     for (User user : loggedoutUsers) {
@@ -490,6 +519,8 @@ public class RecipeView {
     }
 
     userSelectionComboBox.getSelectionModel().select(defaultUser);
+    userSelectionComboBox.setStyle("-fx-font: 16px \"Roboto\";-fx-background-color: white;");
+    userSelectionComboBox.setMinWidth(200);
     userSelectionComboBox.setPromptText("Select a username");
     Button sendButton = new Button("Send");
 
@@ -538,6 +569,11 @@ public class RecipeView {
     Label recipeHistoryLabel = new Label("History");
     recipeHistoryLabel.setPadding(new Insets(30, 0, 0, 0));
     recipeHistoryLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
+    Image history = new Image(getClass().getResourceAsStream("/images/history.png"));
+    ImageView historyIcon = new ImageView(history);
+    historyIcon.setFitHeight(30);
+    historyIcon.setFitWidth(30);
+    recipeHistoryLabel.setGraphic(historyIcon);
     String createrDisplayname = observer.getDisplayNameByUsername(recipe.getCreaterUsername());
     Label createrLabel = new Label("Recipe created by " + createrDisplayname
         + " on " + recipe.getCreationDate());
