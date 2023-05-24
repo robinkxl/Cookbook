@@ -605,7 +605,9 @@ public class RecipeView {
         " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
         + " 20;-fx-effect: null;-fx-cursor: hand;"
         + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
-    editButton.setOnAction(e -> editRecipe());
+    editButton.setOnAction(e -> {
+      editRecipe();
+    });
     vbox.getChildren().add(editButton);
 
   }
@@ -860,15 +862,18 @@ public class RecipeView {
     TextField newIngredientQuantity = new TextField();
     newIngredientQuantity.setPromptText("Quantity");
     newIngredientQuantity.setPrefWidth(100);
+    newIngredientQuantity.setPrefHeight(30);
     newIngredientQuantity.setPadding(new Insets(0,20,0,0));
     TextField newIngredientUnit = new TextField();
     newIngredientUnit.setPromptText("Unit");
     newIngredientUnit.setPrefWidth(100);
+    newIngredientUnit.setPrefHeight(30);
     newIngredientUnit.setPadding(new Insets(0,20,0,0));
     TextField newIngredientName = new TextField();
     newIngredientName.setPromptText("Name");
     newIngredientName.setPadding(new Insets(0,20,0,0));
     newIngredientName.setPrefWidth(250);
+    newIngredientName.setPrefHeight(30);
 
     Button addIngredientButton = new Button("Add Ingredient");
     addIngredientButton.setStyle("-fx-background-color: #3D405B;"
@@ -994,7 +999,7 @@ public class RecipeView {
         String newInstructions = directionsList.stream()
             .map(Label::getText).collect(Collectors.joining("\n"));
         observer.editRecipe(recipe, newName, newDescription, newInstructions, newIngredients);
-        observer.goToRecipe(recipe);
+        
         editRecipeStage.close();
       } else {
         errorLabel.setText(errorMessage);

@@ -181,6 +181,10 @@ public class Recipe {
     return starred;
   }
 
+  public void addEditRecord(RecipeEditRecord record) {
+    editRecords.add(record);
+  }
+  
   /** Get a copy of the edit records.
    *
    * @return an arraylist with the edit records.

@@ -433,6 +433,8 @@ public class CookbookFacade {
     recipe.setShortDesc(description);
     recipe.setDirection(instructions);
     recipe.setIngredients(ingredients);
+    RecipeEditRecord record = new RecipeEditRecord(user.getUsername(), LocalDate.now());
+    recipe.addEditRecord(record);
     database.editRecipeInDatabase(recipe.getId(), name, description,
         instructions, ingredients, user.getUsername());
   }
