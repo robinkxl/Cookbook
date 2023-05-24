@@ -91,14 +91,14 @@ public class MessagesView {
    */
   public void initLayout(String displayName) {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage());
-    sidebar.addButton("Browse Recipes", e -> observer.goToBrowser());
-    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe());
-    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner());
-    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite());
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList());
-    sidebar.addButton("Messages", e -> observer.goToMessages());
-    sidebar.addButton("My Account", e -> observer.goToAccount());
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
+    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
+    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
+    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
+    sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
     sidebar.addHyperlink("Log Out", e -> observer.userLogout());
     sidebar.setActiveButton("Messages");
@@ -106,16 +106,22 @@ public class MessagesView {
     view.setLeft(sidebar);
     SplitPane splitPane = new SplitPane();
     splitPane.getItems().addAll(usersView, messagesView);
-    splitPane.setPrefSize(1300, 600);
+    splitPane.setPrefWidth(1300);
+    splitPane.setMinHeight(550);
+    splitPane.setPadding(new Insets(10, 10, 10, 10));
+    splitPane.prefHeightProperty().bind(view.heightProperty());
     splitPane.setDividerPositions(0.25f);
+    VBox.setVgrow(splitPane, Priority.ALWAYS);
     view.setCenter(splitPane);
     Label title = new Label("Messages");
-    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #69a486; -fx-padding: 50 20 20 40;");
+    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250; -fx-padding: 30 20 20 40;-fx-font-weight: bold;");
     VBox titleBox = new VBox();
     titleBox.getChildren().addAll(title, splitPane);
     titleBox.setAlignment(Pos.TOP_LEFT);
-    titleBox.setPadding(new Insets(20, 20, 0, 20));
     titleBox.setSpacing(10);
+    titleBox.setFillWidth(true);
+    titleBox.setPadding(new Insets(20));
+    titleBox.setStyle("-fx-background-color: #F9F8F3; -fx-border-color: lightgrey; -fx-border-width: 1px;");
     view.setCenter(titleBox);
     usersView.setStyle("-fx-background-color: #3D405B;");
     messagesView.setStyle("-fx-background-color: #3D405B;");
@@ -166,7 +172,6 @@ public class MessagesView {
     } else {
       userBox.getChildren().addAll(otherUser, unreadCount);
     }
-
     ImageView envelopeIcon;
     if (conversation.allMessagesSentByUser(observer.getUsername())) {
       if (allSentMessagesRead(conversation, observer.getUsername())) {
@@ -210,6 +215,7 @@ public class MessagesView {
    */
   private void showMessages(ArrayList<Message> messages) {
     messagesView.getItems().clear();
+    messagesView.setStyle("-fx-background-color: #F9F8F3;");
     messagesView.setStyle("-fx-selection-bar: #ffffff; -fx-selection-bar-non-focused: #ffffff;");
     if (messages.isEmpty()) {
       Label noMessagesLabel = new Label("No messages to display.");
@@ -221,7 +227,6 @@ public class MessagesView {
       return;
     }
 
-    messagesView.setStyle("-fx-background-color: #F9F8F3;");
     messages.sort(Comparator.comparing(Message::getDateTime));
     for (Message message : messages) {
       messagesView.getItems().add(createMessageBox(message));
@@ -296,7 +301,7 @@ public class MessagesView {
           + message.getDateTime().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
     }
     senderNameAndDate.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
-    senderNameAndDate.setTextFill(Color.web("#69a486")); // Set color to #81B29A
+    senderNameAndDate.setTextFill(Color.web("#3F6250")); // Set color to #81B29A
     senderNameAndDate.setPadding(new Insets(2, 2, 2, 2));
     VBox innerMessageBox = new VBox();
     if (message.getSenderUsername().equals(observer.getUsername())) {
@@ -312,9 +317,9 @@ public class MessagesView {
           CornerRadii.EMPTY, Insets.EMPTY)));
     }
     Label messageLabel = new Label();
-    messageLabel.setMaxWidth(400);
+    messageLabel.setMaxWidth(500);
     messageLabel.setWrapText(true);
-    messageLabel.setPrefWidth(400);
+    messageLabel.setPrefWidth(500);
     messageLabel.setFont(Font.font("Roboto", 20));
     messageLabel.setPadding(new Insets(10, 10, 10, 10));
     // Check if message has text, if not, show recipe link instead
@@ -351,7 +356,7 @@ public class MessagesView {
     HBox readUnreadBox = new HBox(readUnreadIcon);
     readUnreadBox.setAlignment(Pos.CENTER_RIGHT);
     innerMessageBox.getChildren().add(readUnreadBox);
-    innerMessageBox.setMaxWidth(400);
+    innerMessageBox.setMaxWidth(500);
     messageBox.getChildren().addAll(senderNameAndDate, innerMessageBox);
     if (message.getRecipe() != null) {
       Text recipText = new Text("Recipe: ");

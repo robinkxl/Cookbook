@@ -25,7 +25,7 @@ public class MessagesController extends BaseController implements MessagesViewOb
     super(model, mainController);
     this.messagesView = new MessagesView(model.getUserDisplayName(),
          model.getConversations(), this);
-
+    messagesView.setObserver(this);
   }
 
 

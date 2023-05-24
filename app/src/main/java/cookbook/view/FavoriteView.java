@@ -51,14 +51,14 @@ public class FavoriteView {
   private void initLayout(String displayName) {
     
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage());
-    sidebar.addButton("Browse Recipes", e -> observer.goToBrowser());
-    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe());
-    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner());
-    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite());
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList());
-    sidebar.addButton("Messages", e -> observer.goToMessages());
-    sidebar.addButton("My Account", e -> observer.goToAccount());
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
+    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
+    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
+    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
+    sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
     sidebar.addHyperlink("Log Out", e -> observer.userLogout());
     
@@ -67,14 +67,16 @@ public class FavoriteView {
     view.setLeft(sidebar);
     
     VBox recipeListVbox = new VBox(10);
-    recipeListVbox.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;");
+    recipeListVbox.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3; -fx-border-color: lightgrey; -fx-border-width: 1px;");
+
+    
 
     ScrollPane scrollPane = new ScrollPane(recipeListVbox);
     scrollPane.setFitToWidth(true); 
     scrollPane.setStyle("-fx-background-color: #F9F8F3;");
     // Add title
     Label title = new Label("My Favorite Recipes");
-    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #69a486;");
+    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250;-fx-font-weight: bold;");
     VBox.setMargin(title, new Insets(0, 0, 20, 0));
     recipeListVbox.getChildren().add(title);
 
@@ -145,6 +147,9 @@ public class FavoriteView {
 
 
     }
+    recipeListVbox.setFillWidth(true);
+    scrollPane.setFitToHeight(true);
+    scrollPane.setFitToWidth(true);
     view.setCenter(scrollPane);
 
   }

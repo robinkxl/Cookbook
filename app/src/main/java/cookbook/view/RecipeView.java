@@ -108,18 +108,18 @@ public class RecipeView {
    */
   public void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage());
-    sidebar.addButton("Browse Recipes", e -> observer.goToBrowser());
-    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe());
-    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner());
-    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite());
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList());
-    sidebar.addButton("Messages", e -> observer.goToMessages());
-    sidebar.addButton("My Account", e -> observer.goToAccount());
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
+    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
+    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
+    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
+    sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
     sidebar.addHyperlink("Log Out", e -> observer.userLogout());
     
-    sidebar.setActiveButton("Browse Recipes");
+    sidebar.setActiveButton("All Recipes");
     sidebar.finalizeLayout();
         
     // Add the sidebar to the view
@@ -142,8 +142,7 @@ public class RecipeView {
     // Add a title (recipe name)
     Label title = new Label(recipe.getName());
     System.out.println(recipe);
-    title.setFont(Font.font("ARIAL", FontWeight.BOLD, 36));
-    title.setStyle("-fx-text-fill: #69a486;");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-weight: bold;-fx-font-size: 36px;-fx-font-family: 'ROBOTO';");
     
     title.setMaxWidth(800);
     HBox titleBox = new HBox();
@@ -186,11 +185,11 @@ public class RecipeView {
 
     // Add short description with italics
     Text shortDescription = new Text(recipe.getShortDesc());
-    shortDescription.setFont(Font.font("ARIAL", FontPosture.ITALIC, 28));
+
+    shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;-fx-font-size: 28px;-fx-font-family: 'ROBOTO';");
     shortDescription.setFill(Color.DARKSLATEGREY);
     shortDescription.setWrappingWidth(900);
     VBox shortDescriptionBox = new VBox(shortDescription);
-    shortDescriptionBox.setStyle("-fx-text-fill: #69a486;");
     shortDescriptionBox.setMaxWidth(900);
     shortDescriptionBox.setPadding(new Insets(10, 0, 30, 0));
     vbox.getChildren().add(shortDescriptionBox);
@@ -200,7 +199,7 @@ public class RecipeView {
     // list
     DatePicker datePicker = new DatePicker();
     // write select a date for user to select a date
-    Text selectDate = new Text("Select a date: ");
+    Text selectDate = new Text("Select a date ");
     selectDate.setFont(Font.font("ROBOTO", FontWeight.BOLD, 18));
     selectDate.setFill(Color.DARKSLATEGREY);
     HBox dateBox = new HBox(selectDate, datePicker);
@@ -251,7 +250,7 @@ public class RecipeView {
     vbox.getChildren().add(addToWeeklyDinnerBox);
 
     // Add ingredients as a list
-    Text ingredientsTitle = new Text("Ingredients:");
+    Text ingredientsTitle = new Text("Ingredients");
     ingredientsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     VBox ingredientsTitleBox = new VBox(ingredientsTitle);
     ingredientsTitleBox.setPadding(new Insets(30, 0, 0, 0));
@@ -281,7 +280,7 @@ public class RecipeView {
     vbox.getChildren().add(ingredientsGrid);
 
     // Display directions
-    Text directionsTitle = new Text("Directions:");
+    Text directionsTitle = new Text("Directions");
     directionsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     vbox.getChildren().add(directionsTitle);
     Text directions = new Text(recipe.getDirections());
@@ -296,7 +295,7 @@ public class RecipeView {
     vbox.getChildren().add(directionsBox);
 
     // Display tags
-    Text tagsTitle = new Text("Tags:");
+    Text tagsTitle = new Text("Tags");
     tagsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     HBox tagsTitleBox = new HBox(tagsTitle);
     tagsTitleBox.setPadding(new Insets(40, 0, 0, 0));
@@ -424,7 +423,7 @@ public class RecipeView {
     });
 
     // Display comments
-    Text commentsTitle = new Text("Comments:");
+    Text commentsTitle = new Text("Comments");
     commentsTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     VBox commentsTitleBox = new VBox(commentsTitle);
     commentsTitleBox.setPadding(new Insets(40, 0, 0, 0));
@@ -466,7 +465,7 @@ public class RecipeView {
     vbox.getChildren().add(postCommentButton);
 
     
-    Text sendTitle = new Text("Send Recipe:");
+    Text sendTitle = new Text("Send Recipe");
     sendTitle.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     VBox sendTitleBox = new VBox(sendTitle);
     sendTitleBox.setPadding(new Insets(40, 0, 0, 0));
@@ -536,25 +535,25 @@ public class RecipeView {
     messageBox.getChildren().addAll(userSelectionComboBox, messageInputField, sendButton);
     vbox.getChildren().add(messageBox);
 
-    Label recipeHistoryLabel = new Label("History:");
+    Label recipeHistoryLabel = new Label("History");
     recipeHistoryLabel.setPadding(new Insets(30, 0, 0, 0));
     recipeHistoryLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 24));
     String createrDisplayname = observer.getDisplayNameByUsername(recipe.getCreaterUsername());
     Label createrLabel = new Label("Recipe created by " + createrDisplayname
         + " on " + recipe.getCreationDate());
-    createrLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 18));
+    createrLabel.setFont(Font.font("ROBOTO", 18));
     vbox.getChildren().addAll(recipeHistoryLabel, createrLabel);
     if (recipe.getEditRecords() != null) {
       for (RecipeEditRecord record : recipe.getEditRecords()) {
         Label editLabel = new Label();
         String editorDisplayname = observer.getDisplayNameByUsername(record.getUserName());
         editLabel.setText("Edited by " + editorDisplayname + " on " + record.getDate());
-        editLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 18));
+        editLabel.setFont(Font.font("ROBOTO", 18));
         vbox.getChildren().add(editLabel);
       }
     } else if (recipe.getEditRecords() == null) {
       Label noEditLabel = new Label("No edits have been made to this recipe.");
-      noEditLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 18));
+      noEditLabel.setFont(Font.font("ROBOTO", 18));
       vbox.getChildren().add(noEditLabel);
     }
     Button editButton = new Button("Edit Recipe");
@@ -716,7 +715,7 @@ public class RecipeView {
     }
     return updatedTags;
   }
-
+ 
 
   /**
    * Show an alert with the given alert type, title, and message.
@@ -747,6 +746,7 @@ public class RecipeView {
    */
   private void editRecipe() {
     Stage editRecipeStage = new Stage();
+    editRecipeStage.setWidth(800);
     editRecipeStage.setTitle("Edit Recipe");
 
     VBox editRecipeVbox = new VBox();
@@ -781,6 +781,7 @@ public class RecipeView {
     Text recipeShortDescLabel = new Text("Short Description:");
     recipeShortDescLabel.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
     TextField recipeShortDescField = new TextField(recipe.getShortDesc());
+    recipeShortDescField.setPrefWidth(400);
     recipeShortDescField.setFont(Font.font("Roboto", 18));
     recipeShortDescHbox.getChildren().addAll(recipeShortDescLabel, recipeShortDescField);
     editRecipeVbox.getChildren().add(recipeShortDescHbox);
@@ -818,12 +819,15 @@ public class RecipeView {
     TextField newIngredientQuantity = new TextField();
     newIngredientQuantity.setPromptText("Quantity");
     newIngredientQuantity.setPrefWidth(100);
+    newIngredientQuantity.setPadding(new Insets(0,20,0,0));
     TextField newIngredientUnit = new TextField();
     newIngredientUnit.setPromptText("Unit");
     newIngredientUnit.setPrefWidth(100);
+    newIngredientUnit.setPadding(new Insets(0,20,0,0));
     TextField newIngredientName = new TextField();
     newIngredientName.setPromptText("Name");
-    newIngredientName.setPrefWidth(200);
+    newIngredientName.setPadding(new Insets(0,20,0,0));
+    newIngredientName.setPrefWidth(250);
 
     Button addIngredientButton = new Button("Add Ingredient");
     addIngredientButton.setStyle("-fx-background-color: #3D405B;"
@@ -840,7 +844,7 @@ public class RecipeView {
           TextField ingredientUnit = new TextField(newIngredientUnit.getText());
           ingredientUnit.setPrefWidth(100);
           TextField ingredientName = new TextField(newIngredientName.getText());
-          ingredientName.setPrefWidth(200);
+          ingredientName.setPrefWidth(250);
           Button deleteIngredientButton = new Button("Delete");
           deleteIngredientButton.setStyle("-fx-background-color: white;"
               + " -fx-text-fill:#3D405B ; -fx-padding: 5 10 5 10;");
@@ -914,9 +918,10 @@ public class RecipeView {
     recipeInstructionsvBox.getChildren().addAll(recipeInstructionsLabel,
         directionsListView, newDirectionField, directionButtonshBox);
     editRecipeVbox.getChildren().add(recipeInstructionsvBox);
-    // Collect all the info from the fields and create a new recipe
-    // Collect all the info from the fields and create a new recipe
     Button editRecipeButton = new Button("Save Edited Recipe");
+    editRecipeButton.setStyle(
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     editRecipeButton.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
     editRecipeButton.setOnAction(e -> {
       boolean hasError = false;

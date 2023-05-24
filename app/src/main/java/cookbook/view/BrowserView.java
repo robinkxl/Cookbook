@@ -81,18 +81,18 @@ public class BrowserView {
   private void initLayout(ArrayList<Recipe> recipeList) {
     
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage());
-    sidebar.addButton("Browse Recipes", e -> observer.goToBrowser());
-    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe());
-    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner());
-    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite());
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList());
-    sidebar.addButton("Messages", e -> observer.goToMessages());
-    sidebar.addButton("My Account", e -> observer.goToAccount());
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
+    sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
+    sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
+    sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
+    sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
     sidebar.addHyperlink("Log Out", e -> observer.userLogout());
     
-    sidebar.setActiveButton("Browse Recipes");
+    sidebar.setActiveButton("All Recipes");
     sidebar.finalizeLayout();
         
     // Add the sidebar to the view
@@ -106,10 +106,9 @@ public class BrowserView {
     searchResultsVbox.getChildren().clear();
 
     // Add a title to the homepage
-    Label title = new Label("Recipe Browser");
-    title.setStyle("-fx-text-fill: #69a486;-fx-font-size: 32px;-fx-font-weight: bold;");
-    title.setFont(Font.font("ROBOTO"));
-    VBox.setMargin(title, new Insets(0, 0, 20, 0));
+    Label title = new Label("All Recipes");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32px;-fx-font-weight: bold;-fx-font-family: 'Roboto';");
+    VBox.setMargin(title, new Insets(0, 0, 30, 0));
     rootVbox.getChildren().add(title);
 
     // Add search input fields for name and ingredients
@@ -134,7 +133,7 @@ public class BrowserView {
         " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius: 20;"
         + "-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     searchButton.setFont(Font.font("ROBOTO", 16));
-    VBox.setMargin(searchButton, new Insets(0, 0, 20, 0));
+    VBox.setMargin(searchButton, new Insets(0, 0, 30, 10));
 
     searchButton.setOnAction(e -> {
       if (observer != null) {
@@ -152,7 +151,7 @@ public class BrowserView {
     searchInputHbox.getChildren().addAll(searchByNameLabel, 
           searchByNameField, searchByIngredientLabel, searchByIngredientField, searchButton);
     rootVbox.getChildren().add(searchInputHbox);
-    VBox.setMargin(searchInputHbox, new Insets(0, 0, 10, 0));
+    VBox.setMargin(searchInputHbox, new Insets(10, 0, 20, 0));
 
     // Add tags View
     tagsFlowPane.setHgap(5);

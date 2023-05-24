@@ -508,13 +508,7 @@ public class LoginView {
     });
     loginGrid.add(loginButton, 0, 3, 2, 1);
 
-    /*
-    Hyperlink forgotPasswordLink = new Hyperlink("Forgot Password");
-    forgotPasswordLink.setOnAction(event -> {
-    });
-    loginGrid.add(forgotPasswordLink, 1, 2);
-    GridPane.setHalignment(forgotPasswordLink, HPos.RIGHT);
-    */
+
 
     Label dontHaveAccountLabel = new Label("Don't have an account?");
     //set dont have account label font and size
