@@ -199,9 +199,14 @@ public class RecipeView {
     // list
     DatePicker datePicker = new DatePicker();
     // write select a date for user to select a date
-    Text selectDate = new Text("Select a date ");
-    selectDate.setFont(Font.font("ROBOTO", FontWeight.BOLD, 18));
-    selectDate.setFill(Color.DARKSLATEGREY);
+    Label selectDate = new Label("Select a date ");
+    selectDate.setFont(Font.font("ROBOTO", FontWeight.BOLD, 20));
+    Image calendar = new Image(getClass().getResourceAsStream("/images/calendar.png"));
+    ImageView calendarIcon = new ImageView(calendar);
+    calendarIcon.setFitWidth(30);
+    calendarIcon.setFitHeight(30);
+    selectDate.setGraphic(calendarIcon);
+    
     HBox dateBox = new HBox(selectDate, datePicker);
     dateBox.setSpacing(0);
     dateBox.setAlignment(Pos.CENTER_LEFT);
