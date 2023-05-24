@@ -15,7 +15,6 @@ public class Recipe {
   private ArrayList<String> tags;
   private ArrayList<Ingredient> ingredients;
   private boolean starred;
-  private ArrayList<Comment> comments;
   private String createrUsername;
   private ArrayList<RecipeEditRecord> editRecords;
   private Date date;
