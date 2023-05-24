@@ -9,18 +9,30 @@ import cookbook.model.Ingredient;
 import cookbook.model.Recipe;
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 class AppTest {
 
-  @Test
-  void testRecipeSearchByName() {
-    CookbookFacade cookbook = new CookbookFacade(new Database());
-    // Create test user
+  static Database database = null;
+  static CookbookFacade cookbook = null;
+
+  @BeforeAll
+  static void initializeTestData() {
+    // Initialize global variables database & cookbook
+    database = new Database();
+    cookbook = new CookbookFacade(database);
+    // Initialize test user in the database
     cookbook.userSignUp("testUsername", "testPassword", "testDisplayName");
+    // Load user, recipes, and help page setions from database
     cookbook.setCurrentUser("testUserName");
     cookbook.loadAllRecipes();
-
+    cookbook.getHelpSections();
+  }
+  
+  @Test
+  void testRecipeSearchByName() {
     // Choose keywords to search for
     ArrayList<String> keywords = new ArrayList<String>(Arrays.asList("Beef", "Stir-Fry"));
   
@@ -36,10 +48,6 @@ class AppTest {
 
   @Test
   void testRecipeSearchByIngredients() {
-    CookbookFacade cookbook = new CookbookFacade(new Database());
-    cookbook.setCurrentUser("testUserName");
-    cookbook.loadAllRecipes();
-
     // Choose ingredients to search for
     ArrayList<String> ingredientNames = new ArrayList<String>(Arrays.asList("Garlic", "Onion"));
   
@@ -66,10 +74,6 @@ class AppTest {
 
   @Test
   void testRecipeSearchByTags() {
-    CookbookFacade cookbook = new CookbookFacade(new Database());
-    cookbook.setCurrentUser("testUserName");
-    cookbook.loadAllRecipes();
-
     // Choose tags to search for
     ArrayList<String> tagNames = new ArrayList<String>(Arrays.asList("Vegetarian", "Gluten Free"));
   
@@ -87,10 +91,6 @@ class AppTest {
 
   @Test
   void testHelpPageSearch() {
-    CookbookFacade cookbook = new CookbookFacade(new Database());
-    cookbook.setCurrentUser("testUserName");
-    cookbook.getHelpSections();
-
     // Perform the search of the subsections of the help page
     ArrayList<HelpSubsection> foundSubsections = cookbook.searchHelpContent("add recipe");
     
@@ -105,10 +105,14 @@ class AppTest {
           || subsection.getText().toLowerCase().contains("recipe"))
       );
     }
+  }
 
+  @AfterAll
+  static void deleteTestData() {
     // Delete test user from the database
-    Database database = new Database();
     database.deleteTestUser();
+    // Close connection with the database
+    database.disconnect();
   }
 
 }
