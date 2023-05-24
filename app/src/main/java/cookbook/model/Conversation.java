@@ -24,7 +24,9 @@ public class Conversation {
   }
 
 
-
+  /**
+   * Check if the conversation has unread messages.
+   */
   public boolean hasUnreadReceivedMessages(String username) {
     return this.messages.stream()
         .filter(message -> !message.getSenderUsername().equals(username))
