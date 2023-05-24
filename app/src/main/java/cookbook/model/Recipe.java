@@ -32,6 +32,7 @@ public class Recipe {
     this.name = name;
     this.shortDesc = shortDesc;
     this.directions = directions;
+    this.comments = new ArrayList<>();
 
     // Create ingredient objects and add them to the recipe
     this.ingredients = new ArrayList<>();
@@ -65,7 +66,6 @@ public class Recipe {
     this.directions = directions;
     this.createrUsername = createrUsername;
     this.date = date;
-    this.editRecords = editRecords;
 
     // Create ingredient objects and add them to the recipe
     this.ingredients = new ArrayList<>();
@@ -78,6 +78,10 @@ public class Recipe {
     this.tags = new ArrayList<>();
     for (String tag : tags) {
       this.tags.add(tag);
+    }
+    this.editRecords = new ArrayList<>();
+    for (RecipeEditRecord record : editRecords) {
+      this.editRecords.add(record);
     }
 
     starred = false;
@@ -219,6 +223,10 @@ public class Recipe {
    */
   public Date getCreationDate() {
     return date;
+  }
+
+  public void addComment(Comment comment) {
+    comments.add(comment);
   }
 
 }

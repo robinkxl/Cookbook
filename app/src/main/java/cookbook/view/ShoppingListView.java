@@ -260,7 +260,6 @@ public class ShoppingListView {
     updateWeekLayout(currentWeekStart);
   }
 
-  // Update the week layout for each week, showing shopping list for the week
   private void updateWeekLayout(LocalDate weekStart) {
     int weekNumber = getWeekNumber(weekStart);
     //if is current week, shown as "Current Week"
@@ -290,16 +289,18 @@ public class ShoppingListView {
           titleLine.setAlignment(Pos.CENTER_LEFT);
           titleLine.setFillHeight(false);
           Label quantityTitleLabel = new Label("Quantity");
-          quantityTitleLabel.setStyle("-fx-font: 20px \"Roboto\";-fx-font-weight: bold;");
+          quantityTitleLabel.setStyle("-fx-font: 20px \"Roboto\";");
           quantityTitleLabel.setMinWidth(300);
           Label unitTitleLabel = new Label("Measurement Unit");
-          unitTitleLabel.setStyle("-fx-font: 20px \"Roboto\";-fx-font-weight: bold;");
+          unitTitleLabel.setStyle("-fx-font: 20px \"Roboto\";");
           unitTitleLabel.setMinWidth(150);
           Label nameTitleLabel = new Label("Ingredient Name");
-          nameTitleLabel.setStyle("-fx-font: 20px \"Roboto\";-fx-font-weight: bold;");
-          nameTitleLabel.setMinWidth(350);
+          nameTitleLabel.setStyle("-fx-font: 20px \"Roboto\";");
+          nameTitleLabel.setMinWidth(300);
           titleLine.getChildren().addAll(nameTitleLabel, quantityTitleLabel, unitTitleLabel);
           ingredientListContainer.getChildren().add(titleLine);
+
+
 
           for (Ingredient ingredient : shoppingList.getIngredients()) {
             HBox ingredientLine = new HBox(10);
@@ -307,21 +308,19 @@ public class ShoppingListView {
             ingredientLine.setFillHeight(false);
             Label quantityLabel = new Label(String.valueOf(ingredient.getQuantity()));
             quantityLabel.setStyle("-fx-font: 20px \"Roboto\";");
-            quantityLabel.setWrapText(true);
             HBox quantityBox = new HBox();
             quantityBox.setMinWidth(300);
             quantityBox.setAlignment(Pos.CENTER_LEFT);
+
             Label unitLabel = new Label(ingredient.getMeasurementUnit());
             unitLabel.setStyle("-fx-font: 20px \"Roboto\";");
-            unitLabel.setWrapText(true);
             Label nameLabel = new Label(ingredient.getName());
             nameLabel.setStyle("-fx-font: 20px \"Roboto\";");
-            nameLabel.setWrapText(true);
-            nameLabel.setMaxWidth(350);
+            nameLabel.setMinWidth(300);
             nameLabel.setAlignment(Pos.CENTER_LEFT);
-            quantityLabel.setMaxWidth(100);
+            quantityLabel.setMinWidth(100);
             quantityLabel.setAlignment(Pos.CENTER_LEFT);
-            unitLabel.setMaxWidth(150);
+            unitLabel.setMinWidth(120);
             unitLabel.setAlignment(Pos.CENTER_LEFT);
 
             Button editButton = new Button("Edit quantity");
@@ -361,6 +360,8 @@ public class ShoppingListView {
               observer.updateShoppingList();
             });
 
+
+  
             // Add a pane to push the buttons to the right side
             Pane spacer = new Pane();
             HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -383,6 +384,7 @@ public class ShoppingListView {
       ingredientListContainer.getChildren().add(noShoppingListLabel);
     }
   }
+
 
   /** Get the total week number of the year.
    *
