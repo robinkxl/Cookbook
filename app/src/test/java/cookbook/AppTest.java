@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import cookbook.database.Database;
 import cookbook.model.CookbookFacade;
+import cookbook.model.HelpSubsection;
 import cookbook.model.Ingredient;
 import cookbook.model.Recipe;
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ class AppTest {
   @Test
   void testRecipeSearchByName() {
     CookbookFacade cookbook = new CookbookFacade(new Database());
+    // Create test user
     cookbook.userSignUp("testUsername", "testPassword", "testDisplayName");
     cookbook.setCurrentUser("testUserName");
     cookbook.loadAllRecipes();
@@ -81,7 +83,30 @@ class AppTest {
             && tag.toLowerCase().contains("gluten free"));
       }
     }
+  }
 
+  @Test
+  void testHelpPageSearch() {
+    CookbookFacade cookbook = new CookbookFacade(new Database());
+    cookbook.setCurrentUser("testUserName");
+    cookbook.getHelpSections();
+
+    // Perform the search of the subsections of the help page
+    ArrayList<HelpSubsection> foundSubsections = cookbook.searchHelpContent("add recipe");
+    
+    // For each returned subsections
+    for (HelpSubsection subsection : foundSubsections) {
+
+      // The subsection should contain all the given keywords in its title or text
+      assertTrue(
+          (subsection.getTitle().toLowerCase().contains("add")
+          || subsection.getText().toLowerCase().contains("add"))
+          && (subsection.getTitle().toLowerCase().contains("recipe")
+          || subsection.getText().toLowerCase().contains("recipe"))
+      );
+    }
+
+    // Delete test user from the database
     Database database = new Database();
     database.deleteTestUser();
   }
