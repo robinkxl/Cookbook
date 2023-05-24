@@ -1741,4 +1741,18 @@ public class Database {
     }
     return helpSubsections;
   }
+
+  /**
+   * Delete the user used in the unit tests from the database.
+   */
+  public void deleteTestUser() {
+    try (
+        PreparedStatement stmt = connection.prepareStatement(
+            "DELETE FROM users WHERE username = ?")) {
+      stmt.setString(1, "testUserName");
+      stmt.executeUpdate();
+    } catch (SQLException e) {
+      System.out.println(e.getMessage());
+    }
+  }
 }

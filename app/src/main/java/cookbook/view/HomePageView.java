@@ -8,7 +8,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -78,7 +77,8 @@ public class HomePageView {
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -114,7 +114,7 @@ public class HomePageView {
 
     // Set the center view of the BorderPane
     view.setCenter(centerView);
-}
+  }
 
 
 private HBox createInfoHBox(String text, String imagePath) {

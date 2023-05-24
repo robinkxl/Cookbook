@@ -1,7 +1,5 @@
 package cookbook.controller;
 
-
-
 import cookbook.model.CookbookFacade;
 import cookbook.model.HelpSubsection;
 import cookbook.view.HelpPageView;
