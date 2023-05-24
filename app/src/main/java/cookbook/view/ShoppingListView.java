@@ -103,7 +103,7 @@ public class ShoppingListView {
    */
   public void createSideBar() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -196,17 +196,17 @@ public class ShoppingListView {
     nextWeekButton.setOnAction(event -> handleNextWeek());
     nextWeekButton.setStyle(" -fx-background-color: #3D405B; -fx-text-fill:"
         + " white; -fx-background-radius: 18;-fx-effect: null;-fx-cursor:" 
-        + " hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;-fx-font: 20px \"Roboto\";");
+        + " hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;-fx-font: 18px \"Roboto\";");
     weekNumberLabel = new Label();
-    weekNumberLabel.setStyle("-fx-font: 22px \"Roboto\";-fx-font-weight: bold;");
+    weekNumberLabel.setStyle("-fx-font: 20px \"Roboto\";-fx-font-weight: bold;");
     yearNumberLabel = new Label();
-    yearNumberLabel.setStyle("-fx-font: 22px \"Roboto\";-fx-font-weight: bold;");
+    yearNumberLabel.setStyle("-fx-font: 20px \"Roboto\";-fx-font-weight: bold;");
 
     // Add TextField for entering the week number
     TextField weekNumberInput = new TextField();
     weekNumberInput.setPromptText("Current year week number");
     weekNumberInput.setStyle("-fx-font: 14px \"Roboto\";");
-    weekNumberInput.setMaxWidth(300);
+    weekNumberInput.setMinWidth(200);
     weekNumberInput.setTooltip(new Tooltip("Enter a week number between 1 and 52"));
 
     // Add Button for navigating to the entered week number
@@ -245,7 +245,6 @@ public class ShoppingListView {
     VBox weekNavigation = new VBox(topRowNavigation, bottomRowNavigation);
     weekNavigation.setSpacing(10);
     weekNavigation.setPadding(new Insets(0, 0, 20, 0));
-
     return weekNavigation;
   }
 
@@ -302,28 +301,27 @@ public class ShoppingListView {
           titleLine.getChildren().addAll(nameTitleLabel, quantityTitleLabel, unitTitleLabel);
           ingredientListContainer.getChildren().add(titleLine);
 
-          
-
-
           for (Ingredient ingredient : shoppingList.getIngredients()) {
             HBox ingredientLine = new HBox(10);
             ingredientLine.setAlignment(Pos.CENTER_LEFT);
             ingredientLine.setFillHeight(false);
             Label quantityLabel = new Label(String.valueOf(ingredient.getQuantity()));
             quantityLabel.setStyle("-fx-font: 20px \"Roboto\";");
+            quantityLabel.setWrapText(true);
             HBox quantityBox = new HBox();
             quantityBox.setMinWidth(300);
             quantityBox.setAlignment(Pos.CENTER_LEFT);
-
             Label unitLabel = new Label(ingredient.getMeasurementUnit());
             unitLabel.setStyle("-fx-font: 20px \"Roboto\";");
+            unitLabel.setWrapText(true);
             Label nameLabel = new Label(ingredient.getName());
             nameLabel.setStyle("-fx-font: 20px \"Roboto\";");
-            nameLabel.setMinWidth(350);
+            nameLabel.setWrapText(true);
+            nameLabel.setMaxWidth(350);
             nameLabel.setAlignment(Pos.CENTER_LEFT);
-            quantityLabel.setMinWidth(100);
+            quantityLabel.setMaxWidth(100);
             quantityLabel.setAlignment(Pos.CENTER_LEFT);
-            unitLabel.setMinWidth(150);
+            unitLabel.setMaxWidth(150);
             unitLabel.setAlignment(Pos.CENTER_LEFT);
 
             Button editButton = new Button("Edit quantity");
@@ -363,8 +361,6 @@ public class ShoppingListView {
               observer.updateShoppingList();
             });
 
-
-  
             // Add a pane to push the buttons to the right side
             Pane spacer = new Pane();
             HBox.setHgrow(spacer, Priority.ALWAYS);

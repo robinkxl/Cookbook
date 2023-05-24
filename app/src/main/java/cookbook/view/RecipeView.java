@@ -32,9 +32,11 @@ import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -108,7 +110,7 @@ public class RecipeView {
    */
   public void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -162,6 +164,10 @@ public class RecipeView {
 
     // Create a ToggleButton with the unstar icon as default
     ToggleButton starButton = new ToggleButton("", unstarIcon);
+    starButton.setStyle("-fx-background-color: #F9F8F3;-fx-cursor: hand;");
+    //add tooltip
+    Tooltip tooltip = new Tooltip("Add to Favorites");
+    tooltip.setStyle("-fx-font-family: 'ROBOTO';-fx-font-size: 16px;");
     starButton.setSelected(recipe.isStarred());
     if (recipe.isStarred()) {
       starButton.setGraphic(starIcon);
@@ -188,10 +194,12 @@ public class RecipeView {
 
     shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;-fx-font-size: 28px;-fx-font-family: 'ROBOTO';");
     shortDescription.setFill(Color.DARKSLATEGREY);
-    shortDescription.setWrappingWidth(900);
+    
     VBox shortDescriptionBox = new VBox(shortDescription);
-    shortDescriptionBox.setMaxWidth(900);
+    shortDescriptionBox.setMinWidth(900);
     shortDescriptionBox.setPadding(new Insets(10, 0, 30, 0));
+    shortDescription.wrappingWidthProperty().bind(shortDescriptionBox.widthProperty().subtract(20));
+
     vbox.getChildren().add(shortDescriptionBox);
 
 
@@ -206,6 +214,7 @@ public class RecipeView {
     calendarIcon.setFitWidth(30);
     calendarIcon.setFitHeight(30);
     selectDate.setGraphic(calendarIcon);
+    selectDate.setGraphicTextGap(20.0); 
     
     HBox dateBox = new HBox(selectDate, datePicker);
     dateBox.setSpacing(0);
@@ -263,6 +272,7 @@ public class RecipeView {
     ingredients.setFitWidth(30);
     ingredients.setFitHeight(30);
     ingredientsTitle.setGraphic(ingredients);
+    ingredientsTitle.setGraphicTextGap(20.0); 
     VBox ingredientsTitleBox = new VBox(ingredientsTitle);
     ingredientsTitleBox.setPadding(new Insets(30, 0, 0, 0));
     vbox.getChildren().add(ingredientsTitleBox);
@@ -270,25 +280,44 @@ public class RecipeView {
 
     // Add ingredients as a list with reduced spacing
     ingredientsGrid = new GridPane();
-    ingredientsGrid.setVgap(0); // Reduce the vertical spacing between ingredients
-    ingredientsGrid.setHgap(10); // Set horizontal spacing between elements
+    ingredientsGrid.setVgap(5); 
+    ingredientsGrid.setHgap(20);
+// Define column constraints
+ColumnConstraints column1 = new ColumnConstraints();
+column1.setPercentWidth(6);
+ColumnConstraints column2 = new ColumnConstraints();
+column2.setPercentWidth(15);
+ColumnConstraints column3 = new ColumnConstraints();
+column3.setPercentWidth(70);
+ingredientsGrid.getColumnConstraints().addAll(column1, column2, column3);
+ingredientsGrid.setMinWidth(700);
+ingredientsGrid.maxWidthProperty().bind(vbox.widthProperty());
 
-    int rowIndex = 0;
-    for (Ingredient ingredient : recipe.getIngredients()) {
-      Text ingredientQuantity = new Text(String.format("%.1f", ingredient.getQuantity()));
-      ingredientQuantity.setFont(Font.font("ROBOTO", 18));
-      Text ingredientUnit = new Text(ingredient.getMeasurementUnit());
-      ingredientUnit.setFont(Font.font("ROBOTO", 18));
-      Text ingredientName = new Text(ingredient.getName());
-      ingredientName.setFont(Font.font("ROBOTO", 18));
-      ingredientName.maxWidth(400);
-      ingredientName.setWrappingWidth(400);
-      ingredientsGrid.add(ingredientQuantity, 0, rowIndex);
-      ingredientsGrid.add(ingredientUnit, 1, rowIndex);
-      ingredientsGrid.add(ingredientName, 2, rowIndex);
-      rowIndex++;
-    }
-    vbox.getChildren().add(ingredientsGrid);
+
+int rowIndex = 0;
+for (Ingredient ingredient : recipe.getIngredients()) {
+  Label ingredientQuantity = new Label(String.format("%.1f", ingredient.getQuantity()));
+  ingredientQuantity.setFont(Font.font("ROBOTO", 18));
+  ingredientQuantity.setMaxWidth(Double.MAX_VALUE);
+  ingredientQuantity.setWrapText(true);
+  
+  Label ingredientUnit = new Label(ingredient.getMeasurementUnit());
+  ingredientUnit.setFont(Font.font("ROBOTO", 18));
+  ingredientUnit.setMaxWidth(Double.MAX_VALUE);
+  ingredientUnit.setWrapText(true);
+  
+  Label ingredientName = new Label(ingredient.getName());
+  ingredientName.setFont(Font.font("ROBOTO", 18));
+  ingredientName.setMaxWidth(Double.MAX_VALUE);
+  ingredientName.setWrapText(true);
+  
+  ingredientsGrid.add(ingredientQuantity, 0, rowIndex);
+  ingredientsGrid.add(ingredientUnit, 1, rowIndex);
+  ingredientsGrid.add(ingredientName, 2, rowIndex);
+  rowIndex++;
+}
+vbox.getChildren().add(ingredientsGrid);
+
 
     // Display directions
     Label directionsTitle = new Label("Directions");
@@ -299,17 +328,19 @@ public class RecipeView {
     directionsImage.setFitWidth(30);
     directionsImage.setFitHeight(30);
     directionsTitle.setGraphic(directionsImage);
+    directionsTitle.setGraphicTextGap(20.0);
     vbox.getChildren().add(directionsTitle);
     Text directions = new Text(recipe.getDirections());
     directions.setFont(Font.font("Roboto", 18));
-    directions.setWrappingWidth(900);
     // wrap text in vbox and add to vbox container
     VBox directionsTitleBox = new VBox(directionsTitle);
     directionsTitleBox.setPadding(new Insets(30, 0, 0, 0));
     vbox.getChildren().add(directionsTitleBox);
     VBox directionsBox = new VBox(directions);
-    directionsBox.setMaxWidth(900);
+    directions.wrappingWidthProperty().bind(directionsBox.widthProperty().subtract(20));
+    directionsBox.setMinWidth(900);
     vbox.getChildren().add(directionsBox);
+
 
     // Display tags
     Label tagsTitle = new Label("Tags");
@@ -320,16 +351,17 @@ public class RecipeView {
     tagsImage.setFitWidth(30);
     tagsImage.setFitHeight(30);
     tagsTitle.setGraphic(tagsImage);
+    tagsTitle.setGraphicTextGap(20.0);
     HBox tagsTitleBox = new HBox(tagsTitle);
     tagsTitleBox.setPadding(new Insets(40, 0, 0, 0));
 
     // Display tags in a single line
     tagsHbox = new HBox();
-    tagsHbox.setSpacing(5);
+    tagsHbox.setSpacing(10);
     LinkedHashSet<String> uniqueTags = new LinkedHashSet<>(recipe.getTags());
     for (String tag : uniqueTags) {
       Text tagText = new Text("# " + tag);
-      tagText.setFont(Font.font("ROBOTO", FontPosture.ITALIC, 16));
+      tagText.setFont(Font.font("ROBOTO", FontPosture.ITALIC, 18));
       HBox tagContainer = new HBox(tagText);
       tagContainer.setSpacing(5);
       tagsHbox.getChildren().add(tagContainer);
@@ -453,6 +485,7 @@ public class RecipeView {
     commentsIconView.setFitHeight(30);
     commentsIconView.setFitWidth(30);
     commentsTitle.setGraphic(commentsIconView);
+    commentsTitle.setGraphicTextGap(20.0); 
     VBox commentsTitleBox = new VBox(commentsTitle);
     commentsTitleBox.setPadding(new Insets(40, 0, 0, 0));
     vbox.getChildren().add(commentsTitleBox);
@@ -500,6 +533,7 @@ public class RecipeView {
     sendrecipeIcon.setFitHeight(30);
     sendrecipeIcon.setFitWidth(30);
     sendTitle.setGraphic(sendrecipeIcon);
+    sendTitle.setGraphicTextGap(20.0);
     
     VBox sendTitleBox = new VBox(sendTitle);
     sendTitleBox.setPadding(new Insets(40, 0, 0, 0));
@@ -579,6 +613,7 @@ public class RecipeView {
     historyIcon.setFitHeight(30);
     historyIcon.setFitWidth(30);
     recipeHistoryLabel.setGraphic(historyIcon);
+    recipeHistoryLabel.setGraphicTextGap(20.0);
     String createrDisplayname = observer.getDisplayNameByUsername(recipe.getCreaterUsername());
     Label createrLabel = new Label("Recipe created by " + createrDisplayname
         + " on " + recipe.getCreationDate());

@@ -81,7 +81,7 @@ public class BrowserView {
   private void initLayout(ArrayList<Recipe> recipeList) {
     
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -246,10 +246,8 @@ public class BrowserView {
       // Create star and unstar icons using ImageViews
       Image star = new Image(getClass().getResourceAsStream("/images/star.png"));
       ImageView starIcon = new ImageView(star);
-      starIcon.setStyle("-fx-background-color: #F9F8F3;");
       Image unstar = new Image(getClass().getResourceAsStream("/images/unstar.png"));
       ImageView unstarIcon = new ImageView(unstar);
-      unstarIcon.setStyle("-fx-background-color: #F9F8F3;");
       starIcon.setFitWidth(20);
       starIcon.setFitHeight(20);
       unstarIcon.setFitWidth(20);
@@ -257,6 +255,7 @@ public class BrowserView {
 
       // Create a ToggleButton with the unstar icon as default
       ToggleButton starButton = new ToggleButton("", unstarIcon);
+      starButton.setStyle("-fx-background-color: white; -fx-cursor: hand;");
       starButton.setSelected(recipe.isStarred());
       if (recipe.isStarred()) {
         starButton.setGraphic(starIcon);
