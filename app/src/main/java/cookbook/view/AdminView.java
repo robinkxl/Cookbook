@@ -53,7 +53,7 @@ public class AdminView {
     view.setStyle("-fx-background-color: #F9F8F3;");
     // create a vbox to hold the menu buttons
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -103,11 +103,11 @@ public class AdminView {
     userIdTitle.setAlignment(Pos.CENTER_LEFT);
     Label userNameTitle = new Label("Username");
     userNameTitle.setStyle("-fx-font: 18px \"Roboto\";-fx-font-weight: bold;");
-    userNameTitle.setMinWidth(250);
+    userNameTitle.setMinWidth(200);
     userNameTitle.setAlignment(Pos.CENTER_LEFT);
     Label passwordTitle = new Label("Password");
     passwordTitle.setStyle("-fx-font: 18px \"Roboto\";-fx-font-weight: bold;");
-    passwordTitle.setMinWidth(150);
+    passwordTitle.setMinWidth(130);
     passwordTitle.setAlignment(Pos.CENTER_LEFT);
     Label displayNameTitle = new Label("Display Name");
     displayNameTitle.setStyle("-fx-font: 18px \"Roboto\";-fx-font-weight: bold;");
@@ -127,12 +127,12 @@ public class AdminView {
 
       Label userNameLabel = new Label(user.getUsername());
       userNameLabel.setStyle("-fx-font: 18px \"Roboto\";");
-      userNameLabel.setMinWidth(150);
+      userNameLabel.setMinWidth(200);
       userNameLabel.setAlignment(Pos.CENTER_LEFT);
 
       Label passwordLabel = new Label("*****"); 
       passwordLabel.setStyle("-fx-font: 18px \"Roboto\";");
-      passwordLabel.setMinWidth(150);
+      passwordLabel.setMinWidth(130);
       passwordLabel.setAlignment(Pos.CENTER_LEFT);
 
       Label displayNameLabel = new Label(user.getDisplayName());
@@ -142,7 +142,7 @@ public class AdminView {
 
       userLine.getChildren().addAll(userIdLabel, userNameLabel, passwordLabel, displayNameLabel);
 
-      if (!user.getUsername().equalsIgnoreCase("admin")) {
+      if (!user.getUsername().equals("admin")) {
         Button editButton = new Button("Edit username and/or display name");
         editButton.setStyle("-fx-background-color: white;"
             + " -fx-text-fill: #2196F3; -fx-font: 12px \"Roboto\";");

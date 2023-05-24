@@ -63,7 +63,7 @@ public class HelpPageView {
 
   private void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -190,15 +190,11 @@ public class HelpPageView {
     if (!keywords.isEmpty()) {
       matchedSubsections.clear();
       storedSearchResults.clear();
-
-      for (HelpSection section : helpSections) {
-        for (HelpSubsection subsection : section.getSubsections()) {
-          if (subsection.getTitle().toLowerCase().contains(keywords.toLowerCase())
-              || subsection.getText().toLowerCase().contains(keywords.toLowerCase())) {
+      ArrayList<HelpSubsection> resultSubsections = observer.search(keywords);
+      for (HelpSubsection subsection : resultSubsections) {
             matchedSubsections.add(subsection);
           }
-        }
-      }
+    
       updateSearchResults(matchedSubsections);
     } else {
       updateSearchResults(new ArrayList<>());

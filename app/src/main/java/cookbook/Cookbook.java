@@ -24,15 +24,18 @@ public class Cookbook extends Application {
     CookbookFacade model = new CookbookFacade(database);
     MainController mainController = new MainController(primaryStage, model);
     mainController.runCookbook();
-        // Load the Roboto font files
-        Font regular = Font.loadFont(getClass().getResourceAsStream("/fonts/Roboto-Regular.ttf"), 18);
-        Font italic = Font.loadFont(getClass().getResourceAsStream("/fonts/Roboto-Italic.ttf"), 18);
-        Font bold = Font.loadFont(getClass().getResourceAsStream("/fonts/Roboto-Bold.ttf"), 18);
-        Font boldItalic = Font.loadFont(getClass().getResourceAsStream("/fonts/Roboto-Bolditalic.ttf"), 18);
+    Font regular = Font.loadFont(getClass().getResourceAsStream(
+        "/fonts/Roboto-Regular.ttf"), 18);
+    Font italic = Font.loadFont(getClass().getResourceAsStream(
+        "/fonts/Roboto-Italic.ttf"), 18);
+    Font bold = Font.loadFont(getClass().getResourceAsStream(
+        "/fonts/Roboto-Bold.ttf"), 18);
+    Font boldItalic = Font.loadFont(getClass().getResourceAsStream(
+        "/fonts/Roboto-Bolditalic.ttf"), 18);
+
 
     // Set the onCloseRequest event handler when user closes the program window
     primaryStage.setOnCloseRequest(event -> database.disconnect());
-
   }
 
 

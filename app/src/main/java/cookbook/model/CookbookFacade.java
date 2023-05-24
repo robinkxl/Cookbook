@@ -587,6 +587,12 @@ public class CookbookFacade {
     return helpSubsections;
   }
 
+  public int getNumberOfFavoriteRecipes() {
+    return getFavoriteRecipes().size();
+  }
+
+
+
 
   
 

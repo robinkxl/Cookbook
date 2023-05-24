@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS cookbook;
 use cookbook;
 CREATE TABLE users (
 id INT PRIMARY KEY AUTO_INCREMENT,
-username VARCHAR(50) UNIQUE NOT NULL,
+username VARCHAR(50) COLLATE utf8_bin,
 password_hash VARCHAR(255) NOT NULL,
 displayname VARCHAR(50) NOT NULL
 );
@@ -360,7 +360,7 @@ INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (1, 'Welcome', 'W
 INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (2, 'Logging In & Signing Up', 'After a short animation, you will be prompted to log in. Enter your login credentials to access your account. If you are a new user, you can ask the administrator to create an account for you or register yourself. The password must be longer than 5 characters long and the username should be unique. You can also choose a display name.', 1);
 INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (3, 'Favorite Recipes', 'Once logged in, you can quickly access your favorite recipes. Simply click on the “My Favorites" section in the sidebar to view and access your favorite recipes. You can click the star on a recipe to add or remove a recipe to/from your favorites.', 2);
 INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (4, "Weekly Dinner Lists", "To plan your meals for the week, you can create weekly dinner lists, which allow you to organize and schedule the recipes you are going to cook for dinner in advance. You can add a recipe to a dinner by first clicking on the recipe, choosing the date of the dinner, and clicking “Add to Weekly Dinner”. Click on the \"Weekly Dinner List\" section in the sidebar to see your weekly dinner plans. You can navigate through the weeks (past and future) and also delete recipes that you do not want any more in your dinners.", 2);
-INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (5, "Searching for Recipes", "If you want to search for recipes you can do that by going to the “Browse Recipes” section of the sidebar. There are different search options available:
+INSERT INTO HelpSubsection(id, title, text, section_id) VALUES (5, "Searching for Recipes", "If you want to search for recipes you can do that by going to the “All Recipes” section of the sidebar. There are different search options available:
 Search by a recipe’s name: Enter the name of the recipe you are looking for.
 Search by ingredient(s): Enter one or more ingredients separated by whitespace to find recipes containing those ingredients.
 Search by tag(s): Select tags by checking the box next to them to find recipes with those tags.", 2);

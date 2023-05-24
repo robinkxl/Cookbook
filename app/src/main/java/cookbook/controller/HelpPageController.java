@@ -3,9 +3,11 @@ package cookbook.controller;
 
 
 import cookbook.model.CookbookFacade;
+import cookbook.model.HelpSubsection;
 import cookbook.view.HelpPageView;
 import cookbook.view.HelpPageViewObserver;
 import javafx.scene.Node;
+import java.util.ArrayList;
 
 /**
  * The controller for the help page.
@@ -27,8 +29,10 @@ public class HelpPageController extends BaseController implements HelpPageViewOb
     return this.helpPageView.getView();
   }
 
-
-
+  @Override
+  public ArrayList<HelpSubsection> search(String searchText) {
+    return this.model.searchHelpContent(searchText);
+  }
 
 
 

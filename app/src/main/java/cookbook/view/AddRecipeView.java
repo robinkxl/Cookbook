@@ -81,7 +81,7 @@ public class AddRecipeView {
    */
   private void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> {
+    sidebar.addButton("Home", e -> {
       clearAllInput();
       observer.goToHomePage();
     }, "/images/home.png");
@@ -151,19 +151,19 @@ public class AddRecipeView {
     nameLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 22));
     nameLabel.setPadding(new Insets(10, 0, 10, 0));
     nameField = new TextField();
-    nameField.setStyle("-fx-font-size: 18;");
-    nameField.setMinHeight(30);
-    nameField.setPadding(new Insets(0, 0, 10, 0));
+    nameField.setStyle("-fx-font-size: 18;-fx-font-family: \"Roboto\";");
+    nameField.setMinHeight(35);
+    nameField.setPadding(new Insets(5, 5, 5, 5));
     root.getChildren().addAll(nameLabel, nameField);
 
     // Short description
     Label descLabel = new Label("Short Description");
-    descLabel.setPadding(new Insets(10, 0, 10, 0));
+    descLabel.setPadding(new Insets(10, 10, 10, 10));
     descLabel.setFont(Font.font("ROBOTO", FontWeight.BOLD, 22));
     descField = new TextField();
-    descField.setStyle("-fx-font-size: 18;");
-    descField.setMinHeight(30);
-    descField.setPadding(new Insets(0, 0, 10, 0));
+    descField.setStyle("-fx-font-size: 18;-fx-font-family: \"Roboto\"");
+    descField.setMinHeight(35);
+    descField.setPadding(new Insets(5, 5, 5, 5));
     root.getChildren().addAll(descLabel, descField);
 
     Label directionsLabel = new Label("Directions");
@@ -174,7 +174,7 @@ public class AddRecipeView {
     directionLineField = new TextArea();
     directionLineField.setStyle("-fx-font: 18px \"Roboto\"");
     directionLineField.setWrapText(true);
-    directionLineField.setPrefRowCount(5);
+    directionLineField.setMinHeight(35);
     directionLineField
         .setPromptText("Add a step. Each step of direction must be in a separated new line.");
 
@@ -191,7 +191,7 @@ public class AddRecipeView {
     // direction line
 
     directionsList = new ListView<>();
-    directionsList.setMinHeight(150);
+    directionsList.setMinHeight(120);
     directionsList.setStyle("-fx-font-size: 18;-fx-font-family: \"Roboto\";");
     directionsList.setPlaceholder(new Label("No direction added yet."));
 
@@ -343,8 +343,8 @@ public class AddRecipeView {
 
     ingredientsTable = new TableView<>();
     ingredientsTable.setEditable(true);
-    ingredientsTable.setPrefHeight(150);
-    ingredientsTable.setMinHeight(150);
+    ingredientsTable.setPrefHeight(120);
+    ingredientsTable.setMinHeight(120);
     ingredientsTable.setPrefWidth(700);
 
     ingredientsTable.setPlaceholder(new Label("No ingredients added yet."));
@@ -378,11 +378,11 @@ public class AddRecipeView {
             -> new SimpleStringProperty(cellData.getValue().getMeasurementUnit()));
     List<TableColumn<Ingredient, ?>> columns = new ArrayList<>();
 
-    ingredientNameColumn.setStyle("-fx-font-size: 18px;-fx-font-weight: bold;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    ingredientNameColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
     ingredientNameColumn.setPrefWidth(400);
-    quantityColumn.setStyle("-fx-font-size: 18px;-fx-font-weight: bold;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    quantityColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
     quantityColumn.setPrefWidth(120);
-    measureUnitColumn.setStyle("-fx-font-size: 18px;-fx-font-weight: bold;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    measureUnitColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
     measureUnitColumn.setPrefWidth(180);
 
     columns.add(ingredientNameColumn);
@@ -436,8 +436,9 @@ public class AddRecipeView {
     tagsList = new ListView<>();
     ObservableList<String> tags = FXCollections.observableArrayList();
     tagsList.setItems(tags);
-    tagsList.setPrefHeight(300);
+    tagsList.setMinHeight(60);
     tagsList.setPrefWidth(300);
+    tagsList.setStyle("-fx-font-size: 18px;-fx-font-family: Roboto;");
 
     // Add event handler for add tag button
     addTagButton.setOnAction(e -> {

@@ -191,6 +191,9 @@ public class Recipe {
    */
   public ArrayList<RecipeEditRecord> getEditRecords() {
     ArrayList<RecipeEditRecord> copyEditRecords = new ArrayList<>();
+    if (editRecords == null) {
+      return copyEditRecords;
+    }
     for (RecipeEditRecord record : editRecords) {
       copyEditRecords.add(record);
     }

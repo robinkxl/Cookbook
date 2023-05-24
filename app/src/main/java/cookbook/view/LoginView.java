@@ -468,7 +468,7 @@ public class LoginView {
 
     // Welcome message
     Label welcomeMessage = new Label("Welcome to Cookbook");
-    welcomeMessage.setStyle("-fx-font-size: 28; -fx-font-weight: bold;");
+    welcomeMessage.setStyle("-fx-font-size: 28; -fx-font-weight: bold;-fx-font-family: \"ROBOTO\";");
 
     // Login section
     GridPane loginGrid = new GridPane();

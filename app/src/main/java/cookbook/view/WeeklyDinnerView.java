@@ -77,7 +77,7 @@ public class WeeklyDinnerView {
   // Create the side bar menu
   private void createSidebar() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
@@ -139,8 +139,8 @@ public class WeeklyDinnerView {
 
     TextField weekNumberInput = new TextField();
     weekNumberInput.setPromptText("Current year week number");
-    weekNumberInput.setStyle("-fx-font: 18px \"Roboto\";");
-    weekNumberInput.setMaxWidth(250);
+    weekNumberInput.setStyle("-fx-font: 14px \"Roboto\";");
+    weekNumberInput.setMinWidth(200);
     weekNumberInput.setTooltip(new Tooltip("Enter a week number between 1 and 52"));
 
     // Add Button for navigating to the entered week number
@@ -178,7 +178,7 @@ public class WeeklyDinnerView {
     // Create a VBox to contain both the top and bottom rows
     VBox weekNavigation = new VBox(topRowNavigation, bottomRowNavigation);
     weekNavigation.setSpacing(10);
-    weekNavigation.setPadding(new Insets(10, 10, 10, 10));
+    weekNavigation.setPadding(new Insets(10, 10, 0, 10));
 
     return weekNavigation;
   }
@@ -251,7 +251,7 @@ public class WeeklyDinnerView {
     GridPane weekGrid = new GridPane();
     weekGrid.setHgap(10);
     weekGrid.setVgap(10);
-    weekGrid.setPadding(new Insets(20));
+    weekGrid.setPadding(new Insets(10));
 
     for (int i = 0; i < 7; i++) {
       ColumnConstraints col = new ColumnConstraints();
@@ -282,7 +282,6 @@ public class WeeklyDinnerView {
    */
   private VBox createDayBox(LocalDate dayDate) {
     VBox dayBox = new VBox(15);
-    dayBox.setPadding(new Insets(5));
 
     String dayName = dayDate.getDayOfWeek().toString();
     Label dayLabel = new Label(dayName);
@@ -313,7 +312,7 @@ public class WeeklyDinnerView {
         for (Recipe recipe : matchingDinner.getRecipes()) {
           Hyperlink recipeLink = new Hyperlink(recipe.getName());
           //set style for the hyperlink
-          recipeLink.setStyle("-fx-font: 18px \"Roboto\"; -fx-cursor: hand; ");
+          recipeLink.setStyle("-fx-font: 16px \"Roboto\"; -fx-cursor: hand; ");
           recipeLink.setOnAction(event -> {
             if (observer != null) {
               observer.goToRecipe(recipe);
