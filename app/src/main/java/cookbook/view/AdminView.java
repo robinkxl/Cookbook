@@ -53,12 +53,13 @@ public class AdminView {
     view.setStyle("-fx-background-color: #F9F8F3;");
     // create a vbox to hold the menu buttons
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -72,7 +73,8 @@ public class AdminView {
 
     // Add a title to the admin page
     userListContainer = new VBox();
-    userListContainer.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;-fx-border-color: lightgrey;-fx-border-width: 1px;");
+    userListContainer.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;"
+        + "-fx-border-color: lightgrey;-fx-border-width: 1px;");
     userListContainer.setSpacing(20);
 
     // Add the title to the userListContainer here

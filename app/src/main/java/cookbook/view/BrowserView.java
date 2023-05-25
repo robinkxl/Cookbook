@@ -81,12 +81,13 @@ public class BrowserView {
   private void initLayout(ArrayList<Recipe> recipeList) {
     
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -107,7 +108,8 @@ public class BrowserView {
 
     // Add a title to the homepage
     Label title = new Label("All Recipes");
-    title.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32px;-fx-font-weight: bold;-fx-font-family: 'Roboto';");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32px;-fx-font-weight: bold;"
+        + "-fx-font-family: 'Roboto';");
     VBox.setMargin(title, new Insets(0, 0, 30, 0));
     rootVbox.getChildren().add(title);
 

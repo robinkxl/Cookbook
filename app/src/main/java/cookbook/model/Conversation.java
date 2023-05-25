@@ -1,7 +1,10 @@
 package cookbook.model;
 
-import java.util.*;
+import java.util.ArrayList;
 
+/**
+ * The Conversation class.
+ */
 public class Conversation {
   private String otherUsername;
   private ArrayList<Message> messages;
@@ -23,8 +26,12 @@ public class Conversation {
     this.messages.add(message);
   }
 
-
-
+  /**
+   * Check if user has unread messages.
+   *
+   * @param username the username of the user
+   * @return true if has unread messages, otherwise false
+   */
   public boolean hasUnreadReceivedMessages(String username) {
     return this.messages.stream()
         .filter(message -> !message.getSenderUsername().equals(username))
@@ -37,7 +44,8 @@ public class Conversation {
   }
 
   public int countUnreadReceivedMessages(String username) {
-    return (int) messages.stream().filter(m -> m.getReceiverUsername().equals(username) && !m.isRead()).count();
+    return (int) messages.stream().filter(m -> m.getReceiverUsername().equals(username)
+        && !m.isRead()).count();
   }
     
 

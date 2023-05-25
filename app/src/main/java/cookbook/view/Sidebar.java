@@ -32,7 +32,6 @@ public class Sidebar extends VBox {
     setStyle("-fx-padding: 20px 0px 20px 0px;-fx-background-color: #F9F8F3;");
     this.setFillWidth(true);
     Label title = new Label("Welcome,");
-    
 
     title.setPrefWidth(280);
     title.setWrapText(true);
@@ -47,30 +46,29 @@ public class Sidebar extends VBox {
     subtitle.setStyle("-fx-text-fill:#3D405B;");
     subtitle.setStyle("-fx-padding: 0px 20px 30px 40px;");
 
-
     getChildren().addAll(title, subtitle);
-
 
   }
 
-  /** Add a button to the sidebar.
+  /**
+   * Add a button to the sidebar.
    *
-   * @param name the name of the button
+   * @param name         the name of the button
    * @param eventHandler the event handler for the button
    */
   public void addButton(String name, EventHandler<ActionEvent> eventHandler, String imagePath) {
-      Button button = new Button(name);
-  
-      // Create an image and an image view.
-      Image image = new Image(getClass().getResourceAsStream(imagePath));
-      ImageView imageView = new ImageView(image);
-  
-      // Optional: Set the size of the image.
-      imageView.setFitHeight(18);
-      imageView.setFitWidth(18);
-  
-      // Set the image view as the button's graphic.
-      button.setGraphic(imageView);
+    Button button = new Button(name);
+
+    // Create an image and an image view.
+    Image image = new Image(getClass().getResourceAsStream(imagePath));
+    ImageView imageView = new ImageView(image);
+
+    // Optional: Set the size of the image.
+    imageView.setFitHeight(18);
+    imageView.setFitWidth(18);
+
+    // Set the image view as the button's graphic.
+    button.setGraphic(imageView);
     button.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B; "
         + "-fx-cursor: hand;-fx-padding: 0px 20px 0px 30px;");
     button.setFont(Font.font("Roboto", 20));
@@ -91,10 +89,11 @@ public class Sidebar extends VBox {
     getChildren().add(button);
   }
 
-  /** Add a hyperlink to the sidebar.
+  /**
+   * Add a hyperlink to the sidebar.
    *
-   * @param name the name of the hyperlink
-   * @param eventHandler  the event handler for the hyperlink
+   * @param name         the name of the hyperlink
+   * @param eventHandler the event handler for the hyperlink
    */
   public void addHyperlink(String name, EventHandler<ActionEvent> eventHandler) {
     Hyperlink hyperlink = new Hyperlink(name);
@@ -105,7 +104,8 @@ public class Sidebar extends VBox {
     hyperlinkBox.getChildren().add(hyperlink);
   }
 
-  /** Set the active button in the sidebar to make the button change color.
+  /**
+   * Set the active button in the sidebar to make the button change color.
    *
    * @param name the name of the button
    */

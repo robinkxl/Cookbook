@@ -49,12 +49,13 @@ public class AccountView {
   private void initLayout() {
 
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -67,11 +68,13 @@ public class AccountView {
     view.setLeft(sidebar);
 
     centerBox = new VBox(30);
-    centerBox.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;-fx-border-color: lightgrey;-fx-border-width: 1px;");
+    centerBox.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;"
+        + "-fx-border-color: lightgrey;-fx-border-width: 1px;");
     centerBox.setAlignment(Pos.TOP_LEFT);
 
     Label accountTitle = new Label("My Account");
-    accountTitle.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250;-fx-font-weight: bold;");
+    accountTitle.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250;"
+        + "-fx-font-weight: bold;");
 
     Text userNameText = new Text("Your username is: " + userName);
     userNameText.setFont(Font.font("Roboto", 20));

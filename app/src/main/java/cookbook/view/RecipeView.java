@@ -108,12 +108,13 @@ public class RecipeView {
    */
   public void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -142,7 +143,8 @@ public class RecipeView {
     // Add a title (recipe name)
     Label title = new Label(recipe.getName());
     System.out.println(recipe);
-    title.setStyle("-fx-text-fill: #3F6250;-fx-font-weight: bold;-fx-font-size: 36px;-fx-font-family: 'ROBOTO';");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-weight: bold;-fx-font-size: 36px;"
+        + "-fx-font-family: 'ROBOTO';");
     
     title.setMaxWidth(800);
     HBox titleBox = new HBox();
@@ -186,7 +188,8 @@ public class RecipeView {
     // Add short description with italics
     Text shortDescription = new Text(recipe.getShortDesc());
 
-    shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;-fx-font-size: 28px;-fx-font-family: 'ROBOTO';");
+    shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;-fx-font-size: 28px;"
+        + "-fx-font-family: 'ROBOTO';");
     shortDescription.setFill(Color.DARKSLATEGREY);
     shortDescription.setWrappingWidth(900);
     VBox shortDescriptionBox = new VBox(shortDescription);
@@ -194,10 +197,6 @@ public class RecipeView {
     shortDescriptionBox.setPadding(new Insets(10, 0, 30, 0));
     vbox.getChildren().add(shortDescriptionBox);
 
-
-    // Add DatePicker for selecting the date to add the recipe to the weekly dinner
-    // list
-    DatePicker datePicker = new DatePicker();
     // write select a date for user to select a date
     Label selectDate = new Label("Select a date ");
     selectDate.setFont(Font.font("ROBOTO", FontWeight.BOLD, 20));
@@ -207,6 +206,8 @@ public class RecipeView {
     calendarIcon.setFitHeight(30);
     selectDate.setGraphic(calendarIcon);
     
+    // Add DatePicker for selecting the date to add the recipe to the weekly dinner list
+    DatePicker datePicker = new DatePicker();
     HBox dateBox = new HBox(selectDate, datePicker);
     dateBox.setSpacing(0);
     dateBox.setAlignment(Pos.CENTER_LEFT);
@@ -683,7 +684,8 @@ public class RecipeView {
     servingSpinner.setPrefWidth(100);
     servingSpinner.setMaxWidth(100);
     servingSpinner.setPadding(new Insets(10));
-    servingSpinner.valueProperty().addListener((obs, oldValue, newValue) -> updateIngredientQuantities(newValue));
+    servingSpinner.valueProperty().addListener((
+        obs, oldValue, newValue) -> updateIngredientQuantities(newValue));
     HBox servingSpinnerContainer = new HBox();
     servingSpinnerContainer.setSpacing(5);
     servingSpinnerContainer.setStyle("-fx-spacing: 5; -fx-font: 16px \"Roboto\";");
@@ -850,7 +852,8 @@ public class RecipeView {
       deleteIngredientButton.setStyle(
           "-fx-font: 12px \"Roboto\"; -fx-background-color:"
               + " white; -fx-text-fill: #E07A5F; -fx-cursor: hand; ");
-      deleteIngredientButton.setOnAction(deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
+      deleteIngredientButton.setOnAction(
+          deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
       ingredientHbox.getChildren().addAll(ingredientQuantity,
           ingredientUnit, ingredientName, deleteIngredientButton);
       recipeIngredientsVbox.getChildren().add(ingredientHbox);
@@ -863,15 +866,15 @@ public class RecipeView {
     newIngredientQuantity.setPromptText("Quantity");
     newIngredientQuantity.setPrefWidth(100);
     newIngredientQuantity.setPrefHeight(30);
-    newIngredientQuantity.setPadding(new Insets(0,20,0,0));
+    newIngredientQuantity.setPadding(new Insets(0, 20, 0, 0));
     TextField newIngredientUnit = new TextField();
     newIngredientUnit.setPromptText("Unit");
     newIngredientUnit.setPrefWidth(100);
     newIngredientUnit.setPrefHeight(30);
-    newIngredientUnit.setPadding(new Insets(0,20,0,0));
+    newIngredientUnit.setPadding(new Insets(0, 20, 0, 0));
     TextField newIngredientName = new TextField();
     newIngredientName.setPromptText("Name");
-    newIngredientName.setPadding(new Insets(0,20,0,0));
+    newIngredientName.setPadding(new Insets(0, 20, 0, 0));
     newIngredientName.setPrefWidth(250);
     newIngredientName.setPrefHeight(30);
 
@@ -894,7 +897,8 @@ public class RecipeView {
           Button deleteIngredientButton = new Button("Delete");
           deleteIngredientButton.setStyle("-fx-background-color: white;"
               + " -fx-text-fill:#3D405B ; -fx-padding: 5 10 5 10;");
-          deleteIngredientButton.setOnAction(deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
+          deleteIngredientButton.setOnAction(
+              deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
           ingredientHbox.getChildren().addAll(ingredientQuantity, ingredientUnit, ingredientName,
               deleteIngredientButton);
           recipeIngredientsVbox.getChildren().add(ingredientHbox);

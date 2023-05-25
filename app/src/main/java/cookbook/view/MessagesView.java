@@ -91,12 +91,13 @@ public class MessagesView {
    */
   public void initLayout(String displayName) {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home Page", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home Page", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -114,14 +115,16 @@ public class MessagesView {
     VBox.setVgrow(splitPane, Priority.ALWAYS);
     view.setCenter(splitPane);
     Label title = new Label("Messages");
-    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250; -fx-padding: 30 20 20 40;-fx-font-weight: bold;");
+    title.setStyle("-fx-font: 32px \"Roboto\"; -fx-text-fill: #3F6250; -fx-padding: 30 20 20 40;"
+        + "-fx-font-weight: bold;");
     VBox titleBox = new VBox();
     titleBox.getChildren().addAll(title, splitPane);
     titleBox.setAlignment(Pos.TOP_LEFT);
     titleBox.setSpacing(10);
     titleBox.setFillWidth(true);
     titleBox.setPadding(new Insets(20));
-    titleBox.setStyle("-fx-background-color: #F9F8F3; -fx-border-color: lightgrey; -fx-border-width: 1px;");
+    titleBox.setStyle("-fx-background-color: #F9F8F3; -fx-border-color: lightgrey; "
+        + "-fx-border-width: 1px;");
     view.setCenter(titleBox);
     usersView.setStyle("-fx-background-color: #3D405B;");
     messagesView.setStyle("-fx-background-color: #3D405B;");
