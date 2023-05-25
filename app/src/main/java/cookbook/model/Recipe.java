@@ -14,6 +14,7 @@ public class Recipe {
   private String directions;
   private ArrayList<String> tags;
   private ArrayList<Ingredient> ingredients;
+  private ArrayList<Comment> comments;
   private boolean starred;
   private String createrUsername;
   private ArrayList<RecipeEditRecord> editRecords;
@@ -223,10 +224,6 @@ public class Recipe {
    */
   public Date getCreationDate() {
     return date;
-  }
-
-  public void addComment(Comment comment) {
-    comments.add(comment);
   }
 
 }
