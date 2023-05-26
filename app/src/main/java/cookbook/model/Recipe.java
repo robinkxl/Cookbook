@@ -14,7 +14,6 @@ public class Recipe {
   private String directions;
   private ArrayList<String> tags;
   private ArrayList<Ingredient> ingredients;
-  private ArrayList<Comment> comments;
   private boolean starred;
   private String createrUsername;
   private ArrayList<RecipeEditRecord> editRecords;
@@ -33,7 +32,6 @@ public class Recipe {
     this.name = name;
     this.shortDesc = shortDesc;
     this.directions = directions;
-    this.comments = new ArrayList<>();
 
     // Create ingredient objects and add them to the recipe
     this.ingredients = new ArrayList<>();

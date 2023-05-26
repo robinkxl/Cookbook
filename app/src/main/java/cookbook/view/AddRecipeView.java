@@ -419,7 +419,6 @@ public class AddRecipeView {
     tagComboBox.setPrefWidth(300);
     tagComboBox.setStyle("-fx-font-size: 18px;-fx-font-family: Roboto;");
 
-    // You can add existing tags to the combo box here
     ObservableList<String> existingTags 
         = FXCollections.observableArrayList("vegan", "vegetarian", "lactose free",
         "gluten free", "starter", "main course", "dessert and sweets");
@@ -555,15 +554,12 @@ public class AddRecipeView {
     alert.setTitle(title);
     alert.setHeaderText(null);
     alert.setContentText(message);
-    // Set custom styles for the alert
     DialogPane dialogPane = alert.getDialogPane();
     dialogPane.setStyle("-fx-font-family: 'Roboto'; -fx-font-size: 18px;"
         + " -fx-background-color: #F9F8F3; -fx-border-color: #F9F8F3;");
-    // Set custom styles for the buttons
     ButtonBar buttonBar = (ButtonBar) dialogPane.lookup(".button-bar");
     buttonBar.getButtons().forEach(button -> button.setStyle("-fx-background-color: #3D405B;"
         + " -fx-text-fill: white; -fx-padding: 5 10 5 10;"));
-    // Set custom styles for the content label
     Label contentLabel = (Label) dialogPane.lookup(".content");
     contentLabel.setStyle("-fx-text-fill: #3D405B;");
     alert.showAndWait();

@@ -458,7 +458,6 @@ public class ShoppingListView {
     );
     File selectedFile = fileChooser.showSaveDialog(view.getScene().getWindow());
     if (selectedFile == null) {
-      // User cancelled the file dialog
       return;
     }
     PdfWriter writer = new PdfWriter(new FileOutputStream(selectedFile));
