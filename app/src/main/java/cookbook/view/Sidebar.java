@@ -59,18 +59,19 @@ public class Sidebar extends VBox {
    * @param eventHandler the event handler for the button
    */
   public void addButton(String name, EventHandler<ActionEvent> eventHandler, String imagePath) {
-      Button button = new Button(name);
   
-      // Create an image and an image view.
-      Image image = new Image(getClass().getResourceAsStream(imagePath));
-      ImageView imageView = new ImageView(image);
+    // Create an image and an image view.
+    Image image = new Image(getClass().getResourceAsStream(imagePath));
+    ImageView imageView = new ImageView(image);
   
-      // Optional: Set the size of the image.
-      imageView.setFitHeight(18);
-      imageView.setFitWidth(18);
+    // Optional: Set the size of the image.
+    imageView.setFitHeight(18);
+    imageView.setFitWidth(18);
   
-      // Set the image view as the button's graphic.
-      button.setGraphic(imageView);
+    // Set the image view as the button's graphic.
+
+    Button button = new Button(name);
+    button.setGraphic(imageView);
     button.setStyle("-fx-background-color:#F9F8F3 ; -fx-text-fill:#3D405B; "
         + "-fx-cursor: hand;-fx-padding: 0px 20px 0px 30px;");
     button.setFont(Font.font("Roboto", 20));

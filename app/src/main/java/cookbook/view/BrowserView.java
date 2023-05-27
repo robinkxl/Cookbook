@@ -83,7 +83,8 @@ public class BrowserView {
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -104,7 +105,8 @@ public class BrowserView {
 
     // Add a title to the homepage
     Label title = new Label("All Recipes");
-    title.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32px;-fx-font-weight: bold;-fx-font-family: 'Roboto';");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32px;-fx-font-weight: bold;"
+        + "-fx-font-family: 'Roboto';");
     VBox.setMargin(title, new Insets(0, 0, 30, 0));
     rootVbox.getChildren().add(title);
 
@@ -156,8 +158,8 @@ public class BrowserView {
     // Set the preferred width before wrapping to the next row
     tagsFlowPane.setPrefWrapLength(800);
 
-    ObservableList<String> tags = FXCollections.observableArrayList("vegan", "vegetarian", "lactose free",
-        "gluten free", "starter", "main course", "dessert and sweets");
+    ObservableList<String> tags = FXCollections.observableArrayList("vegan", "vegetarian",
+        "lactose free", "gluten free", "starter", "main course", "dessert and sweets");
 
     tags.addAll(privateTags);
 

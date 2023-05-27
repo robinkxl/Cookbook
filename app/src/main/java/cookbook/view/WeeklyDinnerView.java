@@ -77,12 +77,13 @@ public class WeeklyDinnerView {
   // Create the side bar menu
   private void createSidebar() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -99,7 +100,8 @@ public class WeeklyDinnerView {
    */
   private void createCenterView() {
     centerView = new VBox(50);
-    centerView.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3;-fx-border-color: lightgrey; -fx-border-width: 1px;");
+    centerView.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3;"
+        + "-fx-border-color: lightgrey; -fx-border-width: 1px;");
     centerView.setAlignment(Pos.TOP_LEFT);
 
     ScrollPane scrollPane = new ScrollPane(centerView);
@@ -125,13 +127,15 @@ public class WeeklyDinnerView {
    */
   private VBox createWeekNavigation() {
     Button previousWeekButton = new Button("Previous Week");
-    previousWeekButton.setStyle(" -fx-font: 18px \"Roboto\";-fx-background-color: #3D405B; -fx-text-fill:"
+    previousWeekButton.setStyle(
+        " -fx-font: 18px \"Roboto\";-fx-background-color: #3D405B; -fx-text-fill:"
         + " white; -fx-background-radius: 20;-fx-effect: null;-fx-cursor:" 
         + " hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     previousWeekButton.setOnAction(event -> handlePreviousWeek());
     Button nextWeekButton = new Button("Next Week");
     nextWeekButton.setOnAction(event -> handleNextWeek());
-    nextWeekButton.setStyle("-fx-font: 18px \"Roboto\"; -fx-background-color: #3D405B; -fx-text-fill:"
+    nextWeekButton.setStyle(
+        "-fx-font: 18px \"Roboto\"; -fx-background-color: #3D405B; -fx-text-fill:"
         + " white; -fx-background-radius: 20;-fx-effect: null;-fx-cursor:" 
         + " hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     weekNumberLabel = new Label();
@@ -154,8 +158,7 @@ public class WeeklyDinnerView {
         goToWeekNumber(weekNumber);
       } catch (NumberFormatException e) {
         // Handle invalid input
-        showInlineStyledAlert(
-        );
+        showInlineStyledAlert();
       }
     });
     
@@ -197,8 +200,7 @@ public class WeeklyDinnerView {
       updateWeekLayout(currentWeekStart);
     } else {
       // Handle invalid input with an alert
-      showInlineStyledAlert(
-      );
+      showInlineStyledAlert();
     }
   }
 

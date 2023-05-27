@@ -23,7 +23,6 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -46,7 +45,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
@@ -112,12 +110,13 @@ public class RecipeView {
    */
   public void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -146,7 +145,8 @@ public class RecipeView {
     // Add a title (recipe name)
     Label title = new Label(recipe.getName());
     System.out.println(recipe);
-    title.setStyle("-fx-text-fill: #3F6250;-fx-font-weight: bold;-fx-font-size: 36px;-fx-font-family: 'ROBOTO';");
+    title.setStyle("-fx-text-fill: #3F6250;-fx-font-weight: bold;"
+        + "-fx-font-size: 36px;-fx-font-family: 'ROBOTO';");
     
     title.setMaxWidth(800);
     HBox titleBox = new HBox();
@@ -194,7 +194,8 @@ public class RecipeView {
     // Add short description with italics
     Text shortDescription = new Text(recipe.getShortDesc());
 
-    shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;-fx-font-size: 28px;-fx-font-family: 'ROBOTO';");
+    shortDescription.setStyle("-fx-text-fill: #3F6250;-fx-font-style: italic;"
+        + "-fx-font-size: 28px;-fx-font-family: 'ROBOTO';");
     shortDescription.setFill(Color.DARKSLATEGREY);
     
     VBox shortDescriptionBox = new VBox(shortDescription);
@@ -203,11 +204,7 @@ public class RecipeView {
     shortDescription.wrappingWidthProperty().bind(shortDescriptionBox.widthProperty().subtract(20));
 
     vbox.getChildren().add(shortDescriptionBox);
-
-
-    // Add DatePicker for selecting the date to add the recipe to the weekly dinner
-    // list
-    DatePicker datePicker = new DatePicker();
+   
     // write select a date for user to select a date
     Label selectDate = new Label("Select a date ");
     selectDate.setFont(Font.font("ROBOTO", FontWeight.BOLD, 20));
@@ -218,6 +215,8 @@ public class RecipeView {
     selectDate.setGraphic(calendarIcon);
     selectDate.setGraphicTextGap(20.0); 
     
+    // Add DatePicker for selecting the date to add the recipe to the weekly dinner list
+    DatePicker datePicker = new DatePicker();
     HBox dateBox = new HBox(selectDate, datePicker);
     dateBox.setSpacing(0);
     dateBox.setAlignment(Pos.CENTER_LEFT);
@@ -284,41 +283,41 @@ public class RecipeView {
     ingredientsGrid = new GridPane();
     ingredientsGrid.setVgap(5); 
     ingredientsGrid.setHgap(20);
-  // Define column constraints
-  ColumnConstraints column1 = new ColumnConstraints();
-  column1.setPercentWidth(6);
-  ColumnConstraints column2 = new ColumnConstraints();
-  column2.setPercentWidth(15);
-  ColumnConstraints column3 = new ColumnConstraints();
-  column3.setPercentWidth(70);
-  ingredientsGrid.getColumnConstraints().addAll(column1, column2, column3);
-  ingredientsGrid.setMinWidth(700);
-  ingredientsGrid.maxWidthProperty().bind(vbox.widthProperty());
+    // Define column constraints
+    ColumnConstraints column1 = new ColumnConstraints();
+    column1.setPercentWidth(6);
+    ColumnConstraints column2 = new ColumnConstraints();
+    column2.setPercentWidth(15);
+    ColumnConstraints column3 = new ColumnConstraints();
+    column3.setPercentWidth(70);
+    ingredientsGrid.getColumnConstraints().addAll(column1, column2, column3);
+    ingredientsGrid.setMinWidth(700);
+    ingredientsGrid.maxWidthProperty().bind(vbox.widthProperty());
 
 
-int rowIndex = 0;
-for (Ingredient ingredient : recipe.getIngredients()) {
-  Label ingredientQuantity = new Label(String.format("%.1f", ingredient.getQuantity()));
-  ingredientQuantity.setFont(Font.font("ROBOTO", 18));
-  ingredientQuantity.setMaxWidth(Double.MAX_VALUE);
-  ingredientQuantity.setWrapText(true);
+    int rowIndex = 0;
+    for (Ingredient ingredient : recipe.getIngredients()) {
+      Label ingredientQuantity = new Label(String.format("%.1f", ingredient.getQuantity()));
+      ingredientQuantity.setFont(Font.font("ROBOTO", 18));
+      ingredientQuantity.setMaxWidth(Double.MAX_VALUE);
+      ingredientQuantity.setWrapText(true);
   
-  Label ingredientUnit = new Label(ingredient.getMeasurementUnit());
-  ingredientUnit.setFont(Font.font("ROBOTO", 18));
-  ingredientUnit.setMaxWidth(Double.MAX_VALUE);
-  ingredientUnit.setWrapText(true);
+      Label ingredientUnit = new Label(ingredient.getMeasurementUnit());
+      ingredientUnit.setFont(Font.font("ROBOTO", 18));
+      ingredientUnit.setMaxWidth(Double.MAX_VALUE);
+      ingredientUnit.setWrapText(true);
   
-  Label ingredientName = new Label(ingredient.getName());
-  ingredientName.setFont(Font.font("ROBOTO", 18));
-  ingredientName.setMaxWidth(Double.MAX_VALUE);
-  ingredientName.setWrapText(true);
+      Label ingredientName = new Label(ingredient.getName());
+      ingredientName.setFont(Font.font("ROBOTO", 18));
+      ingredientName.setMaxWidth(Double.MAX_VALUE);
+      ingredientName.setWrapText(true);
   
-  ingredientsGrid.add(ingredientQuantity, 0, rowIndex);
-  ingredientsGrid.add(ingredientUnit, 1, rowIndex);
-  ingredientsGrid.add(ingredientName, 2, rowIndex);
-  rowIndex++;
-}
-vbox.getChildren().add(ingredientsGrid);
+      ingredientsGrid.add(ingredientQuantity, 0, rowIndex);
+      ingredientsGrid.add(ingredientUnit, 1, rowIndex);
+      ingredientsGrid.add(ingredientName, 2, rowIndex);
+      rowIndex++;
+    }
+    vbox.getChildren().add(ingredientsGrid);
 
 
     // Display directions
@@ -722,7 +721,8 @@ vbox.getChildren().add(ingredientsGrid);
     servingSpinner.setPrefWidth(100);
     servingSpinner.setMaxWidth(100);
     servingSpinner.setPadding(new Insets(10));
-    servingSpinner.valueProperty().addListener((obs, oldValue, newValue) -> updateIngredientQuantities(newValue));
+    servingSpinner.valueProperty().addListener((obs, oldValue, newValue)
+        -> updateIngredientQuantities(newValue));
     HBox servingSpinnerContainer = new HBox();
     servingSpinnerContainer.setSpacing(5);
     servingSpinnerContainer.setStyle("-fx-spacing: 5; -fx-font: 16px \"Roboto\";");
@@ -898,10 +898,11 @@ vbox.getChildren().add(ingredientsGrid);
       ingredientName.setPrefWidth(200);
       Button deleteIngredientButton = new Button("Delete");
       deleteIngredientButton.setStyle(
-        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-        + " 20;-fx-effect: null;-fx-cursor: hand;"
-        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
-      deleteIngredientButton.setOnAction(deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
+          " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+          + " 20;-fx-effect: null;-fx-cursor: hand;"
+          + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+      deleteIngredientButton.setOnAction(deleteEvent
+          -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
       ingredientHbox.getChildren().addAll(ingredientQuantity,
           ingredientUnit, ingredientName, deleteIngredientButton);
       recipeIngredientsVbox.getChildren().add(ingredientHbox);
@@ -914,23 +915,23 @@ vbox.getChildren().add(ingredientsGrid);
     newIngredientQuantity.setPromptText("Quantity");
     newIngredientQuantity.setPrefWidth(100);
     newIngredientQuantity.setPrefHeight(30);
-    newIngredientQuantity.setPadding(new Insets(0,20,0,0));
+    newIngredientQuantity.setPadding(new Insets(0, 20, 0, 0));
     TextField newIngredientUnit = new TextField();
     newIngredientUnit.setPromptText("Unit");
     newIngredientUnit.setPrefWidth(100);
     newIngredientUnit.setPrefHeight(30);
-    newIngredientUnit.setPadding(new Insets(0,20,0,0));
+    newIngredientUnit.setPadding(new Insets(0, 20, 0, 0));
     TextField newIngredientName = new TextField();
     newIngredientName.setPromptText("Name");
-    newIngredientName.setPadding(new Insets(0,20,0,0));
+    newIngredientName.setPadding(new Insets(0, 20, 0, 0));
     newIngredientName.setPrefWidth(250);
     newIngredientName.setPrefHeight(30);
 
     Button addIngredientButton = new Button("Add Ingredient");
     addIngredientButton.setStyle(
-      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-      + " 20;-fx-effect: null;-fx-cursor: hand;"
-      + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand;"
+        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     addIngredientButton.setOnAction(e -> {
       if (!newIngredientQuantity.getText().isEmpty() && !newIngredientUnit.getText().isEmpty()
           && !newIngredientName.getText().isEmpty()) {
@@ -946,10 +947,11 @@ vbox.getChildren().add(ingredientsGrid);
           ingredientName.setPrefWidth(250);
           Button deleteIngredientButton = new Button("Delete");
           deleteIngredientButton.setStyle(
-            " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-            + " 20;-fx-effect: null;-fx-cursor: hand;"
-            + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
-          deleteIngredientButton.setOnAction(deleteEvent -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
+              " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+              + " 20;-fx-effect: null;-fx-cursor: hand;"
+              + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+          deleteIngredientButton.setOnAction(deleteEvent
+              -> recipeIngredientsVbox.getChildren().remove(ingredientHbox));
           ingredientHbox.getChildren().addAll(ingredientQuantity, ingredientUnit, ingredientName,
               deleteIngredientButton);
           recipeIngredientsVbox.getChildren().add(ingredientHbox);
@@ -983,19 +985,19 @@ vbox.getChildren().add(ingredientsGrid);
     // Add, modify, and delete directions
     Button addDirectionButton = new Button("Add Direction");
     addDirectionButton.setStyle(
-      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-      + " 20;-fx-effect: null;-fx-cursor: hand;"
-      + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand;"
+        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     Button modifyDirectionButton = new Button("Modify Direction");
     modifyDirectionButton.setStyle(
-      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-      + " 20;-fx-effect: null;-fx-cursor: hand;"
-      + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand;"
+        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     Button deleteDirectionButton = new Button("Delete Direction");
     deleteDirectionButton.setStyle(
-      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-      + " 20;-fx-effect: null;-fx-cursor: hand;"
-      + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand;"
+        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     TextField newDirectionField = new TextField();
     addDirectionButton.setOnAction(e -> {
       if (!newDirectionField.getText().isEmpty()) {
@@ -1027,9 +1029,9 @@ vbox.getChildren().add(ingredientsGrid);
     editRecipeVbox.getChildren().add(recipeInstructionsvBox);
     Button editRecipeButton = new Button("Save Edited Recipe");
     editRecipeButton.setStyle(
-      " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
-      + " 20;-fx-effect: null;-fx-cursor: hand;"
-      + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
+        " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius:"
+        + " 20;-fx-effect: null;-fx-cursor: hand;"
+        + " -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;");
     editRecipeButton.setFont(Font.font("Roboto", FontWeight.BOLD, 18));
     editRecipeButton.setOnAction(e -> {
       boolean hasError = false;

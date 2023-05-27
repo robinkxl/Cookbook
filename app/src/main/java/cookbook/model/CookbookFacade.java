@@ -1,11 +1,9 @@
 package cookbook.model;
 
 import cookbook.database.Database;
-
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -155,7 +153,8 @@ public class CookbookFacade {
     int recipeId = database.getRecipeId(recipe[0]);
     ArrayList<RecipeEditRecord> recipeEditRecords = new ArrayList<>();
     LocalDate dateAdded = LocalDate.now();
-    recipes.add(new Recipe(recipeId, recipe[0], recipe[1], recipe[2], ingredients, tags, user.getUsername(), Date.valueOf(dateAdded), recipeEditRecords));
+    recipes.add(new Recipe(recipeId, recipe[0], recipe[1], recipe[2], ingredients, tags,
+        user.getUsername(), Date.valueOf(dateAdded), recipeEditRecords));
     
   }
 

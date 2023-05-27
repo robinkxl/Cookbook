@@ -3,7 +3,6 @@ package cookbook.view;
 import cookbook.model.Ingredient;
 import java.util.ArrayList;
 import java.util.List;
-
 import javafx.beans.binding.DoubleBinding;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -137,7 +136,8 @@ public class AddRecipeView {
     // Add Recipe title
     Label titleLabel = new Label("Add a Recipe");
 
-    titleLabel.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32;-fx-font-weight: bold;-fx-font-family: \"Roboto\";");
+    titleLabel.setStyle("-fx-text-fill: #3F6250;-fx-font-size: 32;-fx-font-weight: bold;"
+        + "-fx-font-family: \"Roboto\";");
     root.getChildren().add(titleLabel);
 
     // Error label
@@ -217,7 +217,8 @@ public class AddRecipeView {
         errorLabel.setText("Please select a direction to delete.");
       }
     });
-    DoubleBinding listWidthBinding = directionLineField.widthProperty().subtract(deleteDirectionButton.getWidth());
+    DoubleBinding listWidthBinding =
+        directionLineField.widthProperty().subtract(deleteDirectionButton.getWidth());
     deleteDirectionButton.setMinWidth(130);
     directionsList.prefWidthProperty().bind(listWidthBinding);
 
@@ -376,15 +377,18 @@ public class AddRecipeView {
     measureUnitColumn
         .setCellValueFactory(cellData 
             -> new SimpleStringProperty(cellData.getValue().getMeasurementUnit()));
-    List<TableColumn<Ingredient, ?>> columns = new ArrayList<>();
 
-    ingredientNameColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    ingredientNameColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;"
+        + "-fx-alignment: CENTER;-fx-font-family: Roboto;");
     ingredientNameColumn.setPrefWidth(400);
-    quantityColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    quantityColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;"
+        + "-fx-alignment: CENTER;-fx-font-family: Roboto;");
     quantityColumn.setPrefWidth(120);
-    measureUnitColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;-fx-alignment: CENTER;-fx-font-family: Roboto;");
+    measureUnitColumn.setStyle("-fx-font-size: 18px;-fx-text-fill: #3D405B;"
+        + "-fx-alignment: CENTER;-fx-font-family: Roboto;");
     measureUnitColumn.setPrefWidth(180);
 
+    List<TableColumn<Ingredient, ?>> columns = new ArrayList<>();
     columns.add(ingredientNameColumn);
     columns.add(quantityColumn);
     columns.add(measureUnitColumn);
@@ -403,7 +407,8 @@ public class AddRecipeView {
     ingredientsTableContainer.setPadding(new Insets(10, 0, 0, 0));
 
     root.setPadding(new Insets(20)); 
-    root.getChildren().addAll(ingredientsLabel, ingredientsInputContainer, ingredientsTableContainer);
+    root.getChildren().addAll(ingredientsLabel,
+        ingredientsInputContainer, ingredientsTableContainer);
     VBox.setMargin(ingredientsLabel, new Insets(0, 0, 5, 0));
 
     // Tags

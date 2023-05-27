@@ -3,7 +3,6 @@ package cookbook.view;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -92,7 +91,8 @@ public class HomePageView {
   private void createCenterView() {
     VBox centerView = new VBox(30);
     centerView.setAlignment(Pos.TOP_LEFT); 
-    centerView.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3;-fx-border-color: lightgrey;-fx-border-width: 1px;");
+    centerView.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3;"
+        + "-fx-border-color: lightgrey;-fx-border-width: 1px;");
     Label title = new Label("Welcome to Cookbook!");
     title.setFont(Font.font("Roboto", 32));
     title.setStyle("-fx-font-weight: bold;");
@@ -105,11 +105,15 @@ public class HomePageView {
     int weekNumber = getWeekNumber(currentDate);
   
     centerView.getChildren().addAll(
-      createInfoHBox("Today is " + currentDate + " and current week number is " + weekNumber + ".", "/images/date.png"),
-      createInfoHBox(hasWeeklyDinner ? "You have dinners planned for this week." : "You do not have dinners planned for this week.", "/images/dinner.png"),
-      createInfoHBox(hasNextWeekShoppingList ? "You have a shopping list for next week." : "You do not have a shopping list for next week.", "/images/shopping.png"),
-      createInfoHBox("You have " + numberOfFavoriteRecipes + " favorite recipes in your cookbook.", "/images/fav.png"),
-      createInfoHBox("You have " + numberUnreadMessages + " unread messages.", "/images/mess.png")
+        createInfoHbox("Today is " + currentDate + " and current week number is "
+            + weekNumber + ".", "/images/date.png"),
+        createInfoHbox(hasWeeklyDinner ? "You have dinners planned for this week."
+            : "You do not have dinners planned for this week.", "/images/dinner.png"),
+        createInfoHbox(hasNextWeekShoppingList ? "You have a shopping list for next week."
+            : "You do not have a shopping list for next week.", "/images/shopping.png"),
+        createInfoHbox("You have " + numberOfFavoriteRecipes
+            + " favorite recipes in your cookbook.", "/images/fav.png"),
+        createInfoHbox("You have " + numberUnreadMessages + " unread messages.", "/images/mess.png")
     );
 
     // Set the center view of the BorderPane
@@ -117,23 +121,23 @@ public class HomePageView {
   }
 
 
-private HBox createInfoHBox(String text, String imagePath) {
-  HBox hBox = new HBox();
-  hBox.setPrefSize(800, 90);
-  hBox.setAlignment(Pos.CENTER_LEFT);
-  hBox.setStyle("-fx-background-color:#F1EEE2; -fx-padding: 15px;");
+  private HBox createInfoHbox(String text, String imagePath) {
+    HBox hbox = new HBox();
+    hbox.setPrefSize(800, 90);
+    hbox.setAlignment(Pos.CENTER_LEFT);
+    hbox.setStyle("-fx-background-color:#F1EEE2; -fx-padding: 15px;");
 
-  Label label = new Label(text);
-  label.setPadding(new Insets(0, 0, 0, 20));
-  Image image = new Image(getClass().getResourceAsStream(imagePath));
-  ImageView icon = new ImageView(image);
-  icon.setFitHeight(50);
-  icon.setFitWidth(50);
-  label.setGraphic(icon);
-  label.setFont(Font.font("Roboto", 22));
-  label.setGraphicTextGap(20.0); 
-  hBox.getChildren().add(label);
-  return hBox;
+    Label label = new Label(text);
+    label.setPadding(new Insets(0, 0, 0, 20));
+    Image image = new Image(getClass().getResourceAsStream(imagePath));
+    ImageView icon = new ImageView(image);
+    icon.setFitHeight(50);
+    icon.setFitWidth(50);
+    label.setGraphic(icon);
+    label.setFont(Font.font("Roboto", 22));
+    label.setGraphicTextGap(20.0); 
+    hbox.getChildren().add(label);
+    return hbox;
   }
 
 

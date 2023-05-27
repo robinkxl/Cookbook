@@ -103,12 +103,13 @@ public class ShoppingListView {
    */
   public void createSideBar() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -127,7 +128,8 @@ public class ShoppingListView {
   private void createCenterView() {
     centerView = new VBox(20);
     centerView.setPadding(new Insets(40)); 
-    centerView.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;-fx-border-color: lightgrey;-fx-border-width: 1px;");
+    centerView.setStyle("-fx-padding: 50px;-fx-background-color: #F9F8F3;"
+        + "-fx-border-color: lightgrey;-fx-border-width: 1px;");
 
     ScrollPane scrollPane = new ScrollPane(centerView);
     scrollPane.setFitToWidth(true); 
@@ -149,8 +151,10 @@ public class ShoppingListView {
       observer.goToShoppingList();
     });
     //add a hovering text for refresh button
-    Tooltip tooltip = new Tooltip("Refresh the shopping list with the updated weekly dinner list and updated recipes");
-    tooltip.setStyle("-fx-background-color: #F2CC8F; -fx-text-fill: Black; -fx-background-radius: 20;");
+    Tooltip tooltip = new Tooltip(
+        "Refresh the shopping list with the updated weekly dinner list and updated recipes");
+    tooltip.setStyle(
+        "-fx-background-color: #F2CC8F; -fx-text-fill: Black; -fx-background-radius: 20;");
     Tooltip.install(refreshButton, tooltip);
     refreshButton.setStyle(" -fx-background-color: #3D405B; -fx-text-fill:"
         + " white; -fx-background-radius: 20;-fx-effect: null;-fx-cursor:"

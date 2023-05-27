@@ -63,12 +63,13 @@ public class HelpPageView {
 
   private void initLayout() {
     Sidebar sidebar = new Sidebar(displayName);
-    sidebar.addButton("Home", e -> observer.goToHomePage(),"/images/home.png");
+    sidebar.addButton("Home", e -> observer.goToHomePage(), "/images/home.png");
     sidebar.addButton("All Recipes", e -> observer.goToBrowser(), "/images/recipe.png");
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -80,7 +81,8 @@ public class HelpPageView {
 
     Hyperlink backButton = new Hyperlink("All help topics");
     backButton.setOnAction(e -> observer.goToHelp());
-    backButton.setStyle(" -fx-font: 24px \"Roboto\"; -fx-padding: 10 30 10 50; -fx-cursor: hand;-fx-font-weight: bold;");
+    backButton.setStyle(" -fx-font: 24px \"Roboto\"; -fx-padding: 10 30 10 50; "
+        + "-fx-cursor: hand;-fx-font-weight: bold;");
     searchField.setPromptText("Type keyword(s) here, separated by space");
     searchField.setStyle("-fx-font: 18px \"Roboto\"; -fx-padding: 10 10 10 10;");
     HBox searchFieldBox = new HBox();
@@ -114,7 +116,7 @@ public class HelpPageView {
     // Add event listener for search button
     searchButton.setStyle(
         " -fx-background-color: #3D405B; -fx-text-fill: white; -fx-background-radius: 20;"
-            + "-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;-fx-font-size: 18px;");
+        + "-fx-cursor: hand; -fx-padding: 5 10 5 10; -fx-margin: 0 0 0 10;-fx-font-size: 18px;");
     searchButton.setOnAction(e -> performSearch());
 
     // Populate the help sections
@@ -192,8 +194,8 @@ public class HelpPageView {
       storedSearchResults.clear();
       ArrayList<HelpSubsection> resultSubsections = observer.search(keywords);
       for (HelpSubsection subsection : resultSubsections) {
-            matchedSubsections.add(subsection);
-          }
+        matchedSubsections.add(subsection);
+      }
     
       updateSearchResults(matchedSubsections);
     } else {

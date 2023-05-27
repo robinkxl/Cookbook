@@ -10,10 +10,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.control.Separator;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -59,7 +59,8 @@ public class FavoriteView {
     sidebar.addButton("Add a Recipe", e -> observer.goToAddRecipe(), "/images/add.png");
     sidebar.addButton("Weekly Dinner List", e -> observer.goToWeeklyDinner(), "/images/weekly.png");
     sidebar.addButton("My Favorites", e -> observer.goToMyFavorite(), "/images/favorite.png");
-    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(), "/images/shoppinglist.png");
+    sidebar.addButton("My Shopping List", e -> observer.goToShoppingList(),
+        "/images/shoppinglist.png");
     sidebar.addButton("Messages", e -> observer.goToMessages(), "/images/messages.png");
     sidebar.addButton("My Account", e -> observer.goToAccount(), "/images/account.png");
     sidebar.addHyperlink("Help", e -> observer.goToHelp());
@@ -70,8 +71,8 @@ public class FavoriteView {
     view.setLeft(sidebar);
 
     VBox recipeListVbox = new VBox(10);
-    recipeListVbox.setStyle(
-        "-fx-padding: 50px; -fx-background-color: #F9F8F3; -fx-border-color: lightgrey; -fx-border-width: 1px;");
+    recipeListVbox.setStyle("-fx-padding: 50px; -fx-background-color: #F9F8F3; "
+        + "-fx-border-color: lightgrey; -fx-border-width: 1px;");
 
     ScrollPane scrollPane = new ScrollPane(recipeListVbox);
     scrollPane.setFitToWidth(true);

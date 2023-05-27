@@ -4,8 +4,8 @@ import cookbook.model.CookbookFacade;
 import cookbook.model.HelpSubsection;
 import cookbook.view.HelpPageView;
 import cookbook.view.HelpPageViewObserver;
-import javafx.scene.Node;
 import java.util.ArrayList;
+import javafx.scene.Node;
 
 /**
  * The controller for the help page.
